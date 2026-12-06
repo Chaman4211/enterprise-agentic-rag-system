@@ -19,7 +19,7 @@ def compact_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
         (item for item in messages if item.get("role") == "user"), None
     )
     compacted = [
-        item for item in (system_message, user_message) if item is not None
+        dict(item) for item in (system_message, user_message) if item is not None
     ]
 
     latest_tool_call_index = next(
