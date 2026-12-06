@@ -31,6 +31,10 @@ def compact_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
         None,
     )
 
+    if user_message is not None:
+        original_query = user_message.get("content", "")
+        compacted[1]["content"] = original_query[:max(1000, len(original_query) // 2)]
+
     if latest_tool_call_index is not None:
         latest_exchange = messages[latest_tool_call_index:]
         compacted.extend(
@@ -39,10 +43,6 @@ def compact_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
             else item
             for item in latest_exchange
         )
-    elif user_message is not None:
-        original_query = user_message.get("content", "")
-        compacted[1]["content"] = original_query[:max(1000, len(original_query) // 2)]
-
     return compacted
 
 
