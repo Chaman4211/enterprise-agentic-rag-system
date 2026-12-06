@@ -98,7 +98,7 @@ The development follows a six-week engineering roadmap, beginning with large-sca
 |:---|:---:|
 | Week 01 — Data Ingestion & Preprocessing | ✅ Completed |
 | Week 02 — Semantic Chunking & Vector Database | ✅ Completed |
-| Week 03 — LLM Integration & Function Calling | ✅ Implemented |
+| Week 03 — LLM Integration & Function Calling | ✅ Completed |
 | Week 04 — Agentic Workflows & LangGraph | ⏳ Upcoming |
 | Week 05 — Evaluation & Optimization | ⏳ Upcoming |
 | Week 06 — Integration & Deployment | ⏳ Upcoming |
@@ -430,7 +430,7 @@ tests/
 ## 🤖 07. Week 3 — LLM Integration & Function Calling
 
 <details open>
-<summary><strong>✅ Implemented — Autonomous Tool-Calling Foundation</strong></summary>
+<summary><strong>✅ Completed — Autonomous Tool-Calling Foundation</strong></summary>
 
 Week 3 adds LLM integration and native function calling to the existing retrieval system. The agent can receive a query, select an available tool, validate its arguments, execute it, and use the result as context for its response.
 
