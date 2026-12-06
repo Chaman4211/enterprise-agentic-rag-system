@@ -3,11 +3,47 @@ import logging
 from typing import Any
 
 from src.guardrails import is_research_query, validate_user_query
-from src.llm_client import GroqLLMClient
+from src.llm_client import GroqLLMClient, TokenBudgetExceededError
 from src.tool_schemas import groq_tool_definitions
 from src.tools import ResearchTools
 
 logger = logging.getLogger(__name__)
+
+
+def compact_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep the original request and latest tool exchange after a context overflow."""
+    system_message = next(
+        (item for item in messages if item.get("role") == "system"), None
+    )
+    user_message = next(
+        (item for item in messages if item.get("role") == "user"), None
+    )
+    compacted = [
+        item for item in (system_message, user_message) if item is not None
+    ]
+
+    latest_tool_call_index = next(
+        (
+            index for index in range(len(messages) - 1, -1, -1)
+            if messages[index].get("role") == "assistant"
+            and messages[index].get("tool_calls")
+        ),
+        None,
+    )
+
+    if latest_tool_call_index is not None:
+        latest_exchange = messages[latest_tool_call_index:]
+        compacted.extend(
+            dict(item, content=(item.get("content") or "")[:2500])
+            if item.get("role") == "tool"
+            else item
+            for item in latest_exchange
+        )
+    elif user_message is not None:
+        compacted[1]["content"] = user_message.get("content", "")[:3000]
+
+    return compacted
+
 
 SYSTEM_PROMPT = """You are an academic research assistant for an arXiv research corpus.
 
@@ -66,12 +102,26 @@ class ResearchAgent:
         for round_index in range(self.max_tool_rounds + 1):
             force_final = retrieval_succeeded or round_index >= self.max_tool_rounds
 
-            response = self.llm.complete(
-                messages=messages,
-                tools=self.tool_definitions,
-                tool_choice="none" if force_final else "auto",
-                max_completion_tokens=self.max_completion_tokens,
-            )
+            completion_kwargs = {
+                "tools": self.tool_definitions,
+                "tool_choice": "none" if force_final else "auto",
+                "max_completion_tokens": self.max_completion_tokens,
+            }
+            try:
+                response = self.llm.complete(
+                    messages=messages,
+                    **completion_kwargs,
+                )
+            except TokenBudgetExceededError:
+                compacted = compact_messages(messages)
+                if compacted == messages:
+                    raise
+                logger.warning("LLM context exceeded; retrying with compacted context")
+                messages = compacted
+                response = self.llm.complete(
+                    messages=messages,
+                    **completion_kwargs,
+                )
 
             if not response.choices:
                 raise RuntimeError("The LLM returned no completion choices.")
