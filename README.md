@@ -475,9 +475,8 @@ Implementation: `src/agent.py`
 4. Processes the model response and requested tool call.
 5. Validates tool arguments.
 6. Executes the selected tool.
-7. Returns tool output to the model context.
-8. Returns validated tool output to the model as a tool message.
-9. Produces the final response.
+7. Returns validated tool output to the model as a tool message.
+8. Produces the final response.
 
 Malformed JSON, non-object arguments, unknown tools, and schema-validation failures are caught and returned as bounded tool error messages. Tool execution is limited by a maximum number of rounds, duplicate calls are not repeated, and tool output is truncated before it can consume an unbounded amount of context.
 
