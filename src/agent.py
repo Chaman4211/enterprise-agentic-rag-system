@@ -40,7 +40,8 @@ def compact_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
             for item in latest_exchange
         )
     elif user_message is not None:
-        compacted[1]["content"] = user_message.get("content", "")[:3000]
+        original_query = user_message.get("content", "")
+        compacted[1]["content"] = original_query[:max(1000, len(original_query) // 2)]
 
     return compacted
 
@@ -114,13 +115,17 @@ class ResearchAgent:
                 )
             except TokenBudgetExceededError:
                 compacted = compact_messages(messages)
-                if compacted == messages:
+                retry_kwargs = dict(completion_kwargs)
+                retry_kwargs["max_completion_tokens"] = max(
+                    256, self.max_completion_tokens // 2
+                )
+                if compacted == messages and retry_kwargs == completion_kwargs:
                     raise
-                logger.warning("LLM context exceeded; retrying with compacted context")
+                logger.warning("LLM context exceeded; retrying with reduced context budget")
                 messages = compacted
                 response = self.llm.complete(
                     messages=messages,
-                    **completion_kwargs,
+                    **retry_kwargs,
                 )
 
             if not response.choices:
