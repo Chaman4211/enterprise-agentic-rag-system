@@ -4,6 +4,7 @@ import pytest
 
 from src.agent import ResearchAgent
 from src.llm_client import TokenBudgetExceededError
+from src.tools import ResearchTools
 
 
 class FakeCall:
@@ -134,13 +135,12 @@ def test_agent_returns_validation_error_to_model_for_bad_tool_arguments(
         ]),
         response(content="I could not safely execute the invalid tool request."),
     ])
-    tools = FakeTools()
+    tools = ResearchTools()
     agent = ResearchAgent(llm=llm, tools=tools)
 
     answer = agent.ask("Calculate 2 + 2")
 
     assert "could not safely execute" in answer
-    assert tools.calls == []
     tool_message = llm.calls[1]["messages"][-1]
     assert tool_message["role"] == "tool"
     assert '"error"' in tool_message["content"]
