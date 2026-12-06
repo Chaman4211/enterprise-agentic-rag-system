@@ -22,7 +22,7 @@
 <img src="https://img.shields.io/badge/Parallax%20Labs-Cohort%204-8957E5?style=for-the-badge" alt="Parallax Labs Cohort 4"/>
 <img src="https://img.shields.io/badge/Track-B%20%7C%20Autonomous%20Agents-6F42C1?style=for-the-badge" alt="Track B"/>
 <img src="https://img.shields.io/badge/Week%203-Implemented-238636?style=for-the-badge" alt="Week 3 Implemented"/>
-<img src="https://img.shields.io/badge/Tests-96%20Passed-success?style=for-the-badge&logo=pytest" alt="Tests"/>
+<img src="https://img.shields.io/badge/Tests-106%20Passed-success?style=for-the-badge&logo=pytest" alt="Tests"/>
 
 <br/><br/>
 
@@ -78,7 +78,7 @@ The development follows a six-week engineering roadmap, beginning with large-sca
 | Embedding throughput | **33.94 chunks/sec** |
 | Average retrieval latency | **8.42 ms** |
 | Retrieval P95 latency | **10.41 ms** |
-| Automated tests passing | **96** |
+| Automated tests passing | **106** |
 
 <br/>
 
@@ -105,7 +105,7 @@ The development follows a six-week engineering roadmap, beginning with large-sca
 
 <br/>
 
-<img src="https://progress-bar.dev/50/?scale=6&title=Development%20Milestones&width=550&color=238636&suffix=%25" alt="Development milestone progress"/>
+<img src="https://img.shields.io/badge/Development%20Milestones-3%2F6%20Completed-238636?style=for-the-badge" alt="Development milestone progress: 3 of 6 completed"/>
 
 <sub>Three of six development milestones implemented.</sub>
 
@@ -587,10 +587,10 @@ The project contains automated tests for preprocessing, chunking, retrieval, age
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/96-Tests%20Passed-238636?style=for-the-badge&logo=pytest&logoColor=white"/>
+<img src="https://img.shields.io/badge/106-Tests%20Passed-238636?style=for-the-badge&logo=pytest&logoColor=white"/>
 
 ```text
-96 passed in 8.57s
+106 passed in 7.70s
 ```
 
 </div>
@@ -877,7 +877,7 @@ Project data-handling practices:
 - [x] Input guardrails implemented.
 - [x] Title-aware retrieval context implemented.
 - [x] Process memory profiling added.
-- [x] 96 automated tests passing.
+- [x] 106 automated tests passing.
 - [x] Ruff checks passing.
 
 ### Upcoming Work
