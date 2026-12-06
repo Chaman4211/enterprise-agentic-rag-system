@@ -441,7 +441,8 @@ Implementation: `src/llm_client.py`
 - Groq API integration.
 - Configurable primary and fallback models.
 - Native function/tool-calling support.
-- Structured tool-call handling and API error handling.
+- Configured request timeout and bounded primary-to-fallback handling for retryable connection, timeout, rate-limit, and transient server failures.
+- Context-length error detection with a single reduced-context retry; non-retryable request errors are surfaced instead of repeatedly calling the API.
 
 | Role | Configured model |
 |:---|:---|
@@ -474,8 +475,12 @@ Implementation: `src/agent.py`
 4. Processes the model response and requested tool call.
 5. Validates tool arguments.
 6. Executes the selected tool.
-7. Returns tool output to the model context.
+7. Returns validated tool output to the model as a tool message.
 8. Produces the final response.
+
+Malformed JSON, non-object arguments, unknown tools, and schema-validation failures are caught and returned as bounded tool error messages. Tool execution is limited by a maximum number of rounds, duplicate calls are not repeated, and tool output is truncated before it can consume an unbounded amount of context.
+
+If the provider rejects a request for exceeding its context window, the client identifies the token-budget error. The agent retries once with older conversation/tool context compacted and a reduced completion-token allowance. If the reduced request still exceeds the provider limit, the error is surfaced rather than entering an endless retry loop.
 
 ```mermaid
 flowchart TD
@@ -528,17 +533,7 @@ Keep the actual API key in the local `.env` file. Do not commit secrets.
 
 ### 7.9 Week 3 Validation
 
-Latest recorded automated test result:
-
-```text
-96 passed in 8.57s
-```
-
-Ruff validation:
-
-```text
-All checks passed!
-```
+The Week 3 tests cover primary/fallback model selection, retryable HTTP failures including request timeouts and rate limits, context-budget error detection, dynamic tool execution, malformed JSON and invalid tool arguments, prompt-injection rejection, off-topic rejection, and bounded context-overflow recovery.
 
 Run the tests and lint checks:
 

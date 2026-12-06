@@ -12,6 +12,28 @@ DEFAULT_FALLBACK_MODEL = "openai/gpt-oss-20b"
 RETRYABLE_STATUS_CODES = {408, 409, 429, 500, 502, 503, 504}
 
 
+class TokenBudgetExceededError(RuntimeError):
+    """Raised when the provider rejects a request because its context is too large."""
+
+
+def is_token_budget_error(error: Exception) -> bool:
+    status_code = getattr(error, "status_code", None)
+    details = f"{error} {getattr(error, 'body', '')}".lower()
+    if status_code == 413:
+        return True
+    return status_code == 400 and any(
+        marker in details
+        for marker in (
+            "context_length_exceeded",
+            "maximum context length",
+            "context window",
+            "too many tokens",
+            "token limit",
+            "request too large",
+        )
+    )
+
+
 def is_retryable_error(error: Exception) -> bool:
     if isinstance(error, (APIConnectionError, APITimeoutError, RateLimitError)):
         return True
@@ -66,6 +88,12 @@ class GroqLLMClient:
                     logger.warning("LLM fallback succeeded using %s", model)
                 return response
             except Exception as error:
+                if is_token_budget_error(error):
+                    raise TokenBudgetExceededError(
+                        "The LLM request exceeded the model context budget. "
+                        "Reduce conversation or tool-result context and retry."
+                    ) from error
+
                 last_error = error
                 has_fallback = index < len(self.models) - 1
 

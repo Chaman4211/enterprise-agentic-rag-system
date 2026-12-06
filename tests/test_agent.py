@@ -3,6 +3,8 @@ from types import SimpleNamespace
 import pytest
 
 from src.agent import ResearchAgent
+from src.llm_client import TokenBudgetExceededError
+from src.tools import ResearchTools
 
 
 class FakeCall:
@@ -113,3 +115,75 @@ def test_agent_enforces_tool_round_limit():
 
     with pytest.raises(RuntimeError, match="exceeded"):
         agent.ask("Calculate 1 + 1 and then calculate 2 + 2")
+
+
+
+@pytest.mark.parametrize(
+    "tool_arguments",
+    [
+        "{malformed-json",
+        '[]',
+        '{"expression": "2 + 2", "unexpected": true}',
+    ],
+)
+def test_agent_returns_validation_error_to_model_for_bad_tool_arguments(
+    tool_arguments,
+):
+    llm = FakeLLM([
+        response(tool_calls=[
+            FakeCall("calculate", tool_arguments)
+        ]),
+        response(content="I could not safely execute the invalid tool request."),
+    ])
+    tools = ResearchTools()
+    agent = ResearchAgent(llm=llm, tools=tools)
+
+    answer = agent.ask("Calculate 2 + 2")
+
+    assert "could not safely execute" in answer
+    tool_message = llm.calls[1]["messages"][-1]
+    assert tool_message["role"] == "tool"
+    assert '"error"' in tool_message["content"]
+
+
+def test_agent_retries_once_with_compacted_context_after_token_overflow():
+    class OverflowThenSuccessLLM:
+        def __init__(self):
+            self.calls = []
+
+        def complete(self, **kwargs):
+            self.calls.append(kwargs)
+            if len(self.calls) == 1:
+                raise TokenBudgetExceededError("context budget exceeded")
+            return response(content="Recovered after reducing context.")
+
+    llm = OverflowThenSuccessLLM()
+    agent = ResearchAgent(llm=llm, tools=FakeTools())
+    query = "Explain research methods. " + ("research context " * 150)
+
+    answer = agent.ask(query)
+
+    assert answer == "Recovered after reducing context."
+    assert len(llm.calls) == 2
+    assert len(llm.calls[1]["messages"][-1]["content"]) < len(
+        llm.calls[0]["messages"][-1]["content"]
+    )
+    assert llm.calls[1]["max_completion_tokens"] < llm.calls[0]["max_completion_tokens"]
+
+
+def test_agent_propagates_second_token_overflow_without_infinite_retry():
+    class AlwaysOverflowLLM:
+        def __init__(self):
+            self.calls = 0
+
+        def complete(self, **kwargs):
+            self.calls += 1
+            raise TokenBudgetExceededError("context budget exceeded")
+
+    llm = AlwaysOverflowLLM()
+    agent = ResearchAgent(llm=llm, tools=FakeTools())
+
+    with pytest.raises(TokenBudgetExceededError):
+        agent.ask("Explain research methods")
+
+    assert llm.calls == 2

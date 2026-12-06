@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from src.llm_client import GroqLLMClient
+from src.llm_client import GroqLLMClient, TokenBudgetExceededError
 
 
 class MockAPIError(Exception):
@@ -99,4 +99,27 @@ def test_duplicate_model_is_not_called_twice():
     llm.models = (llm.primary_model, llm.fallback_model)
 
     assert llm.complete([{"role": "user", "content": "Hello"}]) is expected
+    assert completions.models == ["openai/gpt-oss-120b"]
+
+
+
+def test_request_timeout_uses_fallback_model():
+    expected = object()
+    llm, completions = make_client([MockAPIError(408), expected])
+
+    assert llm.complete([{"role": "user", "content": "Hello"}]) is expected
+    assert completions.models == [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+    ]
+
+
+def test_context_length_error_is_reported_for_agent_recovery():
+    error = MockAPIError(400)
+    error.args = ("context_length_exceeded: maximum context length reached",)
+    llm, completions = make_client([error])
+
+    with pytest.raises(TokenBudgetExceededError, match="context budget"):
+        llm.complete([{"role": "user", "content": "Hello"}])
+
     assert completions.models == ["openai/gpt-oss-120b"]

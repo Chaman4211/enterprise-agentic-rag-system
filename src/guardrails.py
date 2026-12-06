@@ -40,15 +40,16 @@ def is_research_query(query: str) -> bool:
         "retrieval", "embedding", "vector", "rag", "llm", "science",
         "mathemat", "calculate", "equation", "experiment", "method",
         "analysis", "computer science", "programming", "engineering",
-        "statistics", "benchmark", "architecture",
+        "statistics", "benchmark", "architecture", "transformer",
+        "computer", "software", "database", "operating system",
+        "cybersecurity", "robotics", "physics", "chemistry",
+        "biology", "genomics", "protein", "astronomy", "climate",
+        "neuroscience", "medicine", "materials science", "electrical",
+        "mechanical", "civil engineering", "thermodynamics",
+        "optimization", "optimisation", "probability", "regression",
+        "classification", "reinforcement learning", "natural language",
+        "computer vision", "distributed systems", "networking",
+        "compiler", "cryptography", "information theory",
     )
 
-    if any(term in text for term in research_terms):
-        return True
-
-    question_starters = (
-        "what ", "why ", "how ", "explain ", "compare ",
-        "define ", "summarize ", "summarise ", "calculate ",
-        "find ", "describe ",
-    )
-    return text.startswith(question_starters)
+    return any(term in text for term in research_terms)
