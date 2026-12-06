@@ -115,9 +115,9 @@ The development follows a six-week engineering roadmap, beginning with large-sca
 
 ## 🏗️ 04. System Architecture
 
-### Current Implementation — Weeks 1 and 2
+### Current Implementation — Weeks 1 to 3
 
-The current implementation includes document collection, preprocessing, token-aware chunking, embedding generation, persistent vector storage, and semantic retrieval.
+The implemented foundation includes document collection, preprocessing, token-aware chunking, embedding generation, persistent vector storage, semantic retrieval, Groq-backed LLM integration, validated tool calling, and input guardrails. LangGraph orchestration, corrective retrieval, and the streaming API remain future milestones.
 
 ```mermaid
 flowchart TD
@@ -131,14 +131,31 @@ flowchart TD
     H --> I["🔎 Semantic Retrieval"]
     I --> J["Relevant Document Chunks"]
 
-    K["Automated Tests"] --> D
-    K --> F
-    K --> I
+    U["User Research Query"] --> K["Input Guardrails"]
+    K --> L["Groq LLM Client"]
+    L --> M{"Native Tool Call?"}
+    M -->|retrieve_papers| I
+    M -->|calculate| N["Safe Calculator"]
+    M -->|search_paper_metadata| O["Metadata Search"]
+    I --> P["Pydantic Argument Validation"]
+    N --> P
+    O --> P
+    P --> Q["Tool Result to LLM"]
+    Q --> L
+    M -->|No tool call| R["Final LLM Response"]
+
+    K1["Automated Tests"] --> D
+    K1 --> F
+    K1 --> I
+    K1 --> K
+    K1 --> L
 
     style A fill:#1d4ed8,color:#fff
     style E fill:#164e63,color:#fff
     style H fill:#6d28d9,color:#fff
     style J fill:#15803d,color:#fff
+    style L fill:#6d28d9,color:#fff
+    style R fill:#15803d,color:#fff
 ```
 
 ### Target Architecture — Complete Six-Week System
@@ -502,6 +519,7 @@ Implementation: `src/guardrails.py`
 - Prompt-injection detection.
 - Rejection of unsupported or off-topic requests.
 - Input validation before agent execution.
+- Tool arguments validated against strict Pydantic schemas before execution.
 
 ### 7.6 Title-Aware Retrieval Context
 
@@ -615,14 +633,14 @@ python -m compileall -q src scripts tests
 
 ### Test Coverage
 
-- Text preprocessing and validation.
-- Unicode and HTML handling.
-- Metadata preservation.
-- Token-aware chunk generation.
-- Overlap and token offsets.
-- Empty and invalid chunk inputs.
-- Semantic retrieval validation.
+- Text preprocessing, Unicode/HTML handling, and metadata preservation.
+- Token-aware chunk generation, overlap, offsets, and title context.
+- Vector-store configuration and semantic retrieval validation.
 - Query and top-k validation.
+- Agent tool-call cycles and final response handling.
+- Tool argument parsing, strict schema validation, and safe calculator behavior.
+- Prompt-injection and off-topic guardrails.
+- LLM primary/fallback selection, timeout/rate-limit handling, and context-budget recovery.
 
 ---
 
@@ -656,7 +674,7 @@ The project uses Conda for environment management and CPU-compatible machine lea
 - Hugging Face account for dataset collection.
 - Sufficient disk space for local datasets and vector storage.
 
-### 10.1 Clone the Repository
+### 11.1 Clone the Repository
 
 ```bash
 git clone https://github.com/Chaman4211/enterprise-agentic-rag-system.git
@@ -664,7 +682,7 @@ git clone https://github.com/Chaman4211/enterprise-agentic-rag-system.git
 cd enterprise-agentic-rag-system
 ```
 
-### 10.2 Create the Environment
+### 11.2 Create the Environment
 
 ```bash
 conda create -n agentic-rag python=3.11 -y
@@ -672,7 +690,7 @@ conda create -n agentic-rag python=3.11 -y
 conda activate agentic-rag
 ```
 
-### 10.3 Install Dependencies
+### 11.3 Install Dependencies
 
 ```bash
 python -m pip install --upgrade pip
@@ -680,13 +698,13 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### 10.4 Run Tests
+### 11.4 Run Tests
 
 ```bash
 python -m pytest -q
 ```
 
-### 10.5 Explore the Week 2 Pipeline
+### 11.5 Explore the Week 2 Pipeline
 
 Profile token lengths:
 
@@ -720,7 +738,7 @@ python scripts/benchmark_retrieval.py
 
 **Important:** Full-corpus ingestion has already been completed in the development environment. The local ChromaDB database is stored in `data/chroma/` and is excluded from Git. Do not rerun full ingestion unnecessarily.
 
-### 10.6 Dataset Collection and Preprocessing
+### 11.6 Dataset Collection and Preprocessing
 
 For a fresh environment, the original Week 1 pipeline includes:
 
@@ -768,13 +786,24 @@ enterprise-agentic-rag-system/
 │   ├── preprocessing.py
 │   ├── chunking.py
 │   ├── vector_store.py
-│   └── retrieval.py
+│   ├── retrieval.py
+│   ├── llm_client.py
+│   ├── agent.py
+│   ├── tools.py
+│   ├── tool_schemas.py
+│   └── guardrails.py
 │
 ├── tests/
 │   ├── __init__.py
 │   ├── test_preprocessing.py
 │   ├── test_chunking.py
-│   └── test_retrieval.py
+│   ├── test_retrieval.py
+│   ├── test_vector_store.py
+│   ├── test_title_context.py
+│   ├── test_agent.py
+│   ├── test_tools.py
+│   ├── test_llm_client.py
+│   └── test_guardrails.py
 │
 ├── notebooks/
 ├── docs/
@@ -808,6 +837,11 @@ enterprise-agentic-rag-system/
 | Environment Management | Conda |
 | Version Control | Git & GitHub |
 | Operating System | Ubuntu Linux |
+| LLM Provider | Groq API |
+| LLM Models | Configurable GPT-OSS primary/fallback models |
+| Agent Tooling | Native function calling with Pydantic validation |
+| Agent Safety | Input guardrails and bounded tool execution |
+| Process Monitoring | psutil RSS and peak-memory profiling |
 
 </div>
 
@@ -815,11 +849,10 @@ enterprise-agentic-rag-system/
 
 | Technology | Planned Purpose |
 |:---|:---|
-| LangGraph | Stateful agent orchestration |
-| LLM Integration | Context-aware response generation |
-| Function Calling | Tool execution |
-| FastAPI | Streaming API |
-| Evaluation Framework | Retrieval and response evaluation |
+| LangGraph | Stateful multi-step agent orchestration |
+| Corrective Retrieval | Retrieval grading and query reformulation |
+| FastAPI | Streaming API endpoints |
+| Evaluation Framework | Retrieval quality and response-fidelity evaluation |
 
 ---
 
