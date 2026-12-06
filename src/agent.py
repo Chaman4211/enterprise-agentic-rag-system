@@ -117,7 +117,7 @@ class ResearchAgent:
                 compacted = compact_messages(messages)
                 retry_kwargs = dict(completion_kwargs)
                 retry_kwargs["max_completion_tokens"] = max(
-                    256, self.max_completion_tokens // 2
+                    1, self.max_completion_tokens // 2
                 )
                 if compacted == messages and retry_kwargs == completion_kwargs:
                     raise
