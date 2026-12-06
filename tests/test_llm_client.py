@@ -115,9 +115,6 @@ def test_request_timeout_uses_fallback_model():
 
 
 def test_context_length_error_is_reported_for_agent_recovery():
-    llm, completions = make_client([
-        MockAPIError(400)  # The message below simulates the provider response.
-    ])
     error = MockAPIError(400)
     error.args = ("context_length_exceeded: maximum context length reached",)
     llm, completions = make_client([error])
