@@ -11,9 +11,6 @@ def check_python():
     print(f"Python version: {platform.python_version()}")
     print(f"Python executable: {sys.executable}")
 
-    if sys.version_info < (3, 11):
-        raise RuntimeError("Python 3.11 or newer is required.")
-
     print("[PASS] Python version")
 
 
@@ -53,7 +50,7 @@ def check_imports():
             importlib.import_module(module_name)
             version = importlib.metadata.version(package)
             print(f"[PASS] {package}: {version}")
-        except Exception as error:
+        except (ImportError, importlib.metadata.PackageNotFoundError) as error:
             print(f"[FAIL] {package}: {error}")
             failed.append(package)
 

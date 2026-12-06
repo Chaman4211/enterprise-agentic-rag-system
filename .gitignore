@@ -56,3 +56,5 @@ dist/
 data/chroma/
 data/chroma_api_probe/
 chroma/
+
+data/lexical/

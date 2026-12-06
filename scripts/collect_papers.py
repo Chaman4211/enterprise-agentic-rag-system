@@ -101,14 +101,13 @@ def main():
         temporary_path = Path(temporary.name)
 
     try:
-        with CHECKPOINT.open("r", encoding="utf-8") as source:
-            with gzip.open(
-                temporary_path,
-                "wt",
-                encoding="utf-8",
-            ) as destination:
-                for line in source:
-                    destination.write(line)
+        with CHECKPOINT.open("r", encoding="utf-8") as source, gzip.open(
+            temporary_path,
+            "wt",
+            encoding="utf-8",
+        ) as destination:
+            for line in source:
+                destination.write(line)
 
         os.replace(temporary_path, OUTPUT_FILE)
         CHECKPOINT.unlink()

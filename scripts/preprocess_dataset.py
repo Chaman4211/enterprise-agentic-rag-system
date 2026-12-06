@@ -1,8 +1,8 @@
 import gzip
 import json
 import os
-import tempfile
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -22,6 +22,7 @@ BATCH_SIZE = 100
 
 SCHEMA = pa.schema([
     ("id", pa.string()),
+    ("paper_title", pa.string()),
     ("text", pa.string()),
     ("source", pa.string()),
     ("created", pa.string()),
@@ -52,6 +53,7 @@ def make_row(record):
 
     return {
         "id": to_string(record.get("id")),
+        "paper_title": to_string(record.get("paper_title")),
         "text": text,
         "source": to_string(record.get("source")),
         "created": to_string(record.get("created")),

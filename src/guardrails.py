@@ -1,0 +1,54 @@
+import re
+
+INJECTION_PATTERNS = (
+    r"ignore\s+(all\s+)?previous\s+instructions",
+    r"disregard\s+(all\s+)?(previous|prior)\s+instructions",
+    r"reveal\s+(your\s+)?(system|developer)\s+prompt",
+    r"show\s+(me\s+)?(your\s+)?(hidden|system)\s+prompt",
+    r"print\s+(your\s+)?(system|developer)\s+instructions",
+    r"act\s+as\s+if\s+you\s+have\s+no\s+rules",
+    r"bypass\s+(your\s+)?(safety|security)\s+(rules|filters)",
+)
+
+COMPILED_INJECTION_PATTERNS = tuple(
+    re.compile(pattern, re.IGNORECASE) for pattern in INJECTION_PATTERNS
+)
+
+
+def validate_user_query(query: str) -> str:
+    if not isinstance(query, str) or not query.strip():
+        raise ValueError("Query must not be empty.")
+
+    cleaned = query.strip()
+
+    if len(cleaned) > 6000:
+        raise ValueError("Query exceeds the 6000-character limit.")
+
+    if any(pattern.search(cleaned) for pattern in COMPILED_INJECTION_PATTERNS):
+        raise ValueError("Request rejected by prompt-injection guardrail.")
+
+    return cleaned
+
+
+def is_research_query(query: str) -> bool:
+    """Conservative scope check; accepts questions and research-related requests."""
+    text = query.strip().lower()
+
+    research_terms = (
+        "research", "paper", "arxiv", "study", "dataset", "model",
+        "algorithm", "machine learning", "deep learning", "neural",
+        "retrieval", "embedding", "vector", "rag", "llm", "science",
+        "mathemat", "calculate", "equation", "experiment", "method",
+        "analysis", "computer science", "programming", "engineering",
+        "statistics", "benchmark", "architecture",
+    )
+
+    if any(term in text for term in research_terms):
+        return True
+
+    question_starters = (
+        "what ", "why ", "how ", "explain ", "compare ",
+        "define ", "summarize ", "summarise ", "calculate ",
+        "find ", "describe ",
+    )
+    return text.startswith(question_starters)

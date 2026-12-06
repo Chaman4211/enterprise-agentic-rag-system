@@ -58,10 +58,11 @@ def main():
     print("Shard downloaded. Reading locally...")
     added = 0
 
-    with gzip.open(shard_path, "rt", encoding="utf-8") as source:
-        with gzip.open(OUTPUT_FILE, "at", encoding="utf-8") as output:
-
-            for line in source:
+    with (
+        gzip.open(shard_path, "rt", encoding="utf-8") as source,
+        gzip.open(OUTPUT_FILE, "at", encoding="utf-8") as output,
+    ):
+        for line in source:
                 try:
                     record = json.loads(line)
                 except json.JSONDecodeError:

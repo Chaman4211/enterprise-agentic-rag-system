@@ -85,3 +85,148 @@ def test_empty_collection_returns_empty_results():
     results = semantic_search("machine learning", FakeModel(), EmptyCollection())
 
     assert results == []
+
+def test_lexical_search_returns_ranked_results(tmp_path):
+    import json
+    import sqlite3
+
+    from src.retrieval import lexical_search
+
+    index = tmp_path / "chunks.sqlite3"
+    connection = sqlite3.connect(index)
+    connection.execute(
+        """
+        CREATE VIRTUAL TABLE chunks USING fts5(
+            chunk_id UNINDEXED,
+            text,
+            metadata_json UNINDEXED,
+            tokenize='porter unicode61'
+        )
+        """
+    )
+    connection.executemany(
+        "INSERT INTO chunks VALUES (?, ?, ?)",
+        [
+            ("chunk-1", "Transformer self attention architecture", json.dumps({"document_id": "paper-1"})),
+            ("chunk-2", "Database indexing and query optimization", json.dumps({"document_id": "paper-2"})),
+        ],
+    )
+    connection.commit()
+    connection.close()
+
+    results = lexical_search("transformer attention", index, top_k=5)
+
+    assert len(results) == 1
+    assert results[0]["id"] == "chunk-1"
+    assert results[0]["metadata"]["document_id"] == "paper-1"
+    assert results[0]["bm25_score"] < 0
+
+
+def test_lexical_search_returns_empty_for_no_match(tmp_path):
+    import sqlite3
+
+    from src.retrieval import lexical_search
+
+    index = tmp_path / "chunks.sqlite3"
+    connection = sqlite3.connect(index)
+    connection.execute(
+        "CREATE VIRTUAL TABLE chunks USING fts5(chunk_id UNINDEXED, text, metadata_json UNINDEXED)"
+    )
+    connection.execute(
+        "INSERT INTO chunks VALUES (?, ?, ?)",
+        ("chunk-1", "database systems", "{}"),
+    )
+    connection.commit()
+    connection.close()
+
+    assert lexical_search("quantum physics", index) == []
+
+
+def test_lexical_search_requires_existing_index(tmp_path):
+    from src.retrieval import lexical_search
+
+    with pytest.raises(FileNotFoundError):
+        lexical_search("transformer", tmp_path / "missing.sqlite3")
+
+
+def test_hybrid_search_fuses_semantic_and_lexical_results(tmp_path):
+    import json
+    import sqlite3
+
+    from src.retrieval import hybrid_search
+
+    index = tmp_path / "chunks.sqlite3"
+    connection = sqlite3.connect(index)
+    connection.execute(
+        """
+        CREATE VIRTUAL TABLE chunks USING fts5(
+            chunk_id UNINDEXED, text, metadata_json UNINDEXED
+        )
+        """
+    )
+    connection.executemany(
+        "INSERT INTO chunks VALUES (?, ?, ?)",
+        [
+            ("chunk-1", "machine learning neural networks", json.dumps({"document_id": "paper-1"})),
+            ("chunk-3", "machine learning classification", json.dumps({"document_id": "paper-3"})),
+        ],
+    )
+    connection.commit()
+    connection.close()
+
+    model = FakeModel()
+    collection = FakeCollection()
+
+    results = hybrid_search(
+        "machine learning",
+        model,
+        collection,
+        top_k=5,
+        candidate_k=5,
+        lexical_index_path=index,
+    )
+
+    assert results
+    assert results[0]["id"] == "chunk-1"
+    assert results[0]["semantic_rank"] == 1
+    assert results[0]["lexical_rank"] >= 1
+    assert results[0]["retrieval_methods"] == ["semantic", "lexical"]
+    assert results[0]["rrf_score"] > 0
+    assert any(item["id"] == "chunk-3" for item in results)
+
+
+def test_hybrid_search_can_use_lexical_only(tmp_path):
+    import json
+    import sqlite3
+
+    from src.retrieval import hybrid_search
+
+    index = tmp_path / "chunks.sqlite3"
+    connection = sqlite3.connect(index)
+    connection.execute(
+        "CREATE VIRTUAL TABLE chunks USING fts5(chunk_id UNINDEXED, text, metadata_json UNINDEXED)"
+    )
+    connection.execute(
+        "INSERT INTO chunks VALUES (?, ?, ?)",
+        ("chunk-1", "transformer attention", json.dumps({})),
+    )
+    connection.commit()
+    connection.close()
+
+    model = FakeModel()
+    collection = FakeCollection()
+
+    results = hybrid_search(
+        "transformer attention",
+        model,
+        collection,
+        lexical_index_path=index,
+        semantic_weight=0,
+        lexical_weight=1,
+    )
+
+    assert len(results) == 1
+    assert results[0]["id"] == "chunk-1"
+    assert results[0]["retrieval_methods"] == ["lexical"]
+    assert model.calls == []
+    assert collection.calls == []

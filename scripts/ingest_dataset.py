@@ -5,7 +5,6 @@ from pathlib import Path
 
 from datasets import load_dataset
 
-
 DATASET_NAME = "common-pile/arxiv_papers"
 
 

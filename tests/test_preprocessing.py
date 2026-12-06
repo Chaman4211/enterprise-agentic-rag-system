@@ -114,7 +114,7 @@ def test_clean_text_preserves_latex_inside_html():
 
 
 def test_detect_language_uses_first_1000_characters(monkeypatch):
-    import src.preprocessing as preprocessing
+    from src import preprocessing
 
     captured = {}
 

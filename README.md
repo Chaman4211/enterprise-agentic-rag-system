@@ -21,8 +21,8 @@
 </a>
 <img src="https://img.shields.io/badge/Parallax%20Labs-Cohort%204-8957E5?style=for-the-badge" alt="Parallax Labs Cohort 4"/>
 <img src="https://img.shields.io/badge/Track-B%20%7C%20Autonomous%20Agents-6F42C1?style=for-the-badge" alt="Track B"/>
-<img src="https://img.shields.io/badge/Week%202-Completed-238636?style=for-the-badge" alt="Week 2 Completed"/>
-<img src="https://img.shields.io/badge/Tests-32%20Passed-success?style=for-the-badge&logo=pytest" alt="Tests"/>
+<img src="https://img.shields.io/badge/Week%203-Implemented-238636?style=for-the-badge" alt="Week 3 Implemented"/>
+<img src="https://img.shields.io/badge/Tests-96%20Passed-success?style=for-the-badge&logo=pytest" alt="Tests"/>
 
 <br/><br/>
 
@@ -78,7 +78,7 @@ The development follows a six-week engineering roadmap, beginning with large-sca
 | Embedding throughput | **33.94 chunks/sec** |
 | Average retrieval latency | **8.42 ms** |
 | Retrieval P95 latency | **10.41 ms** |
-| Automated tests passing | **32** |
+| Automated tests passing | **96** |
 
 <br/>
 
@@ -98,16 +98,16 @@ The development follows a six-week engineering roadmap, beginning with large-sca
 |:---|:---:|
 | Week 01 — Data Ingestion & Preprocessing | ✅ Completed |
 | Week 02 — Semantic Chunking & Vector Database | ✅ Completed |
-| Week 03 — Retrieval & RAG Development | ⏳ Upcoming |
+| Week 03 — LLM Integration & Function Calling | ✅ Implemented |
 | Week 04 — Agentic Workflows & LangGraph | ⏳ Upcoming |
 | Week 05 — Evaluation & Optimization | ⏳ Upcoming |
 | Week 06 — Integration & Deployment | ⏳ Upcoming |
 
 <br/>
 
-<img src="https://progress-bar.dev/33/?scale=6&title=Development%20Milestones&width=550&color=238636&suffix=%25" alt="Development milestone progress"/>
+<img src="https://progress-bar.dev/50/?scale=6&title=Development%20Milestones&width=550&color=238636&suffix=%25" alt="Development milestone progress"/>
 
-<sub>Two of six development milestones completed.</sub>
+<sub>Three of six development milestones implemented.</sub>
 
 </div>
 
@@ -427,7 +427,131 @@ tests/
 
 ---
 
-## ⚡ 07. Performance Benchmarks
+## 🤖 07. Week 3 — LLM Integration & Function Calling
+
+<details open>
+<summary><strong>✅ Implemented — Autonomous Tool-Calling Foundation</strong></summary>
+
+Week 3 adds LLM integration and native function calling to the existing retrieval system. The agent can receive a query, select an available tool, validate its arguments, execute it, and use the result as context for its response.
+
+### 7.1 LLM Integration
+
+Implementation: `src/llm_client.py`
+
+- Groq API integration.
+- Configurable primary and fallback models.
+- Native function/tool-calling support.
+- Structured tool-call handling and API error handling.
+
+| Role | Configured model |
+|:---|:---|
+| Primary | `openai/gpt-oss-120b` |
+| Fallback | `openai/gpt-oss-20b` |
+
+### 7.2 Agent Tools
+
+Implementation: `src/tools.py`
+
+| Tool | Purpose |
+|:---|:---|
+| `retrieve_papers` | Retrieves relevant research-paper chunks from ChromaDB |
+| `calculate` | Performs mathematical calculations |
+| `search_paper_metadata` | Searches research-paper metadata |
+
+### 7.3 Pydantic Tool Schemas
+
+Implementation: `src/tool_schemas.py`
+
+Tool arguments are defined and validated with Pydantic schemas before execution, providing structured inputs and type validation.
+
+### 7.4 Agent Workflow
+
+Implementation: `src/agent.py`
+
+1. Receives a user query.
+2. Applies input guardrails.
+3. Sends the query and available tool definitions to the LLM.
+4. Processes the model response and requested tool call.
+5. Validates tool arguments.
+6. Executes the selected tool.
+7. Returns tool output to the model context.
+8. Produces the final response.
+
+```mermaid
+flowchart TD
+    A[User Query] --> B[Guardrails]
+    B --> C[LLM Client]
+    C --> D{Tool Call?}
+    D -->|Yes| E[Pydantic Validation]
+    E --> F[Execute Tool]
+    F --> G[Tool Result]
+    G --> C
+    D -->|No| H[Final Response]
+    C --> H
+```
+
+### 7.5 Guardrails
+
+Implementation: `src/guardrails.py`
+
+- Prompt-injection detection.
+- Rejection of unsupported or off-topic requests.
+- Input validation before agent execution.
+
+### 7.6 Title-Aware Retrieval Context
+
+Implementation: `src/chunking.py`
+
+Paper titles are included in embedding text when available, using the format:
+
+```text
+Title: Research Paper Title | Original Chunk Text
+```
+
+The extracted title is also retained as chunk metadata when available, providing additional paper-level context during retrieval.
+
+### 7.7 Memory Profiling
+
+The project uses `psutil` to monitor process memory, including current resident set size (RSS) and peak resident memory usage.
+
+### 7.8 Environment Configuration
+
+The `.env.example` file documents the required configuration:
+
+```env
+GROQ_API_KEY=
+GROQ_MODEL=openai/gpt-oss-120b
+GROQ_FALLBACK_MODEL=openai/gpt-oss-20b
+```
+
+Keep the actual API key in the local `.env` file. Do not commit secrets.
+
+### 7.9 Week 3 Validation
+
+Latest recorded automated test result:
+
+```text
+96 passed in 8.57s
+```
+
+Ruff validation:
+
+```text
+All checks passed!
+```
+
+Run the tests and lint checks:
+
+```bash
+conda run --no-capture-output -n agentic-rag pytest -q
+conda run --no-capture-output -n agentic-rag ruff check .
+```
+
+</details>
+
+---
+
+## ⚡ 08. Performance Benchmarks
 
 <div align="center">
 
@@ -460,18 +584,18 @@ The pipeline and benchmarks were executed successfully without requiring dedicat
 
 ---
 
-## 🧪 08. Testing & Validation
+## 🧪 09. Testing & Validation
 
-The project contains automated tests for preprocessing, chunking, and retrieval.
+The project contains automated tests for preprocessing, chunking, retrieval, agent execution, guardrails, LLM integration, and tools.
 
 ### Latest Complete Test Run
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/32-Tests%20Passed-238636?style=for-the-badge&logo=pytest&logoColor=white"/>
+<img src="https://img.shields.io/badge/96-Tests%20Passed-238636?style=for-the-badge&logo=pytest&logoColor=white"/>
 
 ```text
-32 passed in 9.46s
+96 passed in 8.57s
 ```
 
 </div>
@@ -507,7 +631,7 @@ python -m compileall -q src scripts tests
 
 ---
 
-## 💻 09. Development Environment
+## 💻 10. Development Environment
 
 ### Verified Dependencies
 
@@ -526,7 +650,7 @@ The project uses Conda for environment management and CPU-compatible machine lea
 
 ---
 
-## 🚀 10. Getting Started
+## 🚀 11. Getting Started
 
 ### Prerequisites
 
@@ -619,7 +743,7 @@ The dataset collection and preprocessing scripts are retained as part of the ori
 
 ---
 
-## 📁 11. Repository Structure
+## 📁 12. Repository Structure
 
 ```text
 enterprise-agentic-rag-system/
@@ -671,7 +795,7 @@ enterprise-agentic-rag-system/
 
 ---
 
-## 🛠️ 12. Technology Stack
+## 🛠️ 13. Technology Stack
 
 <div align="center">
 
@@ -704,7 +828,7 @@ enterprise-agentic-rag-system/
 
 ---
 
-## 🔐 13. Data Integrity & Licensing
+## 🔐 14. Data Integrity & Licensing
 
 The source dataset contains multiple license types. The collected corpus must not be considered entirely public domain.
 
@@ -723,13 +847,13 @@ Project data-handling practices:
 
 ---
 
-## 🗺️ 14. Six-Week Engineering Roadmap
+## 🗺️ 15. Six-Week Engineering Roadmap
 
 | Week | Milestone | Main Deliverables | Status |
 |:---:|:---|:---|:---:|
 | 01 | Data Foundation | Ingestion, preprocessing, validation | ✅ |
 | 02 | Semantic Chunking & Vector DB | Chunking, embeddings, ChromaDB, retrieval baseline | ✅ |
-| 03 | Retrieval & RAG Development | Retrieval improvements and RAG pipeline | ⏳ |
+| 03 | LLM Integration & Function Calling | LLM client, tools, schemas, guardrails, agent execution | ✅ |
 | 04 | Agentic Workflows | LangGraph, tool calling, state management | ⏳ |
 | 05 | Evaluation & Optimization | Query rewriting, quality evaluation, performance | ⏳ |
 | 06 | Integration & Deployment | FastAPI, telemetry, final benchmarks and launch | ⏳ |
@@ -750,15 +874,22 @@ Project data-handling practices:
 - [x] Resumable ingestion and checkpoint recovery implemented.
 - [x] Semantic retrieval implemented.
 - [x] Ten-query retrieval benchmark completed.
-- [x] 32 automated tests passing.
+- [x] LLM client integration implemented.
+- [x] Primary and fallback model configuration added.
+- [x] Native function-calling tools implemented.
+- [x] Pydantic tool schemas added.
+- [x] Agent execution workflow implemented.
+- [x] Input guardrails implemented.
+- [x] Title-aware retrieval context implemented.
+- [x] Process memory profiling added.
+- [x] 96 automated tests passing.
+- [x] Ruff checks passing.
 
 ### Upcoming Work
 
 - [ ] Improve retrieval relevance.
 - [ ] Implement RAG response generation.
-- [ ] Integrate LLMs.
-- [ ] Build LangGraph agent workflows.
-- [ ] Implement tool and function calling.
+- [ ] Build advanced LangGraph agent workflows.
 - [ ] Add corrective retrieval and query reformulation.
 - [ ] Develop FastAPI streaming endpoints.
 - [ ] Evaluate response quality and system reliability.
@@ -766,7 +897,7 @@ Project data-handling practices:
 
 ---
 
-## 🧩 15. Engineering Principles
+## 🧩 16. Engineering Principles
 
 | Principle | Implementation |
 |:---|:---|
@@ -780,7 +911,7 @@ Project data-handling practices:
 
 ---
 
-## 👨‍💻 16. Developer
+## 👨‍💻 17. Developer
 
 <div align="center">
 

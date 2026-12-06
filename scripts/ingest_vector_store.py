@@ -13,7 +13,7 @@ from sentence_transformers import SentenceTransformer
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.chunking import chunk_text
+from src.chunking import chunk_text, extract_paper_title, prepare_embedding_text
 from src.vector_store import (
     DEFAULT_COLLECTION_NAME,
     get_vector_collection,
@@ -92,6 +92,9 @@ def build_metadata(record: dict[str, Any], chunk: dict[str, Any]) -> dict[str, A
         if value is not None:
             metadata[key] = str(value)
 
+    if record.get("paper_title"):
+        metadata["paper_title"] = str(record["paper_title"])
+
     metadata_json = record.get("metadata_json")
     if metadata_json:
         metadata["metadata_json"] = str(metadata_json)
@@ -100,6 +103,10 @@ def build_metadata(record: dict[str, Any], chunk: dict[str, Any]) -> dict[str, A
 
 
 def ingest_document(record, tokenizer, model, collection):
+    paper_title = extract_paper_title(record["text"])
+    if paper_title:
+        record["paper_title"] = paper_title
+
     chunks = chunk_text(
         record["text"],
         tokenizer,
@@ -111,7 +118,10 @@ def ingest_document(record, tokenizer, model, collection):
 
     for start in range(0, len(chunks), UPSERT_BATCH_SIZE):
         chunk_batch = chunks[start:start + UPSERT_BATCH_SIZE]
-        texts = [chunk["text"] for chunk in chunk_batch]
+        texts = [
+            prepare_embedding_text(chunk["text"], paper_title)
+            for chunk in chunk_batch
+        ]
 
         embeddings = model.encode(
             texts,
@@ -256,7 +266,7 @@ def main():
                     f"Documents: {processed_documents}/{target_documents} | "
                     f"Chunks: {ingested_chunks:,} | "
                     f"Elapsed: {elapsed / 60:.1f} min | "
-                    f"Memory: {memory_usage().get('VmRSS', 'unknown')}"
+                    f"Memory: {memory_usage().get('rss', 'unknown')}"
                 )
 
         if processed_documents >= target_documents:

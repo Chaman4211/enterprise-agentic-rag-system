@@ -2,7 +2,6 @@ from pathlib import Path
 
 import chromadb
 
-
 DEFAULT_COLLECTION_NAME = "agentic_rag_chunks"
 DEFAULT_DISTANCE_METRIC = "cosine"
 
@@ -36,13 +35,20 @@ def get_vector_collection(
 
 
 def memory_usage() -> dict[str, str]:
-    """Return process resident and peak memory from Linux procfs."""
-    values: dict[str, str] = {}
+    """Return cross-platform process memory usage."""
+    import sys
 
-    with open("/proc/self/status", encoding="utf-8") as status:
-        for line in status:
-            if line.startswith(("VmRSS:", "VmHWM:")):
-                key, value = line.split(":", 1)
-                values[key] = value.strip()
-
-    return values
+    import psutil
+    info = psutil.Process().memory_info()
+    result = {"rss": f"{info.rss / (1024 * 1024):.2f} MB"}
+    peak = getattr(info, "peak_wset", None)
+    if peak is None:
+        try:
+            import resource
+            peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+            if sys.platform != "darwin":
+                peak *= 1024
+        except (ImportError, AttributeError, OSError, ValueError):
+            peak = None
+    result["peak_rss"] = f"{peak / (1024 * 1024):.2f} MB" if peak is not None else "unavailable"
+    return result

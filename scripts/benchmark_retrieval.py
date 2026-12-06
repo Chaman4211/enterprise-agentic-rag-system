@@ -13,7 +13,6 @@ from sentence_transformers import SentenceTransformer
 from src.retrieval import semantic_search
 from src.vector_store import get_vector_collection
 
-
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 REPEATS = 3
 

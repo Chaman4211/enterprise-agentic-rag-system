@@ -10,6 +10,7 @@ import pyarrow.parquet as pq
 from sentence_transformers import SentenceTransformer
 
 from src.chunking import chunk_text
+from src.vector_store import memory_usage
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 DATASET = Path("data/processed/clean_corpus.parquet")
@@ -17,17 +18,6 @@ MAX_CHUNKS = 256
 BATCH_SIZE = 16
 TOTAL_CHUNKS = 527103
 
-
-def memory_usage():
-    result = {}
-
-    with open("/proc/self/status", encoding="utf-8") as status:
-        for line in status:
-            if line.startswith(("VmRSS:", "VmHWM:")):
-                key, value = line.split(":", 1)
-                result[key] = value.strip()
-
-    return result
 
 
 def main():

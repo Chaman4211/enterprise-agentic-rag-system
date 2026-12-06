@@ -5,6 +5,8 @@ from typing import Any
 from bs4 import BeautifulSoup
 from langdetect import DetectorFactory, LangDetectException, detect
 
+from src.chunking import extract_paper_title
+
 # Keep language detection results consistent between runs.
 DetectorFactory.seed = 0
 
@@ -81,6 +83,7 @@ def preprocess_record(
 
     # Preserve original fields and metadata.
     processed_record = record.copy()
+    processed_record["paper_title"] = extract_paper_title(raw_text)
     processed_record["text"] = cleaned
     processed_record["language"] = language
 
