@@ -21,8 +21,8 @@
 </a>
 <img src="https://img.shields.io/badge/Parallax%20Labs-Cohort%204-8957E5?style=for-the-badge" alt="Parallax Labs Cohort 4"/>
 <img src="https://img.shields.io/badge/Track-B%20%7C%20Autonomous%20Agents-6F42C1?style=for-the-badge" alt="Track B"/>
-<img src="https://img.shields.io/badge/Week%203-Implemented-238636?style=for-the-badge" alt="Week 3 Implemented"/>
-<img src="https://img.shields.io/badge/Tests-106%20Passed-success?style=for-the-badge&logo=pytest" alt="Tests"/>
+<img src="https://img.shields.io/badge/Week%204-Implemented-238636?style=for-the-badge" alt="Week 4 Implemented"/>
+<img src="https://img.shields.io/badge/Tests-115%20Passed-success?style=for-the-badge&logo=pytest" alt="Tests"/>
 
 <br/><br/>
 
@@ -78,7 +78,7 @@ The development follows a six-week engineering roadmap, beginning with large-sca
 | Embedding throughput | **33.94 chunks/sec** |
 | Average retrieval latency | **8.42 ms** |
 | Retrieval P95 latency | **10.41 ms** |
-| Automated tests passing | **106** |
+| Automated tests passing | **115** |
 
 <br/>
 
@@ -99,15 +99,15 @@ The development follows a six-week engineering roadmap, beginning with large-sca
 | Week 01 — Data Ingestion & Preprocessing | ✅ Completed |
 | Week 02 — Semantic Chunking & Vector Database | ✅ Completed |
 | Week 03 — LLM Integration & Function Calling | ✅ Completed |
-| Week 04 — Agentic Workflows & LangGraph | ⏳ Upcoming |
+| Week 04 — Agentic Workflows & LangGraph | ✅ Completed |
 | Week 05 — Evaluation & Optimization | ⏳ Upcoming |
 | Week 06 — Integration & Deployment | ⏳ Upcoming |
 
 <br/>
 
-<img src="https://img.shields.io/badge/Development%20Milestones-3%2F6%20Completed-238636?style=for-the-badge" alt="Development milestone progress: 3 of 6 completed"/>
+<img src="https://img.shields.io/badge/Development%20Milestones-4%2F6%20Completed-238636?style=for-the-badge" alt="Development milestone progress: 4 of 6 completed"/>
 
-<sub>Three of six development milestones implemented.</sub>
+<sub>Four of six development milestones implemented.</sub>
 
 </div>
 
@@ -115,9 +115,9 @@ The development follows a six-week engineering roadmap, beginning with large-sca
 
 ## 🏗️ 04. System Architecture
 
-### Current Implementation — Weeks 1 to 3
+### Current Implementation — Weeks 1 to 4
 
-The implemented foundation includes document collection, preprocessing, token-aware chunking, embedding generation, persistent vector storage, semantic retrieval, Groq-backed LLM integration, validated tool calling, and input guardrails. LangGraph orchestration, corrective retrieval, and the streaming API remain future milestones.
+The implemented system includes document collection, preprocessing, token-aware chunking, embedding generation, persistent vector storage, semantic retrieval, Groq-backed LLM integration, validated tool calling, input guardrails, and a LangGraph-based Corrective RAG workflow. Evaluation and the streaming API remain future milestones.
 
 ```mermaid
 flowchart TD
@@ -160,7 +160,7 @@ flowchart TD
 
 ### Target Architecture — Complete Six-Week System
 
-The following architecture represents the planned end-to-end system. Agent orchestration, corrective retrieval, and the streaming API are future milestones, not completed features.
+The following architecture represents the planned end-to-end system. The current implementation includes a LangGraph Corrective RAG workflow; evaluation, streaming API integration, and deployment remain future milestones.
 
 <div align="center">
 
@@ -564,6 +564,39 @@ conda run --no-capture-output -n agentic-rag ruff check .
 
 ---
 
+## 🧭 Week 4 — Agentic Workflows & LangGraph
+
+<details open>
+<summary><strong>✅ Implemented — Corrective RAG Workflow</strong></summary>
+
+Week 4 introduces a stateful Corrective Retrieval-Augmented Generation workflow using LangGraph. The graph evaluates retrieved documents and can reformulate the query when the initial retrieval is not sufficiently relevant.
+
+### Graph Implementation
+
+Implementation: `src/crag_graph.py`
+
+- Typed agent state tracks conversation messages, original and current queries, retrieved documents, iteration count, tool logs, relevance decisions, and the final answer.
+- LangGraph nodes handle retrieval, document grading, query rewriting, answer generation, and fallback responses.
+- Conditional routing sends relevant documents to generation and insufficient results through query reformulation and retrieval again.
+- Retrieval cycles are bounded to a maximum of three iterations.
+- Retrieval, grading, rewriting, and generation failures are handled with controlled error responses or fallback behavior.
+
+### Checkpointing and Conversation State
+
+The graph uses LangGraph `MemorySaver` checkpointing by default. Conversation state is maintained across invocations that reuse the same thread ID while the process remains running. This is in-memory persistence, not durable storage across process restarts.
+
+### Validation
+
+Implementation: `tests/test_crag_graph.py`
+
+Tests cover relevant retrieval, query rewriting, maximum iteration limits, fallback behavior, thread-based memory, prompt-injection rejection, and retrieval, grading, and rewriting failures.
+
+The graph tests use mocked LLM and retrieval dependencies, so they do not require live API calls or vector database access.
+
+</details>
+
+---
+
 ## ⚡ 08. Performance Benchmarks
 
 <div align="center">
@@ -599,16 +632,16 @@ The pipeline and benchmarks were executed successfully without requiring dedicat
 
 ## 🧪 09. Testing & Validation
 
-The project contains automated tests for preprocessing, chunking, retrieval, agent execution, guardrails, LLM integration, and tools.
+The project contains automated tests for preprocessing, chunking, retrieval, agent execution, guardrails, LLM integration, tools, and LangGraph Corrective RAG workflows.
 
 ### Latest Complete Test Run
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/106-Tests%20Passed-238636?style=for-the-badge&logo=pytest&logoColor=white"/>
+<img src="https://img.shields.io/badge/115-Tests%20Passed-238636?style=for-the-badge&logo=pytest&logoColor=white"/>
 
 ```text
-106 passed in 7.70s
+115 passed in 7.40s
 ```
 
 </div>
@@ -882,8 +915,8 @@ Project data-handling practices:
 | 01 | Data Foundation | Ingestion, preprocessing, validation | ✅ |
 | 02 | Semantic Chunking & Vector DB | Chunking, embeddings, ChromaDB, retrieval baseline | ✅ |
 | 03 | LLM Integration & Function Calling | LLM client, tools, schemas, guardrails, agent execution | ✅ |
-| 04 | Agentic Workflows | LangGraph, tool calling, state management | ⏳ |
-| 05 | Evaluation & Optimization | Query rewriting, quality evaluation, performance | ⏳ |
+| 04 | Agentic Workflows | LangGraph, state management, corrective retrieval | ✅ |
+| 05 | Evaluation & Optimization | Retrieval and response quality evaluation, performance optimization | ⏳ |
 | 06 | Integration & Deployment | FastAPI, telemetry, final benchmarks and launch | ⏳ |
 
 ### Completed Work
@@ -910,15 +943,17 @@ Project data-handling practices:
 - [x] Input guardrails implemented.
 - [x] Title-aware retrieval context implemented.
 - [x] Process memory profiling added.
-- [x] 106 automated tests passing.
+- [x] LangGraph stateful Corrective RAG workflow implemented.
+- [x] Semantic document relevance grading implemented.
+- [x] Query reformulation and bounded retrieval cycles implemented.
+- [x] MemorySaver thread-based checkpointing added.
+- [x] Graceful fallback and error handling implemented.
+- [x] 115 automated tests passing.
 - [x] Ruff checks passing.
 
 ### Upcoming Work
 
 - [ ] Improve retrieval relevance.
-- [ ] Implement RAG response generation.
-- [ ] Build advanced LangGraph agent workflows.
-- [ ] Add corrective retrieval and query reformulation.
 - [ ] Develop FastAPI streaming endpoints.
 - [ ] Evaluate response quality and system reliability.
 - [ ] Complete final integration and deployment.
