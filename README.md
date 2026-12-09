@@ -567,7 +567,7 @@ conda run --no-capture-output -n agentic-rag ruff check .
 ## 🧭 Week 4 — Agentic Workflows & LangGraph
 
 <details open>
-<summary><strong>✅ Implemented — Corrective RAG Workflow</strong></summary>
+<summary><strong>✅ Completed — Corrective RAG Workflow</strong></summary>
 
 Week 4 introduces a stateful Corrective Retrieval-Augmented Generation workflow using LangGraph. The graph evaluates retrieved documents and can reformulate the query when the initial retrieval is not sufficiently relevant.
 
