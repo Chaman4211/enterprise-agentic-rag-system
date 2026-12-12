@@ -42,14 +42,16 @@ def groq_tool_definitions() -> list[dict]:
     }
 
     for name, schema in TOOL_SCHEMAS.items():
-        definitions.append({
-            "type": "function",
-            "function": {
-                "name": name,
-                "description": descriptions[name],
-                "parameters": schema.model_json_schema(),
-                "strict": True,
-            },
-        })
+        definitions.append(
+            {
+                "type": "function",
+                "function": {
+                    "name": name,
+                    "description": descriptions[name],
+                    "parameters": schema.model_json_schema(),
+                    "strict": True,
+                },
+            }
+        )
 
     return definitions

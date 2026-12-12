@@ -49,8 +49,6 @@ def test_skip_front_matter_before_title_heading():
     )
 
 
-
-
 def test_extract_title_with_unmarked_lowercase_continuation():
     text = chr(10).join(
         [
@@ -115,8 +113,11 @@ def test_prepare_embedding_text_without_title_is_unchanged():
     assert prepare_embedding_text(original) == original
     assert prepare_embedding_text(original, "  ") == original
 
+
 def test_extended_abstract_is_valid_part_of_title():
-    text = "# Simple, Linear-time Modular Decomposition(Extended Abstract)111Marc Tedder"
+    text = (
+        "# Simple, Linear-time Modular Decomposition(Extended Abstract)111Marc Tedder"
+    )
     assert extract_paper_title(text) == (
         "Simple, Linear-time Modular Decomposition(Extended Abstract)"
     )
@@ -150,6 +151,7 @@ def test_latex_thanks_footnote_is_removed():
 def test_standalone_abstract_heading_is_rejected():
     assert extract_paper_title("# Abstract") is None
 
+
 def test_extract_title_with_at_symbol_not_email():
     text = (
         "# The exchange coupling between the valence electrons of the fullerene cage\n"
@@ -177,9 +179,7 @@ def test_at_symbol_in_lhc_title_is_valid():
         "# QCD studies in the forward region @ LHCb\n"
         "Victor Coco victor.coco@cern.ch on behalf of LHCb collaboration"
     )
-    assert extract_paper_title(text) == (
-        "QCD studies in the forward region @ LHCb"
-    )
+    assert extract_paper_title(text) == ("QCD studies in the forward region @ LHCb")
 
 
 def test_lowercase_author_line_before_email_is_not_appended():
@@ -192,7 +192,6 @@ def test_lowercase_author_line_before_email_is_not_appended():
     assert extract_paper_title(text) == (
         "contact structure on 2-step nilpotent lie groups"
     )
-
 
 
 def test_extract_title_with_uppercase_continuation_and_inline_footnote():
@@ -227,6 +226,7 @@ def test_extract_title_with_short_uppercase_continuation():
     assert extract_paper_title(text) == (
         "On Cuspidal Representations of General Linear Groups over Discrete Valuation Rings"
     )
+
 
 def test_extract_title_stops_before_author_lines():
     cases = [
@@ -284,6 +284,7 @@ def test_extract_title_stops_before_author_lines():
     for lines, expected in cases:
         assert extract_paper_title("\n".join(lines)) == expected
 
+
 def test_extract_title_handles_author_footnotes_and_title_thanks():
     cases = [
         (
@@ -309,3 +310,21 @@ Interior Point Algorithms††thanks: This material is based upon work supporte
 
     for raw_text, expected in cases:
         assert extract_paper_title(raw_text) == expected
+
+
+def test_numeric_111_at_start_of_title_is_preserved():
+    assert (
+        extract_paper_title("# 111 Years of Scientific Discovery")
+        == "111 Years of Scientific Discovery"
+    )
+
+
+def test_111th_inside_title_is_preserved():
+    assert (
+        extract_paper_title("# The 111th Meridian: A Mathematical Study")
+        == "The 111th Meridian: A Mathematical Study"
+    )
+
+
+def test_title_ending_in_111_is_preserved():
+    assert extract_paper_title("# A Study of 111") == "A Study of 111"

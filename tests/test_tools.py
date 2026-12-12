@@ -60,13 +60,15 @@ def test_metadata_search_returns_matching_paper(tmp_path):
     import pyarrow.parquet as pq
 
     dataset = tmp_path / "papers.parquet"
-    table = pa.table({
-        "id": ["paper-1"],
-        "text": ["# Neural Retrieval Systems 111 Authors\nAbstract text"],
-        "source": ["arxiv"],
-        "url": ["https://example.org/paper-1"],
-        "metadata_json": ['{"title": "Neural Retrieval Systems"}'],
-    })
+    table = pa.table(
+        {
+            "id": ["paper-1"],
+            "text": ["# Neural Retrieval Systems 111 Authors\nAbstract text"],
+            "source": ["arxiv"],
+            "url": ["https://example.org/paper-1"],
+            "metadata_json": ['{"title": "Neural Retrieval Systems"}'],
+        }
+    )
     pq.write_table(table, dataset)
 
     tools = ResearchTools(dataset=dataset)
@@ -75,3 +77,26 @@ def test_metadata_search_returns_matching_paper(tmp_path):
     assert result["count"] == 1
     assert result["results"][0]["id"] == "paper-1"
     assert result["results"][0]["title"] == "Neural Retrieval Systems"
+
+
+def test_metadata_search_preserves_numeric_111_in_title(tmp_path):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    dataset = tmp_path / "papers.parquet"
+    table = pa.table(
+        {
+            "id": ["paper-111"],
+            "text": ["# The 111th Meridian: A Mathematical Study\nAbstract text"],
+            "source": ["arxiv"],
+            "url": ["https://example.org/paper-111"],
+            "metadata_json": ['{"title": "The 111th Meridian"}'],
+        }
+    )
+    pq.write_table(table, dataset)
+
+    tools = ResearchTools(dataset=dataset)
+    result = tools.search_paper_metadata("meridian mathematical")
+
+    assert result["count"] == 1
+    assert result["results"][0]["title"] == ("The 111th Meridian: A Mathematical Study")

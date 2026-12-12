@@ -43,3 +43,7 @@ def test_completely_off_topic_requests_are_rejected_by_scope_check(query):
 
 def test_academic_question_is_in_scope():
     assert is_research_query("What is retrieval augmented generation?")
+
+
+def test_technical_explanatory_question_without_research_keywords_is_accepted():
+    assert is_research_query("How does LoRA work?")
