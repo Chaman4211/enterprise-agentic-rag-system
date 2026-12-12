@@ -26,10 +26,7 @@ def extract_paper_title(text: str) -> str | None:
         else:
             continue
 
-        if (
-            _looks_like_publication_metadata(title_parts[0])
-            and next_index < limit
-        ):
+        if _looks_like_publication_metadata(title_parts[0]) and next_index < limit:
             title_parts = [lines[next_index]]
             next_index += 1
 
@@ -44,9 +41,8 @@ def extract_paper_title(text: str) -> str | None:
             if _is_footnoted_author_line(continuation):
                 break
 
-            if (
-                _contains_email_address(continuation)
-                or _looks_like_author_line(continuation)
+            if _contains_email_address(continuation) or _looks_like_author_line(
+                continuation
             ):
                 break
 
@@ -55,9 +51,8 @@ def extract_paper_title(text: str) -> str | None:
                 break
 
             if continuation[:1].islower():
-                if (
-                    next_index + 1 < limit
-                    and _contains_email_address(lines[next_index + 1])
+                if next_index + 1 < limit and _contains_email_address(
+                    lines[next_index + 1]
                 ):
                     break
 
@@ -65,9 +60,8 @@ def extract_paper_title(text: str) -> str | None:
                 next_index += 1
                 continue
 
-            if (
-                next_index + 1 < limit
-                and _looks_like_author_line(lines[next_index + 1])
+            if next_index + 1 < limit and _looks_like_author_line(
+                lines[next_index + 1]
             ):
                 title_parts.append(continuation)
                 break
@@ -196,19 +190,22 @@ def _looks_like_author_line(text: str) -> bool:
 
 def _looks_like_publication_metadata(text: str) -> bool:
     lowered = text.casefold()
-    return "published" in lowered and bool(
-        re.search(r"published.{0,150}in", lowered)
-    )
-def _clean_title(title: str) -> str:
-    footnote_markers = (
-        "111",
-        "††thanks:",
-        "†thanks:",
-        "\\thanks{",
-        "\\thanks ",
-    )
+    return "published" in lowered and bool(re.search(r"published.{0,150}in", lowered))
 
-    for marker in footnote_markers:
+
+def _clean_title(title: str) -> str:
+    marker = re.search(
+        r"111(?=\s*(?i:authors?\b|partially supported\b|"
+        r"supported in part\b|supported by\b|corresponding author\b|"
+        r"a preliminary version\b|preliminary version\b)|"
+        r"[A-Z][A-Za-z.'’ -]+,\s*[A-Z](?:\.[A-Z]){1,3}\.?|"
+        r"[A-Z][a-z]+(?:\s+[A-Z][A-Za-z.'’-]+)+)",
+        title,
+    )
+    if marker and marker.start() > 0:
+        title = title[: marker.start()]
+
+    for marker in ("††thanks:", "†thanks:", "\\thanks{", "\\thanks "):
         title = title.split(marker, 1)[0]
 
     return title.strip()
@@ -243,10 +240,12 @@ def _is_valid_title(title: str) -> bool:
 
     return not _contains_email_address(title) and not title.startswith("\\")
 
+
 def prepare_embedding_text(text: str, title: str | None = None) -> str:
     if not title or not title.strip():
         return text
     return f"Title: {title.strip()} | {text}"
+
 
 def chunk_text(
     text: str,

@@ -8,6 +8,7 @@ from typing import Any
 
 import pyarrow.parquet as pq
 
+from src.chunking import extract_paper_title
 from src.retrieval import semantic_search
 from src.tool_schemas import TOOL_SCHEMAS
 
@@ -117,8 +118,9 @@ class ResearchTools:
             )
             self._vector_client, self.collection = get_vector_collection()
 
-    def retrieve_papers(self, query: str, top_k: int = 5) -> dict:
+    def retrieve_papers(self, query: str, top_k: int = 3) -> dict:
         self._ensure_retriever()
+        top_k = min(top_k, 3)
         results = semantic_search(
             query=query,
             model=self.model,
@@ -130,8 +132,20 @@ class ResearchTools:
             "results": [
                 {
                     "id": item["id"],
-                    "text": item["text"][:1200],
-                    "metadata": item["metadata"],
+                    "text": item["text"][:700],
+                    "metadata": {
+                        key: str(value)[:300]
+                        for key, value in (item.get("metadata") or {}).items()
+                        if key
+                        in {
+                            "title",
+                            "paper_title",
+                            "source",
+                            "url",
+                            "paper_id",
+                            "chunk_index",
+                        }
+                    },
                     "similarity": round(item["similarity"], 4),
                 }
                 for item in results
@@ -158,8 +172,7 @@ class ResearchTools:
         for batch in parquet.iter_batches(columns=columns, batch_size=256):
             for record in batch.to_pylist():
                 text = record.get("text") or ""
-                first_line = text.splitlines()[0].strip() if text else ""
-                title = first_line.removeprefix("# ").split("111", 1)[0].strip()
+                title = extract_paper_title(text) or ""
                 metadata_raw = record.get("metadata_json") or ""
 
                 try:
@@ -167,24 +180,28 @@ class ResearchTools:
                 except (TypeError, json.JSONDecodeError):
                     metadata = {}
 
-                searchable = " ".join([
-                    title,
-                    str(record.get("source") or ""),
-                    str(metadata_raw),
-                    str(metadata.get("title") or ""),
-                    str(metadata.get("authors") or ""),
-                    str(metadata.get("abstract") or ""),
-                ]).lower()
+                searchable = " ".join(
+                    [
+                        title,
+                        str(record.get("source") or ""),
+                        str(metadata_raw),
+                        str(metadata.get("title") or ""),
+                        str(metadata.get("authors") or ""),
+                        str(metadata.get("abstract") or ""),
+                    ]
+                ).lower()
 
                 score = sum(1 for term in terms if term in searchable)
                 if score:
-                    matches.append({
-                        "id": str(record.get("id", "")),
-                        "title": title or "Untitled paper",
-                        "source": record.get("source"),
-                        "url": record.get("url"),
-                        "match_score": score,
-                    })
+                    matches.append(
+                        {
+                            "id": str(record.get("id", "")),
+                            "title": title or "Untitled paper",
+                            "source": record.get("source"),
+                            "url": record.get("url"),
+                            "match_score": score,
+                        }
+                    )
 
         matches.sort(key=lambda item: item["match_score"], reverse=True)
         results = matches[:max_results]
