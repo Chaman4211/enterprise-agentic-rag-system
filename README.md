@@ -22,7 +22,7 @@
 <img src="https://img.shields.io/badge/Parallax%20Labs-Cohort%204-8957E5?style=for-the-badge" alt="Parallax Labs Cohort 4"/>
 <img src="https://img.shields.io/badge/Track-B%20%7C%20Autonomous%20Agents-6F42C1?style=for-the-badge" alt="Track B"/>
 <img src="https://img.shields.io/badge/Week%205-Implemented-238636?style=for-the-badge" alt="Week 5 Implemented"/>
-<img src="https://img.shields.io/badge/Tests-140%20Passed-success?style=for-the-badge&logo=pytest" alt="Tests"/>
+<img src="https://img.shields.io/badge/Tests-164%20Passed-success?style=for-the-badge&logo=pytest" alt="Tests"/>
 
 <br/><br/>
 
@@ -78,7 +78,7 @@ The development follows a six-week engineering roadmap, beginning with large-sca
 | Embedding throughput | **33.94 chunks/sec** |
 | Average retrieval latency | **8.42 ms** |
 | Retrieval P95 latency | **10.41 ms** |
-| Automated tests passing | **140** |
+| Automated tests passing | **164** |
 
 <br/>
 
@@ -462,7 +462,7 @@ Implementation: `src/llm_client.py`
 
 | Role | Configured model |
 |:---|:---|
-| Primary | `openai/gpt-oss-120b` |
+| Primary | `qwen/qwen3.8-27b` |
 | Fallback | `openai/gpt-oss-20b` |
 
 ### 7.2 Agent Tools
@@ -538,11 +538,11 @@ The project uses `psutil` to monitor process memory, including current resident 
 
 ### 7.8 Environment Configuration
 
-The `.env.example` file documents the required configuration:
+The local `.env` file supplies the model configuration. The recommended primary and fallback settings are:
 
 ```env
 GROQ_API_KEY=
-GROQ_MODEL=openai/gpt-oss-120b
+GROQ_MODEL=qwen/qwen3.8-27b
 GROQ_FALLBACK_MODEL=openai/gpt-oss-20b
 ```
 
@@ -705,8 +705,28 @@ The evaluation framework calculates the following metrics:
 - Hallucination rate checks whether bracketed citations refer to retrieved chunk IDs. It is a citation-grounding proxy, not a complete semantic factuality evaluation.
 - Tool execution time averages retrieval-operation durations only. LLM grading, rewriting, and generation durations are excluded.
 - End-to-end latency measures the complete `ask()` request duration.
+- A case is marked degraded when it completes after one or more recovered internal node failures; internal failure counts are node-level events, not unique cases.
 
-### 5.6 Running the Evaluation
+### 5.6 Recorded Evaluation Snapshot
+
+The recorded 30-case run produced the following results:
+
+| Metric | Recorded result |
+|:---|---:|
+| Retrieval precision@3 | 0.7681 (23 cases scored) |
+| Unsupported citation rate (proxy) | 0.0000 |
+| Average retrieval-tool execution time | 111.65 ms |
+| Average end-to-end latency | 15,282.73 ms |
+| Unexpected failed cases | 0 |
+| Expected guardrail refusals | 1 |
+| Degraded cases | 18 |
+| Recovered/internal node failures | 53 |
+
+**Interpretation:** All 30 requests completed without an unexpected uncaught request error, but 18 cases recorded at least one recovered internal node failure. The 53 failures were predominantly provider rate-limit errors encountered during grading, query rewriting, or generation. Therefore, zero failed cases does not mean every case completed without degradation. The zero citation-proxy rate only indicates that the checker found no unsupported bracketed chunk IDs; it is not proof that every factual statement was correct.
+
+This report was generated before the current Qwen-primary / GPT-OSS-20B-fallback configuration and the later quota-exhaustion handling changes. Treat it as a historical baseline, not a benchmark of the current model configuration.
+
+### 5.7 Running the Evaluation
 
 Run the complete 30-case evaluation:
 
@@ -724,7 +744,7 @@ The evaluation uses the configured Groq models and the local ChromaDB retrieval 
 
 A working `.env`, processed corpus, and vector database are required for live evaluation.
 
-### 5.7 Evaluation Reports
+### 5.8 Evaluation Reports
 
 The evaluation runner generates:
 
@@ -738,7 +758,7 @@ The JSON report contains aggregate metrics and individual case results.
 
 The Markdown report provides a readable summary of evaluation results, category counts, methodology, limitations, and individual case performance.
 
-### 5.8 Week 5 Testing
+### 5.9 Week 5 Testing
 
 The test suite includes:
 
@@ -797,10 +817,10 @@ The project contains automated tests for preprocessing, chunking, retrieval, age
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/140-Tests%20Passed-238636?style=for-the-badge&logo=pytest&logoColor=white"/>
+<img src="https://img.shields.io/badge/164-Tests%20Passed-238636?style=for-the-badge&logo=pytest&logoColor=white"/>
 
 ```text
-140 passed in 15.55s
+164 passed in 11.05s
 ```
 
 </div>
@@ -910,7 +930,7 @@ Edit `.env` and set your Groq API key:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL=openai/gpt-oss-120b
+GROQ_MODEL=qwen/qwen3.8-27b
 GROQ_FALLBACK_MODEL=openai/gpt-oss-20b
 ```
 
@@ -1089,7 +1109,7 @@ enterprise-agentic-rag-system/
 └── README.md
 ```
 
-*Generated datasets, vector databases, checkpoints, and benchmark reports are kept locally and excluded from Git.*
+*Raw/processed datasets, vector databases, and checkpoints are excluded from Git. Evaluation reports are generated locally under `reports/`; add them to version control only when you intentionally want to publish a particular report.*
 
 ---
 
@@ -1193,7 +1213,7 @@ Project data-handling practices:
 - [x] Retrieval-tool execution timing implemented.
 - [x] End-to-end latency measurement implemented.
 - [x] JSON and Markdown evaluation report generation implemented.
-- [x] 140 automated tests passing.
+- [x] 164 automated tests passing.
 - [x] Ruff checks passing.
 
 ### Upcoming Work
