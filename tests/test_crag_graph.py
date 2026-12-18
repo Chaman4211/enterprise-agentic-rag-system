@@ -243,6 +243,14 @@ def test_grading_failure_triggers_query_rewrite():
 
     assert answer == "LoRA uses low-rank updates."
     assert len(tools.calls) == 2
+    state = agent.graph.get_state(
+        {"configurable": {"thread_id": "grading-failure"}}
+    ).values
+    grade_log = next(
+        item for item in state["tool_execution_logs"]
+        if item["node"] == "grade_documents"
+    )
+    assert grade_log["error"].startswith("RuntimeError: Groq unavailable")
 
 
 def test_rewrite_failure_uses_fallback_query():
@@ -270,3 +278,107 @@ def test_rewrite_failure_uses_fallback_query():
     assert answer == "LoRA uses low-rank updates."
     assert len(tools.calls) == 2
     assert "related methods approaches research" in tools.calls[1]["query"]
+    state = agent.graph.get_state(
+        {"configurable": {"thread_id": "rewrite-failure"}}
+    ).values
+    rewrite_log = next(
+        item for item in state["tool_execution_logs"]
+        if item["node"] == "rewrite_query"
+    )
+    assert rewrite_log["error"].startswith("RuntimeError: Groq unavailable")
+
+
+def test_generation_failure_is_recorded_as_internal_error():
+    class RuntimeFailingLLM(FakeLLM):
+        def complete(self, **kwargs):
+            self.calls.append(kwargs)
+            result = next(self.responses)
+            if isinstance(result, Exception):
+                raise result
+            return response(result)
+
+    llm = RuntimeFailingLLM([
+        '{"relevant": true, "reason": "Relevant."}',
+        RuntimeError("Groq unavailable during generation"),
+    ])
+    agent = CorrectiveRAGAgent(
+        llm=llm,
+        tools=FakeTools([[document()]]),
+    )
+
+    answer = agent.ask("Explain LoRA.", thread_id="generation-failure")
+
+    assert "answer generation failed" in answer
+    state = agent.graph.get_state(
+        {"configurable": {"thread_id": "generation-failure"}}
+    ).values
+    generation_log = next(
+        item for item in state["tool_execution_logs"]
+        if item["node"] == "generate"
+    )
+    assert generation_log["error"].startswith(
+        "RuntimeError: Groq unavailable during generation"
+    )
+
+
+class StreamingFakeLLM(FakeLLM):
+    def __init__(self, responses, tokens=None, stream_error=None):
+        super().__init__(responses)
+        self.tokens = tokens or ["Streamed ", "answer."]
+        self.stream_calls = 0
+        self.stream_error = stream_error
+
+    def stream(self, **kwargs):
+        self.stream_calls += 1
+        yield from self.tokens
+        if self.stream_error is not None:
+            raise self.stream_error
+
+
+def test_sync_ask_uses_complete_not_stream():
+    llm = StreamingFakeLLM([
+        '{"relevant": true, "reason": "Relevant evidence."}',
+        "Synchronous answer.",
+    ])
+    agent = CorrectiveRAGAgent(llm=llm, tools=FakeTools([[document()]]))
+    answer = agent.ask("Explain LoRA.", thread_id="sync-does-not-stream")
+    assert answer == "Synchronous answer."
+    assert llm.stream_calls == 0
+
+
+@pytest.mark.asyncio
+async def test_astream_emits_status_tokens_and_final_answer():
+    llm = StreamingFakeLLM([
+        '{"relevant": true, "reason": "Relevant evidence."}'
+    ])
+    agent = CorrectiveRAGAgent(llm=llm, tools=FakeTools([[document()]]))
+    events = [
+        event async for event in agent.astream(
+            "Explain LoRA.", thread_id="actual-graph-stream"
+        )
+    ]
+
+    assert any(
+        event.get("type") == "status"
+        and event.get("message") == "Grading retrieved documents..."
+        for event in events
+    )
+    assert [
+        event["content"] for event in events if event.get("type") == "token"
+    ] == ["Streamed ", "answer."]
+    assert events[-1] == {"type": "final", "answer": "Streamed answer."}
+    assert llm.stream_calls == 1
+
+
+@pytest.mark.asyncio
+async def test_astream_propagates_failure_after_partial_tokens():
+    llm = StreamingFakeLLM(
+        ['{"relevant": true, "reason": "Relevant evidence."}'],
+        tokens=["Partial "],
+        stream_error=RuntimeError("stream interrupted"),
+    )
+    agent = CorrectiveRAGAgent(llm=llm, tools=FakeTools([[document()]]))
+
+    with pytest.raises(RuntimeError, match="stream interrupted"):
+        async for _ in agent.astream("Explain LoRA.", thread_id="stream-error"):
+            pass

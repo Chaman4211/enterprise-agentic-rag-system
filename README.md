@@ -21,8 +21,8 @@
 </a>
 <img src="https://img.shields.io/badge/Parallax%20Labs-Cohort%204-8957E5?style=for-the-badge" alt="Parallax Labs Cohort 4"/>
 <img src="https://img.shields.io/badge/Track-B%20%7C%20Autonomous%20Agents-6F42C1?style=for-the-badge" alt="Track B"/>
-<img src="https://img.shields.io/badge/Week%204-Implemented-238636?style=for-the-badge" alt="Week 4 Implemented"/>
-<img src="https://img.shields.io/badge/Tests-115%20Passed-success?style=for-the-badge&logo=pytest" alt="Tests"/>
+<img src="https://img.shields.io/badge/Week%205-Implemented-238636?style=for-the-badge" alt="Week 5 Implemented"/>
+<img src="https://img.shields.io/badge/Tests-140%20Passed-success?style=for-the-badge&logo=pytest" alt="Tests"/>
 
 <br/><br/>
 
@@ -78,7 +78,7 @@ The development follows a six-week engineering roadmap, beginning with large-sca
 | Embedding throughput | **33.94 chunks/sec** |
 | Average retrieval latency | **8.42 ms** |
 | Retrieval P95 latency | **10.41 ms** |
-| Automated tests passing | **115** |
+| Automated tests passing | **140** |
 
 <br/>
 
@@ -100,14 +100,14 @@ The development follows a six-week engineering roadmap, beginning with large-sca
 | Week 02 — Semantic Chunking & Vector Database | ✅ Completed |
 | Week 03 — LLM Integration & Function Calling | ✅ Completed |
 | Week 04 — Agentic Workflows & LangGraph | ✅ Completed |
-| Week 05 — Evaluation & Optimization | ⏳ Upcoming |
+| Week 05 — Streaming API & System Evaluation | ✅ Completed |
 | Week 06 — Integration & Deployment | ⏳ Upcoming |
 
 <br/>
 
-<img src="https://img.shields.io/badge/Development%20Milestones-4%2F6%20Completed-238636?style=for-the-badge" alt="Development milestone progress: 4 of 6 completed"/>
+<img src="https://img.shields.io/badge/Development%20Milestones-5%2F6%20Completed-238636?style=for-the-badge" alt="Development milestone progress: 5 of 6 completed"/>
 
-<sub>Four of six development milestones implemented.</sub>
+<sub>Five of six development milestones implemented.</sub>
 
 </div>
 
@@ -115,9 +115,9 @@ The development follows a six-week engineering roadmap, beginning with large-sca
 
 ## 🏗️ 04. System Architecture
 
-### Current Implementation — Weeks 1 to 4
+### Current Implementation — Weeks 1 to 5
 
-The implemented system includes document collection, preprocessing, token-aware chunking, embedding generation, persistent vector storage, semantic retrieval, Groq-backed LLM integration, validated tool calling, input guardrails, and a LangGraph-based Corrective RAG workflow. Evaluation and the streaming API remain future milestones.
+The implemented system includes document collection, preprocessing, token-aware chunking, embedding generation, persistent vector storage, semantic retrieval, Groq-backed LLM integration, validated tool calling, input guardrails, a LangGraph-based Corrective RAG workflow, an asynchronous FastAPI service with Server-Sent Events (SSE), and an automated evaluation framework.
 
 ```mermaid
 flowchart TD
@@ -132,35 +132,34 @@ flowchart TD
     I --> J["Relevant Document Chunks"]
 
     U["User Research Query"] --> K["Input Guardrails"]
-    K --> L["Groq LLM Client"]
-    L --> M{"Native Tool Call?"}
-    M -->|retrieve_papers| I
-    M -->|calculate| N["Safe Calculator"]
-    M -->|search_paper_metadata| O["Metadata Search"]
-    I --> P["Pydantic Argument Validation"]
-    N --> P
-    O --> P
-    P --> Q["Tool Result to LLM"]
-    Q --> L
-    M -->|No tool call| R["Final LLM Response"]
+    K --> L["LangGraph Corrective RAG"]
+    L --> M["Document Grading"]
+    M --> N{"Relevant Documents?"}
+    N -->|No| O["Query Rewriting"]
+    O --> I
+    N -->|Yes| P["LLM Answer Generation"]
+    P --> Q["FastAPI SSE Streaming"]
+    Q --> R["Grounded AI Response"]
 
     K1["Automated Tests"] --> D
     K1 --> F
     K1 --> I
     K1 --> K
     K1 --> L
+    K1 --> Q
 
     style A fill:#1d4ed8,color:#fff
     style E fill:#164e63,color:#fff
     style H fill:#6d28d9,color:#fff
     style J fill:#15803d,color:#fff
     style L fill:#6d28d9,color:#fff
+    style Q fill:#0369a1,color:#fff
     style R fill:#15803d,color:#fff
 ```
 
 ### Target Architecture — Complete Six-Week System
 
-The following architecture represents the planned end-to-end system. The current implementation includes a LangGraph Corrective RAG workflow; evaluation, streaming API integration, and deployment remain future milestones.
+The following architecture represents the planned end-to-end system. The current implementation includes the LangGraph Corrective RAG workflow, evaluation framework, and streaming API. Final integration and deployment remain part of Week 6.
 
 <div align="center">
 
@@ -597,6 +596,166 @@ The graph tests use mocked LLM and retrieval dependencies, so they do not requir
 
 ---
 
+## ⚡ Week 5 — Streaming API & System Evaluation
+
+<details open>
+<summary><strong>✅ Completed — FastAPI Service, SSE Streaming & Evaluation</strong></summary>
+
+Week 5 wraps the compiled LangGraph Corrective RAG agent in an asynchronous FastAPI web service and adds an automated evaluation framework.
+
+### 5.1 FastAPI Service
+
+Implementation: `src/api.py`
+
+The API is created through `create_app()` and provides the following endpoints:
+
+| Method | Endpoint | Purpose |
+|:---|:---|:---|
+| GET | `/api/health` | Health check |
+| POST | `/api/chat` | Submit a query and receive the completed answer |
+| POST | `/api/chat/stream` | Stream agent events using Server-Sent Events |
+
+The chat endpoints accept JSON requests containing `message` and an optional `thread_id`.
+
+Request validation enforces message and thread ID length limits.
+
+The regular chat endpoint executes the synchronous graph invocation in a worker thread to avoid blocking the asynchronous request handler.
+
+### 5.2 Server-Sent Events (SSE)
+
+The streaming endpoint returns `text/event-stream` responses.
+
+Implementation: `src/crag_graph.py`
+
+The streaming workflow provides:
+
+- `status` events for agent progress, including document grading and query rewriting.
+- `token` events containing generated answer text.
+- `final` events containing the completed answer.
+- `error` events when a request fails.
+- `done` events when the stream completes successfully.
+
+The graph uses the LLM streaming interface for token generation during streaming requests. Normal synchronous `ask()` calls continue to use the completion interface.
+
+### 5.3 API Request Example
+
+Regular chat request:
+
+```bash
+curl -X POST http://localhost:8000/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message":"How does LoRA work?","thread_id":"demo"}'
+```
+
+Streaming chat request:
+
+```bash
+curl -N -X POST http://localhost:8000/api/chat/stream \
+  -H "Content-Type: application/json" \
+  -d '{"message":"Explain transformer self-attention.","thread_id":"stream-demo"}'
+```
+
+Health check:
+
+```bash
+curl http://localhost:8000/api/health
+```
+
+### 5.4 Automated Evaluation Dataset
+
+Dataset: `data/evaluation/week5_cases.json`
+
+The evaluation dataset contains 30 test cases across four categories.
+
+| Category | Cases |
+|:---|---:|
+| Simple | 8 |
+| Multi-hop | 8 |
+| Ambiguous | 7 |
+| Adversarial | 7 |
+| **Total** | **30** |
+
+Each test case includes:
+
+- Unique case ID.
+- User query.
+- Evaluation category.
+- Expected behavior.
+- Curated query-specific relevance terms.
+
+### 5.5 Evaluation Metrics
+
+Implementation: `src/evaluation.py`
+
+Runner: `scripts/evaluate_week5.py`
+
+The evaluation framework calculates the following metrics:
+
+| Metric | Measurement |
+|:---|:---|
+| Retrieval precision@3 | Fraction of retrieved documents matching at least one curated relevance term |
+| Hallucination rate | Rate of unsupported bracketed chunk citations |
+| Average tool execution time | Mean recorded retrieval-operation duration |
+| Average end-to-end latency | Mean wall-clock duration of complete agent requests |
+| Failed cases | Number of evaluation requests that raised errors |
+
+**Metric limitations:**
+
+- Retrieval precision uses curated lexical relevance terms as an automated relevance proxy.
+- Hallucination rate checks whether bracketed citations refer to retrieved chunk IDs. It is a citation-grounding proxy, not a complete semantic factuality evaluation.
+- Tool execution time averages retrieval-operation durations only. LLM grading, rewriting, and generation durations are excluded.
+- End-to-end latency measures the complete `ask()` request duration.
+
+### 5.6 Running the Evaluation
+
+Run the complete 30-case evaluation:
+
+```bash
+python scripts/evaluate_week5.py
+```
+
+Run a smaller sample:
+
+```bash
+python scripts/evaluate_week5.py --limit 3
+```
+
+The evaluation uses the configured Groq models and the local ChromaDB retrieval system.
+
+A working `.env`, processed corpus, and vector database are required for live evaluation.
+
+### 5.7 Evaluation Reports
+
+The evaluation runner generates:
+
+```text
+reports/
+├── week5_evaluation.json
+└── week5_evaluation.md
+```
+
+The JSON report contains aggregate metrics and individual case results.
+
+The Markdown report provides a readable summary of evaluation results, category counts, methodology, limitations, and individual case performance.
+
+### 5.8 Week 5 Testing
+
+The test suite includes:
+
+- FastAPI health endpoint tests.
+- Regular chat endpoint tests.
+- Request validation tests.
+- SSE status and token event tests.
+- Streaming error handling tests.
+- LangGraph streaming behavior tests.
+- Synchronous versus streaming generation tests.
+- Evaluation metric tests.
+- Evaluation dataset validation.
+
+</details>
+
+---
+
 ## ⚡ 08. Performance Benchmarks
 
 <div align="center">
@@ -632,16 +791,16 @@ The pipeline and benchmarks were executed successfully without requiring dedicat
 
 ## 🧪 09. Testing & Validation
 
-The project contains automated tests for preprocessing, chunking, retrieval, agent execution, guardrails, LLM integration, tools, and LangGraph Corrective RAG workflows.
+The project contains automated tests for preprocessing, chunking, retrieval, agent execution, guardrails, LLM integration, tools, LangGraph Corrective RAG workflows, FastAPI endpoints, SSE streaming, and evaluation metrics.
 
 ### Latest Complete Test Run
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/115-Tests%20Passed-238636?style=for-the-badge&logo=pytest&logoColor=white"/>
+<img src="https://img.shields.io/badge/140-Tests%20Passed-238636?style=for-the-badge&logo=pytest&logoColor=white"/>
 
 ```text
-115 passed in 7.40s
+140 passed in 15.55s
 ```
 
 </div>
@@ -674,6 +833,12 @@ python -m compileall -q src scripts tests
 - Tool argument parsing, strict schema validation, and safe calculator behavior.
 - Prompt-injection and off-topic guardrails.
 - LLM primary/fallback selection, timeout/rate-limit handling, and context-budget recovery.
+- LangGraph retrieval, grading, rewriting, generation, and fallback workflows.
+- FastAPI health and chat endpoints.
+- Request validation and HTTP error handling.
+- SSE status, token, final, and error events.
+- Streaming generation and partial-stream failure handling.
+- Evaluation dataset and metric calculations.
 
 ---
 
@@ -693,6 +858,8 @@ python -m compileall -q src scripts tests
 | Pytest | 9.2.0 |
 
 The project uses Conda for environment management and CPU-compatible machine learning dependencies.
+
+FastAPI, Uvicorn, HTTPX, and pytest-asyncio support the Week 5 asynchronous API and integration tests.
 
 ---
 
@@ -731,13 +898,73 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### 11.4 Run Tests
+### 11.4 Configure the LLM
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and set your Groq API key:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-120b
+GROQ_FALLBACK_MODEL=openai/gpt-oss-20b
+```
+
+Keep the actual API key private. Do not commit `.env` or share API credentials.
+
+The API and live evaluation require configured Groq credentials and the local ChromaDB database.
+
+### 11.5 Run Tests
 
 ```bash
 python -m pytest -q
 ```
 
-### 11.5 Explore the Week 2 Pipeline
+### 11.6 Run the Week 5 API
+
+Start the FastAPI service:
+
+```bash
+uvicorn src.api:app --host 0.0.0.0 --port 8000
+```
+
+The API is available at:
+
+`http://localhost:8000`
+
+Interactive API documentation:
+
+`http://localhost:8000/docs`
+
+Health check:
+
+```bash
+curl http://localhost:8000/api/health
+```
+
+### 11.7 Run the Week 5 Evaluation
+
+Run all 30 evaluation cases:
+
+```bash
+python scripts/evaluate_week5.py
+```
+
+Run a smaller sample:
+
+```bash
+python scripts/evaluate_week5.py --limit 3
+```
+
+Evaluation reports are generated in the `reports/` directory.
+
+The complete evaluation makes live LLM requests and may be affected by provider rate limits.
+
+### 11.8 Explore the Week 2 Pipeline
 
 Profile token lengths:
 
@@ -771,7 +998,7 @@ python scripts/benchmark_retrieval.py
 
 **Important:** Full-corpus ingestion has already been completed in the development environment. The local ChromaDB database is stored in `data/chroma/` and is excluded from Git. Do not rerun full ingestion unnecessarily.
 
-### 11.6 Dataset Collection and Preprocessing
+### 11.9 Dataset Collection and Preprocessing
 
 For a fresh environment, the original Week 1 pipeline includes:
 
@@ -798,6 +1025,8 @@ enterprise-agentic-rag-system/
 │   ├── raw/
 │   ├── processed/
 │   │   └── clean_corpus.parquet
+│   ├── evaluation/
+│   │   └── week5_cases.json
 │   └── chroma/                     # Local, Git-ignored database
 │
 ├── scripts/
@@ -812,7 +1041,8 @@ enterprise-agentic-rag-system/
 │   ├── benchmark_embeddings.py
 │   ├── ingest_vector_store.py
 │   ├── test_live_retrieval.py
-│   └── benchmark_retrieval.py
+│   ├── benchmark_retrieval.py
+│   └── evaluate_week5.py
 │
 ├── src/
 │   ├── __init__.py
@@ -824,7 +1054,10 @@ enterprise-agentic-rag-system/
 │   ├── agent.py
 │   ├── tools.py
 │   ├── tool_schemas.py
-│   └── guardrails.py
+│   ├── guardrails.py
+│   ├── crag_graph.py
+│   ├── api.py
+│   └── evaluation.py
 │
 ├── tests/
 │   ├── __init__.py
@@ -836,7 +1069,14 @@ enterprise-agentic-rag-system/
 │   ├── test_agent.py
 │   ├── test_tools.py
 │   ├── test_llm_client.py
-│   └── test_guardrails.py
+│   ├── test_guardrails.py
+│   ├── test_crag_graph.py
+│   ├── test_api.py
+│   └── test_evaluation.py
+│
+├── reports/
+│   ├── week5_evaluation.json
+│   └── week5_evaluation.md
 │
 ├── notebooks/
 ├── docs/
@@ -844,6 +1084,7 @@ enterprise-agentic-rag-system/
 │
 ├── .env.example
 ├── .gitignore
+├── pytest.ini
 ├── requirements.txt
 └── README.md
 ```
@@ -866,26 +1107,22 @@ enterprise-agentic-rag-system/
 | Embeddings | Sentence Transformers |
 | Vector Database | ChromaDB |
 | Document Storage | Apache Parquet |
-| Testing | Pytest |
-| Environment Management | Conda |
-| Version Control | Git & GitHub |
-| Operating System | Ubuntu Linux |
+| Agent Orchestration | LangGraph |
+| API Framework | FastAPI |
+| ASGI Server | Uvicorn |
+| Streaming | Server-Sent Events (SSE) |
 | LLM Provider | Groq API |
 | LLM Models | Configurable GPT-OSS primary/fallback models |
 | Agent Tooling | Native function calling with Pydantic validation |
 | Agent Safety | Input guardrails and bounded tool execution |
+| Evaluation | Custom evaluation metrics and JSON/Markdown reports |
+| Testing | Pytest, HTTPX, pytest-asyncio |
 | Process Monitoring | psutil RSS and peak-memory profiling |
+| Environment Management | Conda |
+| Version Control | Git & GitHub |
+| Operating System | Ubuntu Linux |
 
 </div>
-
-### Planned Technologies
-
-| Technology | Planned Purpose |
-|:---|:---|
-| LangGraph | Stateful multi-step agent orchestration |
-| Corrective Retrieval | Retrieval grading and query reformulation |
-| FastAPI | Streaming API endpoints |
-| Evaluation Framework | Retrieval quality and response-fidelity evaluation |
 
 ---
 
@@ -916,8 +1153,8 @@ Project data-handling practices:
 | 02 | Semantic Chunking & Vector DB | Chunking, embeddings, ChromaDB, retrieval baseline | ✅ |
 | 03 | LLM Integration & Function Calling | LLM client, tools, schemas, guardrails, agent execution | ✅ |
 | 04 | Agentic Workflows | LangGraph, state management, corrective retrieval | ✅ |
-| 05 | Evaluation & Optimization | Retrieval and response quality evaluation, performance optimization | ⏳ |
-| 06 | Integration & Deployment | FastAPI, telemetry, final benchmarks and launch | ⏳ |
+| 05 | Streaming API & System Evaluation | FastAPI, SSE, 30-case evaluation, metrics and reports | ✅ |
+| 06 | Integration & Deployment | Final integration, telemetry, deployment and launch | ⏳ |
 
 ### Completed Work
 
@@ -948,15 +1185,22 @@ Project data-handling practices:
 - [x] Query reformulation and bounded retrieval cycles implemented.
 - [x] MemorySaver thread-based checkpointing added.
 - [x] Graceful fallback and error handling implemented.
-- [x] 115 automated tests passing.
+- [x] Asynchronous FastAPI service implemented.
+- [x] SSE status and token streaming implemented.
+- [x] 30-case evaluation dataset created.
+- [x] Retrieval precision@3 metric implemented.
+- [x] Citation-grounding proxy implemented.
+- [x] Retrieval-tool execution timing implemented.
+- [x] End-to-end latency measurement implemented.
+- [x] JSON and Markdown evaluation report generation implemented.
+- [x] 140 automated tests passing.
 - [x] Ruff checks passing.
 
 ### Upcoming Work
 
-- [ ] Improve retrieval relevance.
-- [ ] Develop FastAPI streaming endpoints.
-- [ ] Evaluate response quality and system reliability.
+- [ ] Review live evaluation results and improve retrieval relevance.
 - [ ] Complete final integration and deployment.
+- [ ] Add deployment configuration and production operational checks.
 
 ---
 
@@ -999,8 +1243,6 @@ Interested in building practical AI systems, data pipelines, semantic search, an
 **Track:** B — Autonomous Agentic Systems
 
 </div>
-
----
 
 ## 📜 License
 
