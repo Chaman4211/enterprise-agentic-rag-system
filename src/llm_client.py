@@ -1,9 +1,12 @@
+"""Groq language-model client and retry handling utilities."""
+
 import json
 import logging
 import os
 import re
 import time
-from typing import Any, Callable
+from collections.abc import Callable, Iterator
+from typing import Any
 
 from dotenv import load_dotenv
 from groq import APIConnectionError, APITimeoutError, Groq, RateLimitError
@@ -24,6 +27,7 @@ class _InvalidCompletionResponse(ValueError):
 
 
 def is_token_budget_error(error: Exception) -> bool:
+    """Identify exceptions caused by token-budget or context-size limits."""
     status_code = getattr(error, "status_code", None)
     details = f"{error} {getattr(error, 'body', '')}".lower()
     if status_code == 413:
@@ -42,6 +46,7 @@ def is_token_budget_error(error: Exception) -> bool:
 
 
 def is_retryable_error(error: Exception) -> bool:
+    """Identify exceptions eligible for a retry."""
     if isinstance(error, (APIConnectionError, APITimeoutError, RateLimitError)):
         return True
     return getattr(error, "status_code", None) in RETRYABLE_STATUS_CODES
@@ -70,9 +75,11 @@ class GroqLLMClient:
         self.fallback_model = fallback_model or os.getenv(
             "GROQ_FALLBACK_MODEL", DEFAULT_FALLBACK_MODEL
         )
-        self.models = tuple(dict.fromkeys(
-            model for model in (self.primary_model, self.fallback_model) if model
-        ))
+        self.models = tuple(
+            dict.fromkeys(
+                model for model in (self.primary_model, self.fallback_model) if model
+            )
+        )
         self.last_model: str | None = None
         self.unavailable_models: set[str] = set()
         self.rate_limit_retries = max(0, rate_limit_retries)
@@ -140,9 +147,7 @@ class GroqLLMClient:
         headers = getattr(response, "headers", {}) or {}
         normalized = {str(key).lower(): value for key, value in headers.items()}
         instruction = normalized.get("x-should-retry")
-        if instruction is not None and str(instruction).strip().lower() == "false":
-            return False
-        return True
+        return instruction is None or str(instruction).strip().lower() != "false"
 
     @staticmethod
     def _is_model_quota_exhausted(error: Exception) -> bool:
@@ -164,7 +169,7 @@ class GroqLLMClient:
         logger.warning("Rate limited by Groq; retrying after %.2f seconds", wait)
         self.sleep_fn(wait)
 
-    def stream(self, messages: list[dict[str, Any]], **kwargs: Any):
+    def stream(self, messages: list[dict[str, Any]], **kwargs: Any) -> Iterator[str]:
         """Stream completion text, retrying 429s before fallback."""
         last_error = None
 
@@ -200,12 +205,13 @@ class GroqLLMClient:
                         raise
 
                     last_error = error
-                    if (
-                        getattr(error, "status_code", None) == 429
-                        and self._is_model_quota_exhausted(error)
-                    ):
+                    if getattr(
+                        error, "status_code", None
+                    ) == 429 and self._is_model_quota_exhausted(error):
                         self.unavailable_models.add(model)
-                        logger.warning("Model %s marked unavailable after quota exhaustion", model)
+                        logger.warning(
+                            "Model %s marked unavailable after quota exhaustion", model
+                        )
                     if (
                         getattr(error, "status_code", None) == 429
                         and self._should_retry_rate_limit(error)
@@ -297,12 +303,13 @@ class GroqLLMClient:
 
                     last_error = error
                     invalid_response = isinstance(error, _InvalidCompletionResponse)
-                    if (
-                        getattr(error, "status_code", None) == 429
-                        and self._is_model_quota_exhausted(error)
-                    ):
+                    if getattr(
+                        error, "status_code", None
+                    ) == 429 and self._is_model_quota_exhausted(error):
                         self.unavailable_models.add(model)
-                        logger.warning("Model %s marked unavailable after quota exhaustion", model)
+                        logger.warning(
+                            "Model %s marked unavailable after quota exhaustion", model
+                        )
 
                     if not is_retryable_error(error) and not invalid_response:
                         raise

@@ -1,544 +1,448 @@
-# ⚡ Enterprise Agentic RAG System
 
 <div align="center">
-
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=28&duration=2800&pause=900&color=58A6FF&center=true&vCenter=true&width=900&height=65&lines=Enterprise+Agentic+RAG+System;Autonomous+AI+%26+Knowledge+Systems;Semantic+Search+%7C+Vector+Databases;Building+Intelligent+Agentic+Workflows" alt="Animated project title" />
-
-<p>
-  <strong>From Research Papers to Intelligent Knowledge Retrieval</strong>
-</p>
-
-<p>
-  An enterprise-oriented Agentic Retrieval-Augmented Generation system
-  built through data engineering, semantic search, vector databases,
-  and autonomous AI workflows.
-</p>
-
-<br/>
 
 <a href="https://github.com/Chaman4211/enterprise-agentic-rag-system">
-  <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repository"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=25&duration=3000&pause=900&color=36BCF7&center=true&vCenter=true&width=850&lines=Enterprise+Agentic+RAG+System;Corrective+Retrieval-Augmented+Generation;LangGraph+%7C+ChromaDB+%7C+FastAPI;Research+Assistant+with+Self-Correction" alt="Typing SVG" />
 </a>
-<img src="https://img.shields.io/badge/Parallax%20Labs-Cohort%204-8957E5?style=for-the-badge" alt="Parallax Labs Cohort 4"/>
-<img src="https://img.shields.io/badge/Track-B%20%7C%20Autonomous%20Agents-6F42C1?style=for-the-badge" alt="Track B"/>
-<img src="https://img.shields.io/badge/Week%205-Implemented-238636?style=for-the-badge" alt="Week 5 Implemented"/>
-<img src="https://img.shields.io/badge/Tests-164%20Passed-success?style=for-the-badge&logo=pytest" alt="Tests"/>
 
-<br/><br/>
+<h1>Enterprise Agentic RAG System</h1>
 
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-CPU%20Compatible-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Transformers-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/)
-[![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector%20Database-FF6F61?style=flat-square)](https://www.trychroma.com/)
-[![Sentence Transformers](https://img.shields.io/badge/Sentence--Transformers-Embeddings-8A2BE2?style=flat-square)](https://www.sbert.net/)
-[![Linux](https://img.shields.io/badge/Linux-Ubuntu-FCC624?style=flat-square&logo=linux&logoColor=black)](https://ubuntu.com/)
-[![GitHub](https://img.shields.io/badge/Version%20Control-Git-181717?style=flat-square&logo=git&logoColor=white)](https://git-scm.com/)
+<p>
+  <strong>An agentic research assistant powered by LangGraph, semantic retrieval, ChromaDB, and Groq LLMs.</strong>
+</p>
 
-<br/>
+<p>
+  <a href="https://github.com/Chaman4211/enterprise-agentic-rag-system">
+    <img src="https://img.shields.io/badge/Project-Enterprise%20Agentic%20RAG-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Project"/>
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/LangGraph-Agentic%20Workflow-1C3C3C?style=for-the-badge" alt="LangGraph"/>
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
+</p>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:58A6FF,50:8957E5,100:22C55E" width="100%" alt="Gradient divider"/>
+<p>
+  <img src="https://img.shields.io/badge/ChromaDB-Vector%20Database-orange?style=flat-square" alt="ChromaDB"/>
+  <img src="https://img.shields.io/badge/Groq-LLM%20Inference-F55036?style=flat-square" alt="Groq"/>
+  <img src="https://img.shields.io/badge/Pytest-164%20Passing-0A9EDC?style=flat-square&logo=pytest" alt="Tests"/>
+  <img src="https://img.shields.io/badge/Ruff-Passing-D7FF64?style=flat-square&logo=ruff" alt="Ruff"/>
+  <img src="https://img.shields.io/badge/Mypy-Passing-2A6DB2?style=flat-square" alt="Mypy"/>
+</p>
 
-</div>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F172A,50:164E63,100:2563EB&height=3&section=header" width="100%" alt=""/>
 
-## 🧠 01. Project Overview
-
-The **Enterprise Agentic RAG System** is an AI engineering project developed as part of **Parallax Labs Cohort 4 — AI/ML Engineer Internship, Track B: Autonomous Agentic Systems**.
-
-The objective is to build an enterprise-oriented Retrieval-Augmented Generation system capable of retrieving relevant information from a technical knowledge base and progressively supporting multi-step agent workflows.
-
-Instead of depending entirely on a language model's internal knowledge, the system uses an external document knowledge base to retrieve relevant information and provide grounded context for AI-generated responses.
-
-The development follows a six-week engineering roadmap, beginning with large-scale data ingestion and progressing toward semantic retrieval, agent orchestration, evaluation, and deployment.
-
-### 🎯 Core Objectives
-
-- Build a reliable technical-document ingestion pipeline.
-- Process thousands of research papers.
-- Implement token-aware semantic document chunking.
-- Generate dense vector embeddings.
-- Store and retrieve document chunks using ChromaDB.
-- Benchmark embedding and retrieval performance.
-- Develop autonomous workflows using LangGraph.
-- Implement retrieval correction and query reformulation.
-- Expose the system through a streaming FastAPI service.
-- Evaluate retrieval quality, response fidelity, and system performance.
-
----
-
-## 📊 02. Project at a Glance
-
-<div align="center">
-
-| Metric | Current Result |
-|:---|---:|
-| Research documents processed | **5,965** |
-| Total corpus tokens | **94.58 Million** |
-| Indexed document chunks | **527,103** |
-| Embedding dimensions | **384** |
-| Embedding throughput | **33.94 chunks/sec** |
-| Average retrieval latency | **8.42 ms** |
-| Retrieval P95 latency | **10.41 ms** |
-| Automated tests passing | **164** |
-
-<br/>
-
-<img src="https://img.shields.io/badge/5,965-Documents-2563EB?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/527K+-Vector%20Chunks-7C3AED?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/8.42%20ms-Retrieval%20Latency-16A34A?style=for-the-badge"/>
+<p>
+  <a href="#-01-project-overview">Overview</a> •
+  <a href="#-04-system-architecture">Architecture</a> •
+  <a href="#-06-retrieval--performance-benchmarks">Benchmarks</a> •
+  <a href="#-08-testing-api--system-evaluation">Evaluation</a> •
+  <a href="#-09-interactive-cli-demonstration">Demo</a> •
+  <a href="#️-10-installation--setup">Installation</a>
+</p>
 
 </div>
 
 ---
 
-## 🗺️ 03. Development Progress
+## 📌 01. Project Overview
 
-<div align="center">
+Enterprise Agentic RAG System is a research-oriented question-answering application that retrieves information from a local academic research corpus and generates evidence-grounded responses.
 
-| Milestone | Status |
-|:---|:---:|
-| Week 01 — Data Ingestion & Preprocessing | ✅ Completed |
-| Week 02 — Semantic Chunking & Vector Database | ✅ Completed |
-| Week 03 — LLM Integration & Function Calling | ✅ Completed |
-| Week 04 — Agentic Workflows & LangGraph | ✅ Completed |
-| Week 05 — Streaming API & System Evaluation | ✅ Completed |
-| Week 06 — Integration & Deployment | ⏳ Upcoming |
+Traditional Retrieval-Augmented Generation systems typically follow a fixed retrieval-and-generation pipeline. This project extends that approach with a corrective agent workflow.
 
-<br/>
+The system uses **LangGraph** to coordinate retrieval, document relevance grading, query rewriting, answer generation, and fallback handling.
 
-<img src="https://img.shields.io/badge/Development%20Milestones-5%2F6%20Completed-238636?style=for-the-badge" alt="Development milestone progress: 5 of 6 completed"/>
+When retrieved documents are not sufficiently relevant, the agent can reformulate the original query and perform another retrieval cycle instead of immediately generating an unsupported response.
 
-<sub>Five of six development milestones implemented.</sub>
+### Problem Statement
 
-</div>
+Research assistants need to retrieve relevant information from large collections of academic documents while reducing unsupported answers.
+
+A basic RAG pipeline may retrieve irrelevant passages and still attempt to generate a response.
+
+This project addresses that problem through:
+
+- Semantic retrieval over an academic research corpus.
+- Relevance grading of retrieved document chunks.
+- Conditional routing based on evidence quality.
+- Automatic query rewriting when retrieval is unsuccessful.
+- Bounded retrieval attempts to prevent infinite loops.
+- Evidence-based answer generation.
+- Fallback responses when sufficient evidence cannot be found.
+- Conversation continuity using thread-based graph checkpointing.
+
+### Project Goals
+
+| Objective | Implementation |
+|---|---|
+| Academic document processing | Python preprocessing pipeline |
+| Semantic retrieval | Sentence Transformers |
+| Vector storage | Persistent ChromaDB |
+| Agent orchestration | LangGraph StateGraph |
+| Corrective retrieval | Relevance grading and query rewriting |
+| LLM integration | Groq API |
+| Research tools | Retrieval, metadata search, calculator |
+| Backend service | FastAPI |
+| Streaming responses | Server-Sent Events |
+| Evaluation | Custom benchmark and test suite |
+| Code quality | Ruff, Mypy, Pytest |
+
+### Key Features
+
+- Corrective Retrieval-Augmented Generation.
+- Multi-step agent reasoning and conditional graph routing.
+- Semantic search over locally stored research papers.
+- Query rewriting and bounded retrieval retries.
+- Tool execution with structured schemas.
+- Multi-turn conversation support.
+- FastAPI REST and streaming endpoints.
+- Interactive terminal demonstration.
+- Automated tests and evaluation scripts.
+- CPU-based embedding and retrieval workflow.
+
+---
+
+## 🎯 02. Project Objectives
+
+The project was developed around the following engineering objectives.
+
+**1. Reliable retrieval**
+
+Retrieve relevant research passages from a large local vector collection.
+
+**2. Self-correcting workflow**
+
+Evaluate retrieved evidence and retry retrieval with a rewritten query when necessary.
+
+**3. Controlled generation**
+
+Generate answers from retrieved research context and provide a fallback when evidence is insufficient.
+
+**4. Modular architecture**
+
+Separate data processing, retrieval, agent orchestration, tools, LLM integration, and API functionality.
+
+**5. Evaluation and maintainability**
+
+Use automated tests, static analysis, type checking, and performance measurements to validate the system.
+
+**6. Production-oriented interface**
+
+Expose the research assistant through both an interactive CLI and a FastAPI service with streaming support.
+
+---
+
+## 📊 03. Research Dataset & Processing
+
+The system uses an academic research corpus collected from arXiv-related sources.
+
+### Dataset Overview
+
+| Property | Details |
+|---|---|
+| Data source | arXiv research papers |
+| Collection target | Approximately 6,000 papers |
+| Earlier processed snapshot | 5,965 records |
+| Latest verified processed corpus | 5,928 records |
+| Storage format | Parquet |
+| Main processed file | `clean_corpus.parquet` |
+| Primary content | Research paper text |
+| Processing framework | Python and Pandas |
+
+The corpus has been processed and stored locally. Dataset files are not committed to the Git repository.
+
+### Dataset Fields
+
+The processed dataset includes:
+
+| Field | Description |
+|---|---|
+| `id` | Research paper identifier |
+| `paper_title` | Paper title |
+| `text` | Extracted research text |
+| `source` | Source information |
+| `created` | Original creation date |
+| `added` | Collection or ingestion date |
+| `language` | Detected language |
+| `text_length` | Text length information |
+| `license` | License metadata when available |
+| `url` | Source URL |
+| `metadata_json` | Additional metadata |
+
+### Processing Pipeline
+
+The processing workflow includes:
+
+1. Research paper collection.
+2. Dataset loading.
+3. Metadata validation.
+4. Text normalization.
+5. Language detection.
+6. Invalid-record handling.
+7. Duplicate and missing-value handling.
+8. Processed Parquet generation.
+9. Chunk preparation for vector ingestion.
+
+### Local Dataset Layout
+
+```text
+data/
+├── raw/
+├── processed/
+│   └── clean_corpus.parquet
+└── chroma/
+```
+
+Raw data, processed datasets, and vector database files are local artifacts and are excluded from Git where configured in `.gitignore`.
 
 ---
 
 ## 🏗️ 04. System Architecture
 
-### Current Implementation — Weeks 1 to 5
+The system follows a modular architecture with separate data-processing, retrieval, agent-orchestration, and API layers.
 
-The implemented system includes document collection, preprocessing, token-aware chunking, embedding generation, persistent vector storage, semantic retrieval, Groq-backed LLM integration, validated tool calling, input guardrails, a LangGraph-based Corrective RAG workflow, an asynchronous FastAPI service with Server-Sent Events (SSE), and an automated evaluation framework.
+### Architecture Diagram
 
-```mermaid
-flowchart TD
-    A["📚 Hugging Face arXiv Dataset"] --> B["Authenticated Streaming"]
-    B --> C["Raw Research Documents"]
-    C --> D["🧹 Data Preprocessing"]
-    D --> E["Validated Parquet Dataset"]
-    E --> F["✂️ Token-Aware Chunking"]
-    F --> G["🧠 Sentence Transformer Embeddings"]
-    G --> H[("🗄️ ChromaDB")]
-    H --> I["🔎 Semantic Retrieval"]
-    I --> J["Relevant Document Chunks"]
+The diagram below represents the implemented corrective retrieval workflow and its semantic retrieval pipeline.
 
-    U["User Research Query"] --> K["Input Guardrails"]
-    K --> L["LangGraph Corrective RAG"]
-    L --> M["Document Grading"]
-    M --> N{"Relevant Documents?"}
-    N -->|No| O["Query Rewriting"]
-    O --> I
-    N -->|Yes| P["LLM Answer Generation"]
-    P --> Q["FastAPI SSE Streaming"]
-    Q --> R["Grounded AI Response"]
-
-    K1["Automated Tests"] --> D
-    K1 --> F
-    K1 --> I
-    K1 --> K
-    K1 --> L
-    K1 --> Q
-
-    style A fill:#1d4ed8,color:#fff
-    style E fill:#164e63,color:#fff
-    style H fill:#6d28d9,color:#fff
-    style J fill:#15803d,color:#fff
-    style L fill:#6d28d9,color:#fff
-    style Q fill:#0369a1,color:#fff
-    style R fill:#15803d,color:#fff
-```
-
-### Target Architecture — Complete Six-Week System
-
-The following architecture represents the planned end-to-end system. The current implementation includes the LangGraph Corrective RAG workflow, evaluation framework, and streaming API. Final integration and deployment remain part of Week 6.
-
-<div align="center">
-
-<img src="docs/architecture-flow.svg" width="100%" alt="Enterprise Agentic RAG architecture"/>
-
-<sub>Target architecture across the six-week development roadmap.</sub>
-
-</div>
+The editable architecture source is maintained in `docs/architecture.mmd`.
 
 ```mermaid
 flowchart TD
-    A["Technical Knowledge Sources"] --> B["Document Ingestion"]
-    B --> C["Preprocessing & Chunking"]
-    C --> D["Embedding Generation"]
-    D --> E[("ChromaDB Vector Store")]
+    U["User"] --> CLI["Interactive CLI"]
+    U --> API["FastAPI"]
 
-    F["User Query"] --> G["LangGraph Agent"]
-    G --> H["Query Analysis"]
-    H --> I["Semantic Retrieval"]
-    I --> E
-    E --> J["Retrieved Context"]
+    CLI --> AGENT["CorrectiveRAGAgent"]
+    API --> AGENT
 
-    J --> K{"Retrieval Quality"}
-    K -->|Relevant| L["LLM Response Generation"]
-    K -->|Needs Improvement| M["Query Reformulation"]
-    M --> I
+    AGENT --> GRAPH["LangGraph StateGraph"]
 
-    G --> N["Tool Execution"]
-    L --> O["FastAPI Streaming"]
-    N --> O
-    O --> P["Grounded AI Response"]
+    subgraph WORKFLOW["Corrective RAG Workflow"]
+        START((START)) --> RETRIEVE["retrieve"]
+        RETRIEVE --> GRADE["grade_documents"]
+        GRADE --> DECISION{"Relevant evidence?"}
 
-    style G fill:#6d28d9,color:#fff
-    style E fill:#0369a1,color:#fff
-    style P fill:#15803d,color:#fff
+        DECISION -->|Yes| GENERATE["generate"]
+        DECISION -->|No, attempts remain| REWRITE["rewrite_query"]
+        REWRITE --> RETRIEVE
+        DECISION -->|Retry limit reached| FALLBACK["fallback"]
+
+        GENERATE --> END((END))
+        FALLBACK --> END
+    end
+
+    GRAPH --> START
+
+    subgraph RETRIEVAL["Semantic Retrieval Pipeline"]
+        TOOL["ResearchTools.retrieve_papers"]
+        EMBED["SentenceTransformer"]
+        CHROMA[("ChromaDB")]
+        RESULTS["Retrieved document chunks"]
+
+        TOOL --> EMBED
+        EMBED --> CHROMA
+        CHROMA --> RESULTS
+    end
+
+    RETRIEVE --> TOOL
+    RESULTS --> RETRIEVE
+
+    GRAPH -.-> MEMORY["MemorySaver Checkpointer"]
+    GRAPH -.-> EVENTS["astream Events"]
+
+    GENERATE --> ANSWER["Evidence-Based Answer"]
+    FALLBACK --> ANSWER
+
+    ANSWER --> CLI
+    ANSWER --> API
+    EVENTS --> CLI
+    EVENTS --> API
 ```
 
----
+### LangGraph Nodes
 
-## 📚 05. Week 1 — Data Ingestion & Preprocessing
+The corrective agent is implemented through a LangGraph StateGraph.
 
-<details open>
-<summary><strong>✅ Completed — Data Foundation</strong></summary>
+| Node | Responsibility |
+|---|---|
+| `retrieve` | Retrieve research document chunks |
+| `grade_documents` | Evaluate retrieved evidence |
+| `rewrite_query` | Reformulate an unsuccessful query |
+| `generate` | Generate an evidence-grounded response |
+| `fallback` | Return a response when evidence remains insufficient |
 
-### Dataset Source
+### Conditional Routing
 
-**Common Pile — arXiv Papers**
+After document grading, the graph evaluates the relevance decision.
 
-[Explore the Hugging Face dataset](https://huggingface.co/datasets/common-pile/arxiv_papers)
+1. Relevant evidence routes to the generation node.
+2. Insufficient evidence with attempts remaining routes to query rewriting.
+3. Rewritten queries return to retrieval.
+4. Exhausted retrieval attempts route to fallback.
 
-| Property | Details |
-|:---|:---|
-| Provider | Hugging Face Datasets |
-| Dataset | `common-pile/arxiv_papers` |
-| Split | `train` |
-| Collection method | Authenticated streaming |
-| Raw format | Compressed JSONL |
-| Processed format | Apache Parquet |
-| Raw records | 6,000 |
-| Accepted records | 5,965 |
+The maximum retrieval cycle count is configured as:
 
-### Processing Results
+```python
+MAX_RETRIEVAL_CYCLES = 3
+```
 
-| Metric | Verified Result |
-|:---|---:|
-| Raw documents collected | 6,000 |
-| Unique raw document IDs | 6,000 |
-| Processed documents | 5,965 |
-| Filtered documents | 35 |
-| Invalid JSON records | 0 |
-| Duplicate processed IDs | 0 |
-| Missing text records | 0 |
-| Non-English processed records | 0 |
+This bounds the corrective retrieval workflow.
 
-### Preprocessing Implementation
+### Agent State
 
-Location: `src/preprocessing.py`
+The graph maintains structured state containing:
 
-Implemented operations:
+- Conversation messages.
+- Original query.
+- Current query.
+- Retrieved documents.
+- Retrieval iteration count.
+- Tool execution logs.
+- Document relevance decision.
+- Relevance explanation.
+- Generated answer.
+- Streaming tokens.
 
-1. Unicode normalization using NFKC.
-2. HTML markup removal.
-3. Script and style element removal.
-4. Whitespace normalization.
-5. English-language detection and filtering.
-6. Minimum text length validation.
-7. Metadata preservation.
-8. Efficient language detection using the first 1,000 characters.
-9. Preservation of LaTeX mathematical expressions.
+### Conversation Checkpointing
 
-### Output Dataset
+The project uses LangGraph `MemorySaver` for thread-based conversation checkpointing.
 
-`data/processed/clean_corpus.parquet`
+A stable thread ID allows subsequent requests to reuse the same in-process conversation state.
 
-| Column | Description |
-|:---|:---|
-| `id` | Original document ID |
-| `text` | Cleaned document text |
-| `source` | Document source |
-| `created` | Original creation information |
-| `added` | Dataset addition information |
-| `language` | Detected language |
-| `text_length` | Cleaned text length |
-| `license` | Original license information |
-| `url` | Available document URL |
-| `metadata_json` | Preserved metadata |
+**Persistence limitation:** `MemorySaver` is in-memory checkpointing. It does not provide durable conversation persistence across application restarts.
 
-</details>
+### Retrieval Architecture
+
+The active retrieval pipeline uses:
+
+1. Sentence Transformer query embeddings.
+2. Persistent ChromaDB vector storage.
+3. Cosine-distance similarity search.
+4. Ranked document chunks.
+5. LLM-based relevance grading.
+
+The active graph uses semantic retrieval.
+
+Optional lexical and hybrid retrieval utilities are available in `src/retrieval.py`, but they are not currently integrated into the active graph retrieval path.
 
 ---
 
-## ✂️ 06. Week 2 — Semantic Chunking & Vector Database
+## 🧩 05. Document Chunking & Vector Database
 
-<details open>
-<summary><strong>✅ Completed — Full Corpus Indexed and Benchmarked</strong></summary>
+### Chunking Configuration
 
-Week 2 transforms the processed research corpus into a searchable vector database.
+The document chunking pipeline uses overlapping text windows to preserve context between adjacent chunks.
 
-### 6.1 Token Length Profiling
-
-Before chunking, all 5,965 documents were analyzed using the tokenizer associated with:
-
-[all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
-
-| Metric | Result |
-|:---|---:|
-| Documents profiled | 5,965 |
-| Total tokens | 94,581,270 |
-| Mean tokens/document | 15,856 |
-| Median tokens/document | 10,696 |
-| 75th percentile | 18,711 |
-| 90th percentile | 30,372 |
-| 95th percentile | 42,686 |
-| 99th percentile | 76,110 |
-| Maximum document length | 1,097,032 |
-| Documents exceeding 254 content tokens | 99.93% |
-
-This profiling established the need for token-aware chunking rather than embedding entire documents directly.
-
-### 6.2 Token-Aware Chunking
-
-Implementation: `src/chunking.py`
-
-| Configuration | Value |
-|:---|---:|
-| Chunk size | 220 tokens |
-| Overlap | 40 tokens |
-| Stride | 180 tokens |
-| Model maximum sequence length | 256 tokens |
-| Embedding dimension | 384 |
-
-Features:
-
-- Hugging Face fast-tokenizer offsets.
-- Original-text slicing instead of decoding token IDs.
-- Overlapping chunks for contextual continuity.
-- Preservation of punctuation and mathematical expressions.
-- Chunk indices and token-position metadata.
-- Token-count validation.
-
-### 6.3 Embedding Generation
-
-Model: `sentence-transformers/all-MiniLM-L6-v2`
-
-| Benchmark Metric | Result |
-|:---|---:|
-| Benchmark sample | 256 chunks |
-| Warm-up chunks | 8 |
-| Measured chunks | 248 |
-| Batch size | 16 |
-| Embedding duration | 7.31 seconds |
-| Throughput | 33.94 chunks/second |
-| Estimated full-corpus embedding time | ~4.31 hours |
-
-The full-corpus time is an extrapolation from the sample benchmark, not a measured end-to-end ingestion duration.
-
-### 6.4 Persistent Vector Database
-
-Implementation: `src/vector_store.py`
-
-| Configuration | Value |
-|:---|:---|
+| Parameter | Configuration |
+|---|---:|
+| Chunk size | 220 |
+| Chunk overlap | 40 |
+| Chunk stride | 180 |
+| Embedding model | `all-MiniLM-L6-v2` |
+| Embedding dimensions | 384 |
 | Vector database | ChromaDB |
 | Collection | `agentic_rag_chunks` |
 | Distance metric | Cosine |
-| Embedding model | all-MiniLM-L6-v2 |
-| Embedding dimensions | 384 |
-| Persistence | Local disk |
-| Database directory | `data/chroma/` |
+| Execution device | CPU |
 
-### 6.5 Full Corpus Ingestion
+### Why Chunking Matters
 
-Implementation: `scripts/ingest_vector_store.py`
+Chunking allows the retrieval system to search smaller document passages rather than entire research papers.
 
-### 📊 Verified Ingestion Results
+Overlapping chunks help preserve contextual information that may otherwise be lost at chunk boundaries.
 
-| Metric | Result |
-|:---|---:|
-| Documents ingested | 5,965 |
-| Total indexed chunks | 527,103 |
-| Average chunks/document | 88.37 |
-| Ingestion duration | 300.11 minutes |
-| Peak resident memory | ~2.19 GB |
-| Peak memory high-water mark | ~2.32 GB |
+The pipeline also incorporates title context into chunks to improve document identification and retrieval.
 
-The complete corpus was embedded and persisted in ChromaDB.
+### Vector Database
 
-**Reliability features:**
-
-- Deterministic chunk identifiers.
-- Resumable ingestion.
-- Progress checkpointing.
-- Atomic checkpoint writes.
-- Recovery from partially ingested documents.
-- Persistent vector storage.
-
-### 6.6 Semantic Retrieval
-
-Implementation: `src/retrieval.py`
-
-The retrieval pipeline:
-
-1. Accepts a natural-language query.
-2. Generates a query embedding using the same embedding model.
-3. Searches ChromaDB using cosine distance.
-4. Returns the most relevant document chunks.
-5. Includes document metadata, distance, and similarity score.
-
-Similarity is calculated as `1 - distance`. It is a ranking signal, not a calibrated probability.
-
-### 6.7 Retrieval Benchmark
-
-Ten research-related queries were evaluated with three repetitions each.
-
-| Metric | Result |
-|:---|---:|
-| Unique queries | 10 |
-| Repetitions per query | 3 |
-| Measured operations | 30 |
-| Average latency | 8.42 ms |
-| Median latency | 8.12 ms |
-| P95 latency | 10.41 ms |
-| Minimum latency | 7.20 ms |
-| Maximum latency | 10.45 ms |
-
-Latency includes query embedding and ChromaDB search. Model loading is excluded.
-
-**Retrieval observations:**
-
-- Stronger matches were observed for reinforcement learning, speech recognition, word embeddings, information retrieval, and question answering.
-- Transformer self-attention and graph neural network queries showed weaker results.
-- GAN-related retrieval needs improvement.
-- Some queries returned multiple chunks from the same document.
-
-These results establish a baseline for future retrieval optimization.
-
-### 6.8 Week 2 Deliverables
+The persistent vector collection is:
 
 ```text
-src/
-├── preprocessing.py
-├── chunking.py
-├── vector_store.py
-└── retrieval.py
-
-scripts/
-├── profile_token_lengths.py
-├── estimate_chunks.py
-├── benchmark_embeddings.py
-├── ingest_vector_store.py
-├── test_live_retrieval.py
-└── benchmark_retrieval.py
-
-tests/
-├── test_preprocessing.py
-├── test_chunking.py
-└── test_retrieval.py
+agentic_rag_chunks
 ```
 
-</details>
+The previously indexed collection contained approximately:
+
+```text
+527,103 chunks
+```
+
+This is a historical indexing snapshot, not a guarantee that a fresh installation already contains the vector database.
+
+The vector database must be created locally from the processed corpus.
 
 ---
 
-## 🤖 07. Week 3 — LLM Integration & Function Calling
+## ⚡ 06. Retrieval & Performance Benchmarks
 
-<details open>
-<summary><strong>✅ Completed — Autonomous Tool-Calling Foundation</strong></summary>
+The project includes embedding and retrieval benchmarking scripts.
 
-Week 3 adds LLM integration and native function calling to the existing retrieval system. The agent can receive a query, select an available tool, validate its arguments, execute it, and use the result as context for its response.
+### Historical Retrieval Infrastructure
 
-### 7.1 LLM Integration
+| Metric | Recorded Value |
+|---|---:|
+| Earlier processed corpus | 5,965 documents |
+| Indexed chunks | 527,103 |
+| Embedding dimensions | 384 |
+| Embedding throughput | 33.94 chunks/sec |
+| Average retrieval latency | 8.42 ms |
+| P95 retrieval latency | 10.41 ms |
 
-Implementation: `src/llm_client.py`
+These values are historical local benchmark results. They depend on the machine, data snapshot, embedding model, and index configuration.
 
-- Groq API integration.
-- Configurable primary and fallback models.
-- Native function/tool-calling support.
-- Configured request timeout and bounded primary-to-fallback handling for retryable connection, timeout, rate-limit, and transient server failures.
-- Context-length error detection with a single reduced-context retry; non-retryable request errors are surfaced instead of repeatedly calling the API.
+They should not be interpreted as guaranteed production performance or as measurements of end-to-end LLM response latency.
 
-| Role | Configured model |
-|:---|:---|
-| Primary | `qwen/qwen3.8-27b` |
-| Fallback | `openai/gpt-oss-20b` |
+### Retrieval Implementation
 
-### 7.2 Agent Tools
-
-Implementation: `src/tools.py`
-
-| Tool | Purpose |
-|:---|:---|
-| `retrieve_papers` | Retrieves relevant research-paper chunks from ChromaDB |
-| `calculate` | Performs mathematical calculations |
-| `search_paper_metadata` | Searches research-paper metadata |
-
-### 7.3 Pydantic Tool Schemas
-
-Implementation: `src/tool_schemas.py`
-
-Tool arguments are defined and validated with Pydantic schemas before execution, providing structured inputs and type validation.
-
-### 7.4 Agent Workflow
-
-Implementation: `src/agent.py`
-
-1. Receives a user query.
-2. Applies input guardrails.
-3. Sends the query and available tool definitions to the LLM.
-4. Processes the model response and requested tool call.
-5. Validates tool arguments.
-6. Executes the selected tool.
-7. Returns validated tool output to the model as a tool message.
-8. Produces the final response.
-
-Malformed JSON, non-object arguments, unknown tools, and schema-validation failures are caught and returned as bounded tool error messages. Tool execution is limited by a maximum number of rounds, duplicate calls are not repeated, and tool output is truncated before it can consume an unbounded amount of context.
-
-If the provider rejects a request for exceeding its context window, the client identifies the token-budget error. The agent retries once with older conversation/tool context compacted and a reduced completion-token allowance. If the reduced request still exceeds the provider limit, the error is surfaced rather than entering an endless retry loop.
-
-```mermaid
-flowchart TD
-    A[User Query] --> B[Guardrails]
-    B --> C[LLM Client]
-    C --> D{Tool Call?}
-    D -->|Yes| E[Pydantic Validation]
-    E --> F[Execute Tool]
-    F --> G[Tool Result]
-    G --> C
-    D -->|No| H[Final Response]
-    C --> H
-```
-
-### 7.5 Guardrails
-
-Implementation: `src/guardrails.py`
-
-- Prompt-injection detection.
-- Rejection of unsupported or off-topic requests.
-- Input validation before agent execution.
-- Tool arguments validated against strict Pydantic schemas before execution.
-
-### 7.6 Title-Aware Retrieval Context
-
-Implementation: `src/chunking.py`
-
-Paper titles are included in embedding text when available, using the format:
+The active retrieval path is:
 
 ```text
-Title: Research Paper Title | Original Chunk Text
+ResearchTools.retrieve_papers()
+        |
+        v
+semantic_search()
+        |
+        v
+SentenceTransformer
+        |
+        v
+ChromaDB
+        |
+        v
+Ranked document chunks
 ```
 
-The extracted title is also retained as chunk metadata when available, providing additional paper-level context during retrieval.
+The active embedding model is:
 
-### 7.7 Memory Profiling
+```text
+sentence-transformers/all-MiniLM-L6-v2
+```
 
-The project uses `psutil` to monitor process memory, including current resident set size (RSS) and peak resident memory usage.
+The embedding model is loaded on CPU.
 
-### 7.8 Environment Configuration
+### Retrieval Scripts
 
-The local `.env` file supplies the model configuration. The recommended primary and fallback settings are:
+| Script | Purpose |
+|---|---|
+| `benchmark_embeddings.py` | Measure embedding performance |
+| `benchmark_retrieval.py` | Measure retrieval performance |
+| `test_live_retrieval.py` | Inspect live retrieval behavior |
+| `build_lexical_index.py` | Build an optional lexical index |
+
+### Important Retrieval Limitation
+
+The active agent uses semantic retrieval. Although lexical and hybrid retrieval utilities exist, the current graph does not combine them with semantic retrieval.
+
+This distinction is important when interpreting benchmark results and describing the implemented architecture.
+
+---
+
+## 🧪 07. LLM Integration, Tools & Agentic Reasoning
+
+The project integrates Groq-hosted language models for agent operations.
+
+### LLM Configuration
+
+The example environment configuration is:
 
 ```env
 GROQ_API_KEY=
@@ -546,355 +450,313 @@ GROQ_MODEL=qwen/qwen3.8-27b
 GROQ_FALLBACK_MODEL=openai/gpt-oss-20b
 ```
 
-Keep the actual API key in the local `.env` file. Do not commit secrets.
+The primary model is configured through `GROQ_MODEL`, with a fallback model configured separately.
 
-### 7.9 Week 3 Validation
+The API key must be supplied through a local `.env` file and must never be committed.
 
-The Week 3 tests cover primary/fallback model selection, retryable HTTP failures including request timeouts and rate limits, context-budget error detection, dynamic tool execution, malformed JSON and invalid tool arguments, prompt-injection rejection, off-topic rejection, and bounded context-overflow recovery.
+### Research Tools
 
-Run the tests and lint checks:
+The research agent provides structured tools for its workflow.
 
-```bash
-conda run --no-capture-output -n agentic-rag pytest -q
-conda run --no-capture-output -n agentic-rag ruff check .
+| Tool | Purpose |
+|---|---|
+| `retrieve_papers` | Retrieve relevant academic research passages |
+| `search_paper_metadata` | Search paper metadata |
+| `calculate` | Perform safe mathematical calculations |
+
+### Tool Execution
+
+Tool schemas are maintained separately in:
+
+```text
+src/tool_schemas.py
 ```
 
-</details>
+Tool implementation is maintained in:
+
+```text
+src/tools.py
+```
+
+The calculator uses restricted expression evaluation rather than unrestricted Python execution.
+
+### Corrective Agent Behavior
+
+The agent follows a controlled workflow:
+
+1. Receive a research question.
+2. Retrieve relevant research chunks.
+3. Grade retrieved documents.
+4. Decide whether evidence is sufficient.
+5. Rewrite the query when retrieval is unsuccessful.
+6. Repeat retrieval within the configured limit.
+7. Generate an evidence-based response or use fallback handling.
+
+### Error Handling
+
+The LLM client includes retry and fallback handling for transient provider failures.
+
+External API availability and rate limits can affect live demonstrations and evaluation latency.
 
 ---
 
-## 🧭 Week 4 — Agentic Workflows & LangGraph
+## 🧪 08. Testing, API & System Evaluation
 
-<details open>
-<summary><strong>✅ Completed — Corrective RAG Workflow</strong></summary>
+### Automated Testing
 
-Week 4 introduces a stateful Corrective Retrieval-Augmented Generation workflow using LangGraph. The graph evaluates retrieved documents and can reformulate the query when the initial retrieval is not sufficiently relevant.
+The project uses Pytest for unit and integration testing.
 
-### Graph Implementation
+Latest verified test result:
 
-Implementation: `src/crag_graph.py`
+<p align="center">
+  <img src="https://img.shields.io/badge/Tests-164%20Passed-2EA44F?style=for-the-badge&logo=pytest&logoColor=white" alt="164 tests passed"/>
+</p>
 
-- Typed agent state tracks conversation messages, original and current queries, retrieved documents, iteration count, tool logs, relevance decisions, and the final answer.
-- LangGraph nodes handle retrieval, document grading, query rewriting, answer generation, and fallback responses.
-- Conditional routing sends relevant documents to generation and insufficient results through query reformulation and retrieval again.
-- Retrieval cycles are bounded to a maximum of three iterations.
-- Retrieval, grading, rewriting, and generation failures are handled with controlled error responses or fallback behavior.
-
-### Checkpointing and Conversation State
-
-The graph uses LangGraph `MemorySaver` checkpointing by default. Conversation state is maintained across invocations that reuse the same thread ID while the process remains running. This is in-memory persistence, not durable storage across process restarts.
-
-### Validation
-
-Implementation: `tests/test_crag_graph.py`
-
-Tests cover relevant retrieval, query rewriting, maximum iteration limits, fallback behavior, thread-based memory, prompt-injection rejection, and retrieval, grading, and rewriting failures.
-
-The graph tests use mocked LLM and retrieval dependencies, so they do not require live API calls or vector database access.
-
-</details>
-
----
-
-## ⚡ Week 5 — Streaming API & System Evaluation
-
-<details open>
-<summary><strong>✅ Completed — FastAPI Service, SSE Streaming & Evaluation</strong></summary>
-
-Week 5 wraps the compiled LangGraph Corrective RAG agent in an asynchronous FastAPI web service and adds an automated evaluation framework.
-
-### 5.1 FastAPI Service
-
-Implementation: `src/api.py`
-
-The API is created through `create_app()` and provides the following endpoints:
-
-| Method | Endpoint | Purpose |
-|:---|:---|:---|
-| GET | `/api/health` | Health check |
-| POST | `/api/chat` | Submit a query and receive the completed answer |
-| POST | `/api/chat/stream` | Stream agent events using Server-Sent Events |
-
-The chat endpoints accept JSON requests containing `message` and an optional `thread_id`.
-
-Request validation enforces message and thread ID length limits.
-
-The regular chat endpoint executes the synchronous graph invocation in a worker thread to avoid blocking the asynchronous request handler.
-
-### 5.2 Server-Sent Events (SSE)
-
-The streaming endpoint returns `text/event-stream` responses.
-
-Implementation: `src/crag_graph.py`
-
-The streaming workflow provides:
-
-- `status` events for agent progress, including document grading and query rewriting.
-- `token` events containing generated answer text.
-- `final` events containing the completed answer.
-- `error` events when a request fails.
-- `done` events when the stream completes successfully.
-
-The graph uses the LLM streaming interface for token generation during streaming requests. Normal synchronous `ask()` calls continue to use the completion interface.
-
-### 5.3 API Request Example
-
-Regular chat request:
-
-```bash
-curl -X POST http://localhost:8000/api/chat \
-  -H "Content-Type: application/json" \
-  -d '{"message":"How does LoRA work?","thread_id":"demo"}'
+```text
+164 passed in 11.10s
 ```
 
-Streaming chat request:
+The test suite covers:
+
+- Agent behavior.
+- FastAPI endpoints.
+- LangGraph workflow.
+- Document chunking.
+- Evaluation logic.
+- Guardrails.
+- LLM client behavior.
+- Dataset preprocessing.
+- Retrieval.
+- Title context.
+- Tool execution.
+- Vector-store behavior.
+
+Run the tests:
 
 ```bash
-curl -N -X POST http://localhost:8000/api/chat/stream \
-  -H "Content-Type: application/json" \
-  -d '{"message":"Explain transformer self-attention.","thread_id":"stream-demo"}'
+python -m pytest -q
 ```
 
-Health check:
+### Code Quality
+
+The Week 6 codebase is checked using Ruff and Mypy.
+
+Latest verified results:
+
+| Validation | Result |
+|---|---|
+| Ruff lint | Passed |
+| Ruff formatting | 42 files formatted |
+| Mypy | No issues in 13 source files |
+| Pytest | 164 passed |
+
+Commands:
 
 ```bash
-curl http://localhost:8000/api/health
+python -m ruff check src scripts tests
+python -m ruff format --check src scripts tests
+python -m mypy
+python -m pytest -q
 ```
 
-### 5.4 Automated Evaluation Dataset
+### Week 5 Evaluation
 
-Dataset: `data/evaluation/week5_cases.json`
-
-The evaluation dataset contains 30 test cases across four categories.
+The evaluation suite contains 30 research question cases:
 
 | Category | Cases |
-|:---|---:|
+|---|---:|
 | Simple | 8 |
 | Multi-hop | 8 |
 | Ambiguous | 7 |
 | Adversarial | 7 |
 | **Total** | **30** |
 
-Each test case includes:
+The evaluation framework tracks:
 
-- Unique case ID.
-- User query.
-- Evaluation category.
-- Expected behavior.
-- Curated query-specific relevance terms.
+- Precision@3.
+- Citation hallucination proxy.
+- Tool execution latency.
+- End-to-end response latency.
+- Guardrail refusals.
+- Unexpected failures.
+- Internal node failures.
 
-### 5.5 Evaluation Metrics
+### Historical Evaluation Results
 
-Implementation: `src/evaluation.py`
+The recorded Week 5 evaluation report was generated on December 18, 2026.
 
-Runner: `scripts/evaluate_week5.py`
-
-The evaluation framework calculates the following metrics:
-
-| Metric | Measurement |
-|:---|:---|
-| Retrieval precision@3 | Fraction of retrieved documents matching at least one curated relevance term |
-| Hallucination rate | Rate of unsupported bracketed chunk citations |
-| Average tool execution time | Mean recorded retrieval-operation duration |
-| Average end-to-end latency | Mean wall-clock duration of complete agent requests |
-| Failed cases | Number of evaluation requests that raised errors |
-
-**Metric limitations:**
-
-- Retrieval precision uses curated lexical relevance terms as an automated relevance proxy.
-- Hallucination rate checks whether bracketed citations refer to retrieved chunk IDs. It is a citation-grounding proxy, not a complete semantic factuality evaluation.
-- Tool execution time averages retrieval-operation durations only. LLM grading, rewriting, and generation durations are excluded.
-- End-to-end latency measures the complete `ask()` request duration.
-- A case is marked degraded when it completes after one or more recovered internal node failures; internal failure counts are node-level events, not unique cases.
-
-### 5.6 Recorded Evaluation Snapshot
-
-The recorded 30-case run produced the following results:
-
-| Metric | Recorded result |
-|:---|---:|
-| Retrieval precision@3 | 0.7681 (23 cases scored) |
-| Unsupported citation rate (proxy) | 0.0000 |
-| Average retrieval-tool execution time | 111.65 ms |
+| Metric | Recorded Result |
+|---|---:|
+| Retrieval precision@3 | 0.7681 |
+| Scored cases | 23 |
+| Unsupported citation proxy rate | 0.0 |
+| Average retrieval-tool execution | 111.65 ms |
 | Average end-to-end latency | 15,282.73 ms |
-| Unexpected failed cases | 0 |
 | Expected guardrail refusals | 1 |
 | Degraded cases | 18 |
-| Recovered/internal node failures | 53 |
+| Internal node failures | 53 |
+| Unexpected failed cases | 0 |
 
-**Interpretation:** All 30 requests completed without an unexpected uncaught request error, but 18 cases recorded at least one recovered internal node failure. The 53 failures were predominantly provider rate-limit errors encountered during grading, query rewriting, or generation. Therefore, zero failed cases does not mean every case completed without degradation. The zero citation-proxy rate only indicates that the checker found no unsupported bracketed chunk IDs; it is not proof that every factual statement was correct.
+### Evaluation Interpretation
 
-This report was generated before the current Qwen-primary / GPT-OSS-20B-fallback configuration and the later quota-exhaustion handling changes. Treat it as a historical baseline, not a benchmark of the current model configuration.
+These results should be interpreted with their limitations.
 
-### 5.7 Running the Evaluation
+- The report was generated before the latest LLM model configuration and quota-handling changes.
+- Only 23 cases contributed to the recorded precision@3 result.
+- A zero citation proxy rate does not establish factual correctness.
+- Lexical precision does not necessarily represent semantic relevance.
+- Retrieval-tool execution time does not include all LLM inference time.
+- Provider rate limits affected grading, rewriting, and generation operations.
+- Degraded cases and internal node failures indicate areas requiring further evaluation.
 
-Run the complete 30-case evaluation:
+The benchmark is a historical evaluation snapshot, not a claim of perfect factual accuracy or production reliability.
 
-```bash
-python scripts/evaluate_week5.py
-```
-
-Run a smaller sample:
-
-```bash
-python scripts/evaluate_week5.py --limit 3
-```
-
-The evaluation uses the configured Groq models and the local ChromaDB retrieval system.
-
-A working `.env`, processed corpus, and vector database are required for live evaluation.
-
-### 5.8 Evaluation Reports
-
-The evaluation runner generates:
+### Evaluation Files
 
 ```text
+src/evaluation.py
 reports/
 ├── week5_evaluation.json
 └── week5_evaluation.md
 ```
 
-The JSON report contains aggregate metrics and individual case results.
-
-The Markdown report provides a readable summary of evaluation results, category counts, methodology, limitations, and individual case performance.
-
-### 5.9 Week 5 Testing
-
-The test suite includes:
-
-- FastAPI health endpoint tests.
-- Regular chat endpoint tests.
-- Request validation tests.
-- SSE status and token event tests.
-- Streaming error handling tests.
-- LangGraph streaming behavior tests.
-- Synchronous versus streaming generation tests.
-- Evaluation metric tests.
-- Evaluation dataset validation.
-
-</details>
+The evaluation cases are maintained in the project's evaluation data configuration.
 
 ---
 
-## ⚡ 08. Performance Benchmarks
+## 💻 09. Interactive CLI Demonstration
 
-<div align="center">
+The project includes an interactive terminal walkthrough that demonstrates the corrective RAG workflow.
 
-### Vector Database
-
-<img src="https://img.shields.io/badge/527,103-Indexed%20Chunks-2563EB?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/5,965-Research%20Documents-7C3AED?style=for-the-badge"/>
-
-### Retrieval Performance
-
-<img src="https://img.shields.io/badge/8.42%20ms-Average%20Latency-16A34A?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/10.41%20ms-P95%20Latency-0891B2?style=for-the-badge"/>
-
-### Embedding Performance
-
-<img src="https://img.shields.io/badge/33.94-Chunks%2FSecond-F59E0B?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/384-Embedding%20Dimensions-9333EA?style=for-the-badge"/>
-
-</div>
-
-### Execution Environment
-
-- Python 3.11.
-- CPU-compatible PyTorch.
-- Sentence Transformers.
-- ChromaDB.
-- Ubuntu Linux.
-
-The pipeline and benchmarks were executed successfully without requiring dedicated GPU acceleration.
-
----
-
-## 🧪 09. Testing & Validation
-
-The project contains automated tests for preprocessing, chunking, retrieval, agent execution, guardrails, LLM integration, tools, LangGraph Corrective RAG workflows, FastAPI endpoints, SSE streaming, and evaluation metrics.
-
-### Latest Complete Test Run
-
-<div align="center">
-
-<img src="https://img.shields.io/badge/164-Tests%20Passed-238636?style=for-the-badge&logo=pytest&logoColor=white"/>
+The CLI uses:
 
 ```text
-164 passed in 11.05s
+scripts/demo_cli.py
 ```
 
-</div>
-
-Run the complete test suite:
+Run it from the repository root:
 
 ```bash
-python -m pytest -q
+python -m scripts.demo_cli
 ```
 
-Run with detailed output:
+To reuse a conversation thread:
 
 ```bash
-python -m pytest -v
+python -m scripts.demo_cli --thread-id week6-demo-01
 ```
 
-Compile project modules:
+The same thread ID preserves in-process conversation context through the graph checkpointer.
 
-```bash
-python -m compileall -q src scripts tests
+### Demonstrated Workflow
+
+The CLI displays:
+
+- User research questions.
+- Retrieval status.
+- Document grading status.
+- Query rewriting when needed.
+- Generation status.
+- Streaming answer output.
+- Current-turn execution diagnostics.
+
+### Verified Demonstration: Information Retrieval
+
+A live demonstration used the research question:
+
+```text
+How does MapReduce support large-scale information retrieval experiments?
 ```
 
-### Test Coverage
+The observed workflow was:
 
-- Text preprocessing, Unicode/HTML handling, and metadata preservation.
-- Token-aware chunk generation, overlap, offsets, and title context.
-- Vector-store configuration and semantic retrieval validation.
-- Query and top-k validation.
-- Agent tool-call cycles and final response handling.
-- Tool argument parsing, strict schema validation, and safe calculator behavior.
-- Prompt-injection and off-topic guardrails.
-- LLM primary/fallback selection, timeout/rate-limit handling, and context-budget recovery.
-- LangGraph retrieval, grading, rewriting, generation, and fallback workflows.
-- FastAPI health and chat endpoints.
-- Request validation and HTTP error handling.
-- SSE status, token, final, and error events.
-- Streaming generation and partial-stream failure handling.
-- Evaluation dataset and metric calculations.
+```text
+User Query
+    |
+    v
+Retrieve Documents
+    |
+    v
+Retrieved 3 Documents
+    |
+    v
+Grade Documents
+    |
+    v
+Relevant Evidence: True
+    |
+    v
+Generate Answer
+    |
+    v
+Final Research Response
+```
+
+The retrieved research evidence included the MIREX paper:
+
+```text
+MapReduce Information Retrieval Experiments
+```
+
+The generated response discussed the paper's use of MapReduce for large-scale information retrieval experiments.
+
+### Verified Self-Correction Demonstration
+
+A separate multi-turn demonstration showed the corrective behavior:
+
+```text
+User Question
+    |
+    v
+First Retrieval
+    |
+    v
+Document Grading
+    |
+    v
+Evidence Not Relevant
+    |
+    v
+Rewrite Query
+    |
+    v
+Second Retrieval
+    |
+    v
+Document Grading
+    |
+    v
+Relevant Evidence
+    |
+    v
+Generate Answer
+```
+
+The run also exercised retry handling after a Groq rate-limit response.
+
+These are observed demonstration behaviors, not guarantees that every question will retrieve relevant evidence.
+
+### Current-Turn Diagnostics
+
+The CLI reports execution information for the current turn rather than mixing it with older conversation logs.
+
+This helps inspect retrieval attempts, retrieved document counts, and relevance decisions during a multi-turn session.
 
 ---
 
-## 💻 10. Development Environment
-
-### Verified Dependencies
-
-| Component | Version |
-|:---|:---|
-| Python | 3.11.18 |
-| PyTorch | 2.15.0+cpu |
-| pandas | 3.1.1 |
-| PyArrow | 26.0.1 |
-| Sentence Transformers | 6.3.0 |
-| ChromaDB | 1.5.9 |
-| Transformers | 5.23.0 |
-| Pytest | 9.2.0 |
-
-The project uses Conda for environment management and CPU-compatible machine learning dependencies.
-
-FastAPI, Uvicorn, HTTPX, and pytest-asyncio support the Week 5 asynchronous API and integration tests.
-
----
-
-## 🚀 11. Getting Started
+## ⚙️ 10. Installation & Setup
 
 ### Prerequisites
 
-- Ubuntu/Linux or another supported operating system.
 - Python 3.11.
-- Conda.
+- Conda or another Python environment manager.
 - Git.
-- Hugging Face account for dataset collection.
-- Sufficient disk space for local datasets and vector storage.
+- Groq API key.
+- Sufficient local disk space for the research corpus and ChromaDB index.
 
-### 11.1 Clone the Repository
+The embedding and vector retrieval pipeline can run on CPU. A dedicated NVIDIA GPU is not required.
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Chaman4211/enterprise-agentic-rag-system.git
@@ -902,7 +764,7 @@ git clone https://github.com/Chaman4211/enterprise-agentic-rag-system.git
 cd enterprise-agentic-rag-system
 ```
 
-### 11.2 Create the Environment
+### 2. Create the Conda Environment
 
 ```bash
 conda create -n agentic-rag python=3.11 -y
@@ -910,23 +772,31 @@ conda create -n agentic-rag python=3.11 -y
 conda activate agentic-rag
 ```
 
-### 11.3 Install Dependencies
+Verify Python:
+
+```bash
+python --version
+```
+
+### 3. Install Dependencies
 
 ```bash
 python -m pip install --upgrade pip
 
 python -m pip install -r requirements.txt
+
+python -m pip install -r requirements-dev.txt
 ```
 
-### 11.4 Configure the LLM
+### 4. Configure Environment Variables
 
-Copy the example environment file:
+Create a local environment file:
 
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env` and set your Groq API key:
+Add your Groq API key:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
@@ -934,109 +804,179 @@ GROQ_MODEL=qwen/qwen3.8-27b
 GROQ_FALLBACK_MODEL=openai/gpt-oss-20b
 ```
 
-Keep the actual API key private. Do not commit `.env` or share API credentials.
+Never commit `.env` or expose API credentials.
 
-The API and live evaluation require configured Groq credentials and the local ChromaDB database.
+### 5. Prepare the Research Dataset
 
-### 11.5 Run Tests
+The processed research corpus and vector database are local artifacts and are not included in the repository.
+
+Expected paths:
+
+```text
+data/processed/clean_corpus.parquet
+data/chroma/
+```
+
+Prepare the processed corpus using the project's collection and preprocessing scripts.
+
+### 6. Build the Vector Index
+
+Once the processed corpus is available, run:
+
+```bash
+python -m scripts.ingest_vector_store
+```
+
+The ingestion script supports an optional document limit for pilot runs:
+
+```bash
+python -m scripts.ingest_vector_store --max-documents 100
+```
+
+The script uses CPU embeddings, persistent ChromaDB storage, and checkpoint-based ingestion.
+
+A full ingestion can be resource-intensive and should be performed only when the local dataset and vector index need to be prepared.
+
+The resulting collection must be compatible with:
+
+```text
+agentic_rag_chunks
+```
+
+### 7. Run the Interactive CLI
+
+```bash
+python -m scripts.demo_cli
+```
+
+### 8. Start the FastAPI Server
+
+```bash
+uvicorn src.api:app --host 127.0.0.1 --port 8000
+```
+
+API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+Health endpoint:
+
+```text
+http://127.0.0.1:8000/api/health
+```
+
+### 9. Run Tests and Quality Checks
 
 ```bash
 python -m pytest -q
+
+python -m ruff check src scripts tests
+
+python -m ruff format --check src scripts tests
+
+python -m mypy
 ```
-
-### 11.6 Run the Week 5 API
-
-Start the FastAPI service:
-
-```bash
-uvicorn src.api:app --host 0.0.0.0 --port 8000
-```
-
-The API is available at:
-
-`http://localhost:8000`
-
-Interactive API documentation:
-
-`http://localhost:8000/docs`
-
-Health check:
-
-```bash
-curl http://localhost:8000/api/health
-```
-
-### 11.7 Run the Week 5 Evaluation
-
-Run all 30 evaluation cases:
-
-```bash
-python scripts/evaluate_week5.py
-```
-
-Run a smaller sample:
-
-```bash
-python scripts/evaluate_week5.py --limit 3
-```
-
-Evaluation reports are generated in the `reports/` directory.
-
-The complete evaluation makes live LLM requests and may be affected by provider rate limits.
-
-### 11.8 Explore the Week 2 Pipeline
-
-Profile token lengths:
-
-```bash
-python scripts/profile_token_lengths.py
-```
-
-Estimate chunk counts:
-
-```bash
-python scripts/estimate_chunks.py
-```
-
-Benchmark embeddings:
-
-```bash
-python scripts/benchmark_embeddings.py
-```
-
-Run semantic retrieval:
-
-```bash
-python scripts/test_live_retrieval.py
-```
-
-Benchmark retrieval:
-
-```bash
-python scripts/benchmark_retrieval.py
-```
-
-**Important:** Full-corpus ingestion has already been completed in the development environment. The local ChromaDB database is stored in `data/chroma/` and is excluded from Git. Do not rerun full ingestion unnecessarily.
-
-### 11.9 Dataset Collection and Preprocessing
-
-For a fresh environment, the original Week 1 pipeline includes:
-
-```bash
-hf auth login
-```
-
-```bash
-python scripts/collect_papers.py
-python scripts/preprocess_dataset.py
-python scripts/validate_dataset.py
-```
-
-The dataset collection and preprocessing scripts are retained as part of the original pipeline.
 
 ---
 
-## 📁 12. Repository Structure
+## 🌐 11. FastAPI Endpoints
+
+The project provides a FastAPI interface for non-streaming and streaming research requests.
+
+### Health Check
+
+**Endpoint**
+
+```http
+GET /api/health
+```
+
+Example:
+
+```bash
+curl http://127.0.0.1:8000/api/health
+```
+
+Response:
+
+```json
+{
+  "status": "ok"
+}
+```
+
+### Standard Chat
+
+**Endpoint**
+
+```http
+POST /api/chat
+```
+
+Example:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "How does MapReduce support information retrieval?",
+    "thread_id": "research-session-01"
+  }'
+```
+
+The response contains the generated answer and thread ID.
+
+### Streaming Chat
+
+**Endpoint**
+
+```http
+POST /api/chat/stream
+```
+
+Example:
+
+```bash
+curl -N -X POST http://127.0.0.1:8000/api/chat/stream \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "Explain the role of MapReduce in information retrieval.",
+    "thread_id": "research-session-01"
+  }'
+```
+
+The endpoint returns Server-Sent Events.
+
+The event stream supports:
+
+| Event | Purpose |
+|---|---|
+| `status` | Workflow progress |
+| `token` | Streaming response content |
+| `final` | Completed answer |
+| `error` | Streaming error |
+| `done` | Stream completion |
+
+### API Request Model
+
+```json
+{
+  "message": "Your research question",
+  "thread_id": "research-session-01"
+}
+```
+
+The message must contain between 1 and 10,000 characters.
+
+The thread ID must contain between 1 and 200 characters.
+
+---
+
+## 📂 12. Project Structure
+
+The repository is organized into modular source code, research data-processing scripts, architecture documentation, evaluation reports, and automated tests.
 
 ```text
 enterprise-agentic-rag-system/
@@ -1045,241 +985,168 @@ enterprise-agentic-rag-system/
 │   ├── raw/
 │   ├── processed/
 │   │   └── clean_corpus.parquet
-│   ├── evaluation/
-│   │   └── week5_cases.json
-│   └── chroma/                     # Local, Git-ignored database
+│   └── chroma/
 │
-├── scripts/
-│   ├── collect_papers.py
-│   ├── collect_more_papers.py
-│   ├── ingest_dataset.py
-│   ├── preprocess_dataset.py
-│   ├── validate_dataset.py
-│   ├── verify_env.py
-│   ├── profile_token_lengths.py
-│   ├── estimate_chunks.py
-│   ├── benchmark_embeddings.py
-│   ├── ingest_vector_store.py
-│   ├── test_live_retrieval.py
-│   ├── benchmark_retrieval.py
-│   └── evaluate_week5.py
-│
-├── src/
-│   ├── __init__.py
-│   ├── preprocessing.py
-│   ├── chunking.py
-│   ├── vector_store.py
-│   ├── retrieval.py
-│   ├── llm_client.py
-│   ├── agent.py
-│   ├── tools.py
-│   ├── tool_schemas.py
-│   ├── guardrails.py
-│   ├── crag_graph.py
-│   ├── api.py
-│   └── evaluation.py
-│
-├── tests/
-│   ├── __init__.py
-│   ├── test_preprocessing.py
-│   ├── test_chunking.py
-│   ├── test_retrieval.py
-│   ├── test_vector_store.py
-│   ├── test_title_context.py
-│   ├── test_agent.py
-│   ├── test_tools.py
-│   ├── test_llm_client.py
-│   ├── test_guardrails.py
-│   ├── test_crag_graph.py
-│   ├── test_api.py
-│   └── test_evaluation.py
+├── docs/
+│   ├── architecture.mmd
+│   └── architecture-flow.svg
 │
 ├── reports/
 │   ├── week5_evaluation.json
 │   └── week5_evaluation.md
 │
-├── notebooks/
-├── docs/
-│   └── architecture-flow.svg
+├── scripts/
+│   ├── benchmark_embeddings.py
+│   ├── benchmark_retrieval.py
+│   ├── build_lexical_index.py
+│   ├── collect_more_papers.py
+│   ├── collect_papers.py
+│   ├── demo_cli.py
+│   ├── estimate_chunks.py
+│   ├── evaluate_agent.py
+│   ├── evaluate_week5.py
+│   ├── ingest_dataset.py
+│   ├── ingest_vector_store.py
+│   ├── preprocess_dataset.py
+│   ├── profile_token_lengths.py
+│   ├── test_live_retrieval.py
+│   ├── validate_dataset.py
+│   └── verify_env.py
+│
+├── src/
+│   ├── __init__.py
+│   ├── agent.py
+│   ├── api.py
+│   ├── chunking.py
+│   ├── crag_graph.py
+│   ├── evaluation.py
+│   ├── guardrails.py
+│   ├── llm_client.py
+│   ├── preprocessing.py
+│   ├── retrieval.py
+│   ├── tool_schemas.py
+│   ├── tools.py
+│   └── vector_store.py
+│
+├── tests/
+│   ├── __init__.py
+│   ├── test_agent.py
+│   ├── test_api.py
+│   ├── test_chunking.py
+│   ├── test_crag_graph.py
+│   ├── test_evaluation.py
+│   ├── test_guardrails.py
+│   ├── test_llm_client.py
+│   ├── test_preprocessing.py
+│   ├── test_retrieval.py
+│   ├── test_title_context.py
+│   ├── test_tools.py
+│   └── test_vector_store.py
 │
 ├── .env.example
 ├── .gitignore
-├── pytest.ini
+├── pyproject.toml
 ├── requirements.txt
+├── requirements-dev.txt
 └── README.md
 ```
 
-*Raw/processed datasets, vector databases, and checkpoints are excluded from Git. Evaluation reports are generated locally under `reports/`; add them to version control only when you intentionally want to publish a particular report.*
+**Note:** The data directories are generated or populated locally. The `architecture-flow.svg` file is a legacy planned visualization; `architecture.mmd` is the current editable architecture source.
 
 ---
 
-## 🛠️ 13. Technology Stack
+## 🛠️ 13. Technology Stack & Development Roadmap
+
+### Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming language | Python 3.11 |
+| Data processing | Pandas, NumPy, PyArrow |
+| NLP and embeddings | Sentence Transformers |
+| Embedding model | all-MiniLM-L6-v2 |
+| Vector database | ChromaDB |
+| Agent orchestration | LangGraph |
+| LLM inference | Groq |
+| Backend | FastAPI |
+| API server | Uvicorn |
+| Data validation | Pydantic |
+| Testing | Pytest |
+| HTTP testing | HTTPX |
+| Linting | Ruff |
+| Type checking | Mypy |
+| Architecture documentation | Mermaid |
+| Version control | Git and GitHub |
+
+### Development Roadmap
+
+| Stage | Focus | Status |
+|---|---|---|
+| Week 1 | Research dataset collection and preprocessing | Completed |
+| Week 2 | Chunking, embeddings, and vector database | Completed |
+| Week 3 | Research tools and agent foundation | Completed |
+| Week 4 | LangGraph corrective RAG workflow | Accepted |
+| Week 5 | FastAPI streaming and system evaluation | Accepted |
+| Week 6 | Architecture, benchmarks, code quality, and launch preparation | In progress |
+
+### Week 6 Deliverables
+
+The final engineering stage focuses on:
+
+- PEP 8 and Ruff compliance.
+- Comprehensive type hints.
+- Public module, class, function, and method docstrings.
+- Architecture documentation.
+- Benchmark reporting.
+- Multi-turn CLI demonstration.
+- Recruiter-ready repository documentation.
+- Final project release preparation.
+
+Latest validation:
+
+```text
+Ruff lint:       Passed
+Ruff formatting: 42 files formatted
+Mypy:            No issues in 13 source files
+Pytest:          164 passed
+```
+
+The Week 6 release and final submission remain subject to completion of the remaining launch requirements.
+
+---
+
+## 👨‍💻 Developer
 
 <div align="center">
 
-| Category | Technology |
-|:---|:---|
-| Programming Language | Python 3.11 |
-| Data Engineering | Pandas, PyArrow |
-| Dataset Ingestion | Hugging Face Datasets |
-| NLP & Tokenization | Hugging Face Transformers |
-| Deep Learning | PyTorch |
-| Embeddings | Sentence Transformers |
-| Vector Database | ChromaDB |
-| Document Storage | Apache Parquet |
-| Agent Orchestration | LangGraph |
-| API Framework | FastAPI |
-| ASGI Server | Uvicorn |
-| Streaming | Server-Sent Events (SSE) |
-| LLM Provider | Groq API |
-| LLM Models | Configurable GPT-OSS primary/fallback models |
-| Agent Tooling | Native function calling with Pydantic validation |
-| Agent Safety | Input guardrails and bounded tool execution |
-| Evaluation | Custom evaluation metrics and JSON/Markdown reports |
-| Testing | Pytest, HTTPX, pytest-asyncio |
-| Process Monitoring | psutil RSS and peak-memory profiling |
-| Environment Management | Conda |
-| Version Control | Git & GitHub |
-| Operating System | Ubuntu Linux |
+<h3>Chaman Afzaal</h3>
 
-</div>
-
----
-
-## 🔐 14. Data Integrity & Licensing
-
-The source dataset contains multiple license types. The collected corpus must not be considered entirely public domain.
-
-The preprocessing pipeline preserves original license information in document metadata.
-
-Before redistributing or publishing an individual document, its original license must be checked.
-
-Project data-handling practices:
-
-- Raw datasets are stored locally.
-- Processed datasets are stored locally.
-- Vector database files are excluded from Git.
-- Environment secrets are excluded from Git.
-- Original document metadata is preserved.
-- Dataset validation is performed before downstream processing.
-
----
-
-## 🗺️ 15. Six-Week Engineering Roadmap
-
-| Week | Milestone | Main Deliverables | Status |
-|:---:|:---|:---|:---:|
-| 01 | Data Foundation | Ingestion, preprocessing, validation | ✅ |
-| 02 | Semantic Chunking & Vector DB | Chunking, embeddings, ChromaDB, retrieval baseline | ✅ |
-| 03 | LLM Integration & Function Calling | LLM client, tools, schemas, guardrails, agent execution | ✅ |
-| 04 | Agentic Workflows | LangGraph, state management, corrective retrieval | ✅ |
-| 05 | Streaming API & System Evaluation | FastAPI, SSE, 30-case evaluation, metrics and reports | ✅ |
-| 06 | Integration & Deployment | Final integration, telemetry, deployment and launch | ⏳ |
-
-### Completed Work
-
-- [x] Git repository initialized.
-- [x] Python 3.11 environment configured.
-- [x] Dataset collection implemented.
-- [x] 6,000 research papers collected.
-- [x] Data preprocessing implemented.
-- [x] 5,965 documents validated.
-- [x] Token length profiling completed.
-- [x] Token-aware chunking implemented.
-- [x] Embedding benchmark completed.
-- [x] ChromaDB integration implemented.
-- [x] 527,103 chunks indexed.
-- [x] Resumable ingestion and checkpoint recovery implemented.
-- [x] Semantic retrieval implemented.
-- [x] Ten-query retrieval benchmark completed.
-- [x] LLM client integration implemented.
-- [x] Primary and fallback model configuration added.
-- [x] Native function-calling tools implemented.
-- [x] Pydantic tool schemas added.
-- [x] Agent execution workflow implemented.
-- [x] Input guardrails implemented.
-- [x] Title-aware retrieval context implemented.
-- [x] Process memory profiling added.
-- [x] LangGraph stateful Corrective RAG workflow implemented.
-- [x] Semantic document relevance grading implemented.
-- [x] Query reformulation and bounded retrieval cycles implemented.
-- [x] MemorySaver thread-based checkpointing added.
-- [x] Graceful fallback and error handling implemented.
-- [x] Asynchronous FastAPI service implemented.
-- [x] SSE status and token streaming implemented.
-- [x] 30-case evaluation dataset created.
-- [x] Retrieval precision@3 metric implemented.
-- [x] Citation-grounding proxy implemented.
-- [x] Retrieval-tool execution timing implemented.
-- [x] End-to-end latency measurement implemented.
-- [x] JSON and Markdown evaluation report generation implemented.
-- [x] 164 automated tests passing.
-- [x] Ruff checks passing.
-
-### Upcoming Work
-
-- [ ] Review live evaluation results and improve retrieval relevance.
-- [ ] Complete final integration and deployment.
-- [ ] Add deployment configuration and production operational checks.
-
----
-
-## 🧩 16. Engineering Principles
-
-| Principle | Implementation |
-|:---|:---|
-| Reproducibility | Deterministic chunk identifiers and repeatable benchmarks |
-| Scalability | Batch processing and persistent vector storage |
-| Reliability | Checkpoint-based ingestion and recovery |
-| Observability | Latency, throughput, and memory measurements |
-| Maintainability | Modular source code and automated tests |
-| Resource Awareness | CPU-compatible and memory-conscious execution |
-| Data Integrity | Metadata preservation and validation |
-
----
-
-## 👨‍💻 17. Developer
-
-<div align="center">
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=23&pause=1200&color=58A6FF&center=true&vCenter=true&width=650&height=45&lines=Chaman+Afzaal;Software+Engineering+Graduate;Data+Engineering+%26+AI+Enthusiast" alt="Animated developer introduction"/>
-
-### Chaman Afzaal
-
-**Software Engineering Graduate | Data Engineering & AI Enthusiast**
-
-Interested in building practical AI systems, data pipelines, semantic search, and intelligent applications.
-
-<br/>
+<p>Software Engineering Graduate | Data Engineering & AI/ML Enthusiast</p>
 
 <a href="https://github.com/Chaman4211">
-  <img src="https://img.shields.io/badge/GitHub-Chaman4211-181717?style=for-the-badge&logo=github" alt="GitHub Profile"/>
+  <img src="https://img.shields.io/badge/GitHub-Chaman4211-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
 </a>
 
-<br/><br/>
+<a href="https://github.com/Chaman4211/enterprise-agentic-rag-system">
+  <img src="https://img.shields.io/badge/Repository-Enterprise%20Agentic%20RAG-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Repository"/>
+</a>
 
-**Program:** Parallax Labs Cohort 4
-
-**Track:** B — Autonomous Agentic Systems
+<p>
+  Built as part of the <strong>Parallax Labs — Cohort 4, Track B: Autonomous Agentic Systems</strong> internship project.
+</p>
 
 </div>
-
-## 📜 License
-
-This project is developed for educational, research, and engineering purposes.
-
-A formal repository license will be added when the project licensing is finalized.
 
 ---
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,45:1D4ED8,100:8957E5&height=150&section=footer&text=Building%20Intelligent%20Systems&fontSize=27&fontColor=ffffff&animation=fadeIn&fontAlignY=65" width="100%" alt="Animated project footer"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2563EB,50:164E63,100:0F172A&height=3&section=footer" width="100%" alt=""/>
 
-### From Raw Research Data to Autonomous Intelligence.
+<p><strong>Enterprise Agentic RAG System</strong></p>
 
-**One milestone at a time.**
+<p>Research retrieval • Corrective reasoning • Evidence-grounded generation</p>
 
-<img src="https://img.shields.io/badge/BUILT%20WITH-PASSION%20%26%20ENGINEERING-2563EB?style=for-the-badge"/>
+<sub>Designed and developed with Python, LangGraph, ChromaDB, and FastAPI.</sub>
 
 </div>

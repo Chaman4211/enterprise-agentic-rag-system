@@ -1,3 +1,5 @@
+"""Input validation and safety guardrails for research queries."""
+
 import re
 
 INJECTION_PATTERNS = (
@@ -16,6 +18,7 @@ COMPILED_INJECTION_PATTERNS = tuple(
 
 
 def validate_user_query(query: str) -> str:
+    """Validate a user query against length and safety guardrails."""
     if not isinstance(query, str) or not query.strip():
         raise ValueError("Query must not be empty.")
 

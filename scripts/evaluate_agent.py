@@ -1,3 +1,5 @@
+"""Run research-agent evaluation with rate-limit handling."""
+
 import argparse
 import json
 import re
@@ -16,6 +18,7 @@ from src.tools import ResearchTools
 
 
 def rate_limit_wait_seconds(error: RateLimitError) -> float:
+    """Determine the delay required before retrying a rate-limited request."""
     response = getattr(error, "response", None)
     headers = getattr(response, "headers", {}) or {}
     retry_after = headers.get("retry-after")
@@ -41,6 +44,7 @@ def rate_limit_wait_seconds(error: RateLimitError) -> float:
 
 
 def ask_with_rate_limit_retry(agent, query, max_retries, active_retrieval_log):
+    """Ask the agent with bounded retries for rate-limit errors."""
     retry_log = []
     attempt_logs = []
 
@@ -110,6 +114,7 @@ QUERIES = [
 
 
 def main():
+    """Run this script's command-line workflow."""
     parser = argparse.ArgumentParser(
         description="Evaluate ResearchAgent against the local research corpus."
     )
@@ -152,6 +157,7 @@ def main():
     active_retrieval_log = [[]]
 
     def tracked_retrieve(query: str, top_k: int = 5):
+        """Wrap paper retrieval to record evaluation-time tool usage."""
         result = original_retrieve(query=query, top_k=top_k)
         active_retrieval_log[0].append(
             {

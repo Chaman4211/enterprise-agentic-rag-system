@@ -1,3 +1,5 @@
+"""Research agent orchestration and question-answering interface."""
+
 import json
 import logging
 from typing import Any
@@ -24,11 +26,11 @@ def compact_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
             : max(1000, len(original_query) // 2)
         ]
 
-    compacted = [
-        dict(system_message) if system_message is not None else None,
-        compacted_user_message,
-    ]
-    compacted = [item for item in compacted if item is not None]
+    compacted: list[dict[str, Any]] = []
+    if system_message is not None:
+        compacted.append(dict(system_message))
+    if compacted_user_message is not None:
+        compacted.append(compacted_user_message)
 
     latest_tool_call_index = next(
         (
@@ -84,6 +86,8 @@ Give a clear and concise answer.
 
 
 class ResearchAgent:
+    """Provide the research-agent interface for answering user queries."""
+
     def __init__(
         self,
         llm: Any | None = None,
@@ -143,6 +147,7 @@ class ResearchAgent:
         ]
 
     def ask(self, query: str) -> str:
+        """Run a research query and return the generated answer."""
         cleaned = validate_user_query(query)
 
         if not is_research_query(cleaned):
@@ -151,12 +156,12 @@ class ResearchAgent:
                 "engineering, and computer-science questions."
             )
 
-        messages = [
+        messages: list[dict[str, Any]] = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": cleaned},
         ]
 
-        executed_calls = {}
+        executed_calls: dict[tuple[str, str], Any] = {}
         retrieval_succeeded = False
         retrieval_calls = 0
 
@@ -174,7 +179,7 @@ class ResearchAgent:
                 else messages
             )
 
-            completion_kwargs = {
+            completion_kwargs: dict[str, Any] = {
                 "max_completion_tokens": self.max_completion_tokens,
             }
             if not force_final:
@@ -216,7 +221,7 @@ class ResearchAgent:
 
             if not tool_calls:
                 answer = message.content
-                if answer and answer.strip():
+                if isinstance(answer, str) and answer.strip():
                     return answer.strip()
                 raise RuntimeError("The LLM returned neither an answer nor tool calls.")
 

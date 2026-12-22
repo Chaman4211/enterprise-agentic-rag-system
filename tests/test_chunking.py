@@ -14,11 +14,7 @@ class SimpleTokenizer:
         return_offsets_mapping=False,
     ):
         matches = list(re.finditer(r"\S+", text))
-        return {
-            "offset_mapping": [
-                (match.start(), match.end()) for match in matches
-            ]
-        }
+        return {"offset_mapping": [(match.start(), match.end()) for match in matches]}
 
 
 @pytest.fixture

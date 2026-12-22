@@ -1,10 +1,13 @@
+"""Research tools for retrieval, metadata search, and calculation."""
+
 import ast
 import json
 import math
 import operator
 import re
 from pathlib import Path
-from typing import Any
+from collections.abc import Callable
+from typing import Any, cast
 
 import pyarrow.parquet as pq
 
@@ -15,7 +18,9 @@ from src.tool_schemas import TOOL_SCHEMAS
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATASET = ROOT / "data/processed/clean_corpus.parquet"
 
-BINARY_OPERATORS = {
+Number = int | float
+
+BINARY_OPERATORS: dict[type[ast.operator], Callable[[Number, Number], Number]] = {
     ast.Add: operator.add,
     ast.Sub: operator.sub,
     ast.Mult: operator.mul,
@@ -25,12 +30,12 @@ BINARY_OPERATORS = {
     ast.Pow: operator.pow,
 }
 
-UNARY_OPERATORS = {
+UNARY_OPERATORS: dict[type[ast.unaryop], Callable[[Number], Number]] = {
     ast.UAdd: operator.pos,
     ast.USub: operator.neg,
 }
 
-MATH_FUNCTIONS = {
+MATH_FUNCTIONS: dict[str, Callable[..., float]] = {
     "sqrt": math.sqrt,
     "log": math.log,
     "log10": math.log10,
@@ -56,12 +61,13 @@ def safe_calculate(expression: str) -> float | int:
     except SyntaxError as exc:
         raise ValueError("Invalid mathematical expression.") from exc
 
-    def evaluate(node):
+    def evaluate(node: ast.AST) -> Number:
+        """Evaluate a validated arithmetic expression safely."""
         if isinstance(node, ast.Expression):
             return evaluate(node.body)
 
         if isinstance(node, ast.Constant) and type(node.value) in (int, float):
-            return node.value
+            return cast(Number, node.value)
 
         if isinstance(node, ast.Name) and node.id in CONSTANTS:
             return CONSTANTS[node.id]
@@ -106,7 +112,7 @@ class ResearchTools:
         self.collection = collection
         self._vector_client = None
 
-    def _ensure_retriever(self):
+    def _ensure_retriever(self) -> None:
         if self.model is None or self.collection is None:
             from sentence_transformers import SentenceTransformer
 
@@ -119,6 +125,7 @@ class ResearchTools:
             self._vector_client, self.collection = get_vector_collection()
 
     def retrieve_papers(self, query: str, top_k: int = 3) -> dict:
+        """Retrieve relevant research-paper chunks for a query."""
         self._ensure_retriever()
         top_k = min(top_k, 3)
         results = semantic_search(
@@ -157,6 +164,7 @@ class ResearchTools:
         query: str,
         max_results: int = 5,
     ) -> dict:
+        """Search indexed paper metadata using the supplied query."""
         if not self.dataset.exists():
             raise FileNotFoundError(f"Research dataset not found: {self.dataset}")
 
@@ -208,6 +216,7 @@ class ResearchTools:
         return {"count": len(results), "results": results}
 
     def execute(self, name: str, arguments: dict) -> dict:
+        """Validate and execute a named research-tool call."""
         schema = TOOL_SCHEMAS.get(name)
         if schema is None:
             raise ValueError(f"Unknown tool: {name}")
@@ -217,7 +226,7 @@ class ResearchTools:
         if name == "retrieve_papers":
             return self.retrieve_papers(**validated.model_dump())
         if name == "calculate":
-            return {"result": safe_calculate(validated.expression)}
+            return {"result": safe_calculate(validated.model_dump()["expression"])}
         if name == "search_paper_metadata":
             return self.search_paper_metadata(**validated.model_dump())
 

@@ -43,7 +43,8 @@ def test_preprocess_record_preserves_metadata():
         "text": (
             "Artificial intelligence is a field of computer science. "
             "Machine learning allows computers to learn patterns from data. "
-        ) * 10,
+        )
+        * 10,
         "metadata": {"license": "Public Domain"},
         "source": "arxiv-papers",
     }
@@ -83,12 +84,12 @@ def test_preprocess_record_rejects_non_english():
             "La inteligencia artificial es una rama de la informática. "
             "Los investigadores desarrollan algoritmos para aprender "
             "patrones y resolver problemas complejos."
-        ) * 10,
+        )
+        * 10,
         "metadata": {},
     }
 
     assert preprocess_record(record) is None
-
 
 
 def test_clean_text_preserves_latex_formulas():

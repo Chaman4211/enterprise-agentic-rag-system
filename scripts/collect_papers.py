@@ -1,3 +1,5 @@
+"""Download and checkpoint research-paper dataset collection."""
+
 import gzip
 import json
 import os
@@ -14,6 +16,7 @@ SAVE_INTERVAL = 100
 
 
 def load_checkpoint():
+    """Load the most recent collection or ingestion checkpoint."""
     ids = set()
 
     if not CHECKPOINT.exists():
@@ -35,6 +38,7 @@ def load_checkpoint():
 
 
 def main():
+    """Run this script's command-line workflow."""
     CHECKPOINT.parent.mkdir(parents=True, exist_ok=True)
 
     collected_ids = load_checkpoint()
@@ -72,7 +76,8 @@ def main():
                         record,
                         ensure_ascii=False,
                         default=str,
-                    ) + "\n"
+                    )
+                    + "\n"
                 )
 
                 collected_ids.add(paper_id)
@@ -87,9 +92,7 @@ def main():
                     break
 
     if collected != TARGET_TOTAL:
-        raise RuntimeError(
-            f"Dataset ended before target: {collected}/{TARGET_TOTAL}"
-        )
+        raise RuntimeError(f"Dataset ended before target: {collected}/{TARGET_TOTAL}")
 
     print("Compressing collected papers...")
 
@@ -101,11 +104,14 @@ def main():
         temporary_path = Path(temporary.name)
 
     try:
-        with CHECKPOINT.open("r", encoding="utf-8") as source, gzip.open(
-            temporary_path,
-            "wt",
-            encoding="utf-8",
-        ) as destination:
+        with (
+            CHECKPOINT.open("r", encoding="utf-8") as source,
+            gzip.open(
+                temporary_path,
+                "wt",
+                encoding="utf-8",
+            ) as destination,
+        ):
             for line in source:
                 destination.write(line)
 

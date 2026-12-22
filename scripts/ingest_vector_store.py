@@ -1,3 +1,5 @@
+"""Chunk, embed, and ingest research documents into ChromaDB."""
+
 import argparse
 import hashlib
 import json
@@ -31,6 +33,7 @@ PARQUET_BATCH_SIZE = 8
 
 
 def save_checkpoint(processed_documents: int, ingested_chunks: int) -> None:
+    """Persist the current ingestion checkpoint."""
     CHECKPOINT.parent.mkdir(parents=True, exist_ok=True)
 
     state = {
@@ -49,6 +52,7 @@ def save_checkpoint(processed_documents: int, ingested_chunks: int) -> None:
 
 
 def load_checkpoint() -> dict[str, Any]:
+    """Load the most recent collection or ingestion checkpoint."""
     if not CHECKPOINT.exists():
         return {
             "processed_documents": 0,
@@ -68,19 +72,20 @@ def load_checkpoint() -> dict[str, Any]:
     for key, value in expected.items():
         if state.get(key) != value:
             raise ValueError(
-                f"Checkpoint mismatch for {key}: "
-                f"{state.get(key)!r} != {value!r}"
+                f"Checkpoint mismatch for {key}: {state.get(key)!r} != {value!r}"
             )
 
     return state
 
 
 def chunk_id(document_id: str, index: int) -> str:
+    """Create a stable identifier for a vector-store chunk."""
     value = f"{document_id}:chunk:{index}"
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 
 def build_metadata(record: dict[str, Any], chunk: dict[str, Any]) -> dict[str, Any]:
+    """Extract and normalize metadata for a corpus record."""
     metadata = {
         "document_id": str(record["id"]),
         "chunk_index": int(chunk["chunk_index"]),
@@ -103,6 +108,7 @@ def build_metadata(record: dict[str, Any], chunk: dict[str, Any]) -> dict[str, A
 
 
 def ingest_document(record, tokenizer, model, collection):
+    """Chunk, embed, and persist one source document."""
     paper_title = extract_paper_title(record["text"])
     if paper_title:
         record["paper_title"] = paper_title
@@ -117,10 +123,9 @@ def ingest_document(record, tokenizer, model, collection):
     document_chunks = 0
 
     for start in range(0, len(chunks), UPSERT_BATCH_SIZE):
-        chunk_batch = chunks[start:start + UPSERT_BATCH_SIZE]
+        chunk_batch = chunks[start : start + UPSERT_BATCH_SIZE]
         texts = [
-            prepare_embedding_text(chunk["text"], paper_title)
-            for chunk in chunk_batch
+            prepare_embedding_text(chunk["text"], paper_title) for chunk in chunk_batch
         ]
 
         embeddings = model.encode(
@@ -132,14 +137,10 @@ def ingest_document(record, tokenizer, model, collection):
         )
 
         ids = [
-            chunk_id(str(record["id"]), chunk["chunk_index"])
-            for chunk in chunk_batch
+            chunk_id(str(record["id"]), chunk["chunk_index"]) for chunk in chunk_batch
         ]
 
-        metadatas = [
-            build_metadata(record, chunk)
-            for chunk in chunk_batch
-        ]
+        metadatas = [build_metadata(record, chunk) for chunk in chunk_batch]
 
         collection.upsert(
             ids=ids,
@@ -154,6 +155,7 @@ def ingest_document(record, tokenizer, model, collection):
 
 
 def main():
+    """Run this script's command-line workflow."""
     parser = argparse.ArgumentParser(
         description="Incrementally ingest document chunks into ChromaDB."
     )
@@ -233,8 +235,15 @@ def main():
 
     for batch in parquet.iter_batches(
         columns=[
-            "id", "text", "source", "created", "added",
-            "language", "license", "url", "metadata_json",
+            "id",
+            "text",
+            "source",
+            "created",
+            "added",
+            "language",
+            "license",
+            "url",
+            "metadata_json",
         ],
         batch_size=PARQUET_BATCH_SIZE,
     ):
@@ -247,9 +256,7 @@ def main():
                 break
 
             if not record.get("id") or not record.get("text"):
-                raise ValueError(
-                    f"Invalid document at position {processed_documents}"
-                )
+                raise ValueError(f"Invalid document at position {processed_documents}")
 
             added = ingest_document(record, tokenizer, model, collection)
 

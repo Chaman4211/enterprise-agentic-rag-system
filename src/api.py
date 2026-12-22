@@ -16,11 +16,14 @@ logger = logging.getLogger(__name__)
 
 
 class ChatRequest(BaseModel):
+    """Validate the message and conversation identifier for a chat request."""
+
     message: str = Field(min_length=1, max_length=10000)
     thread_id: str = Field(default="default", min_length=1, max_length=200)
 
 
 def create_app(agent: Any | None = None) -> FastAPI:
+    """Create the FastAPI application with an optional injected agent."""
     app = FastAPI(
         title="Enterprise Agentic RAG API",
         version="1.0.0",
@@ -29,16 +32,19 @@ def create_app(agent: Any | None = None) -> FastAPI:
     app.state.agent = agent
 
     def get_agent() -> Any:
+        """Return the configured agent, creating it lazily when necessary."""
         if app.state.agent is None:
             app.state.agent = CorrectiveRAGAgent()
         return app.state.agent
 
     @app.get("/api/health")
     async def health() -> dict[str, str]:
+        """Return the API health status."""
         return {"status": "ok"}
 
     @app.post("/api/chat")
     async def chat(request: ChatRequest) -> dict[str, str]:
+        """Run a non-streaming research request and return its answer."""
         try:
             answer = await asyncio.to_thread(
                 get_agent().ask,
@@ -56,6 +62,7 @@ def create_app(agent: Any | None = None) -> FastAPI:
             ) from error
 
     async def event_stream(request: ChatRequest) -> AsyncIterator[str]:
+        """Yield chat events encoded as server-sent event frames."""
         try:
             current_agent = get_agent()
             async for event in current_agent.astream(
@@ -72,13 +79,12 @@ def create_app(agent: Any | None = None) -> FastAPI:
             yield f"event: error\ndata: {payload}\n\n"
         except Exception:
             logger.exception("Streaming chat request failed")
-            payload = json.dumps(
-                {"message": "The streaming research request failed."}
-            )
+            payload = json.dumps({"message": "The streaming research request failed."})
             yield f"event: error\ndata: {payload}\n\n"
 
     @app.post("/api/chat/stream")
     async def chat_stream(request: ChatRequest) -> StreamingResponse:
+        """Return a server-sent event response for a chat request."""
         return StreamingResponse(
             event_stream(request),
             media_type="text/event-stream",

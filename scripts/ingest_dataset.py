@@ -1,3 +1,5 @@
+"""Ingest processed research documents into the corpus."""
+
 import argparse
 import gzip
 import json
@@ -9,6 +11,7 @@ DATASET_NAME = "common-pile/arxiv_papers"
 
 
 def load_existing_ids(output_path):
+    """Load identifiers already present in the destination dataset or index."""
     existing_ids = set()
 
     if output_path.exists():
@@ -24,9 +27,8 @@ def load_existing_ids(output_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Stream and save unique arXiv papers."
-    )
+    """Run this script's command-line workflow."""
+    parser = argparse.ArgumentParser(description="Stream and save unique arXiv papers.")
     parser.add_argument("--target", type=int, default=5000)
     args = parser.parse_args()
 
@@ -80,7 +82,8 @@ def main():
                     json_record,
                     ensure_ascii=False,
                     default=str,
-                ) + "\n"
+                )
+                + "\n"
             )
 
             seen_ids.add(record_id)
@@ -91,10 +94,7 @@ def main():
                 file.flush()
 
             if new_count % 250 == 0:
-                print(
-                    f"Progress: {saved_count}/{args.target} "
-                    f"unique papers saved"
-                )
+                print(f"Progress: {saved_count}/{args.target} unique papers saved")
 
             if saved_count >= args.target:
                 break

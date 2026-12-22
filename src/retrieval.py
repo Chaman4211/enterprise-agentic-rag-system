@@ -1,3 +1,5 @@
+"""Semantic and optional hybrid research-document retrieval."""
+
 import json
 import re
 import sqlite3
@@ -126,7 +128,11 @@ def hybrid_search(
     """Combine semantic and lexical rankings using Reciprocal Rank Fusion."""
     _validate_search(query, top_k)
 
-    if isinstance(candidate_k, bool) or not isinstance(candidate_k, int) or candidate_k < 1:
+    if (
+        isinstance(candidate_k, bool)
+        or not isinstance(candidate_k, int)
+        or candidate_k < 1
+    ):
         raise ValueError("candidate_k must be at least 1.")
 
     if semantic_weight < 0 or lexical_weight < 0:

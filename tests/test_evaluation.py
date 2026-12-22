@@ -27,7 +27,11 @@ def test_week5_dataset_has_30_cases_across_four_categories():
 def test_retrieval_precision_uses_curated_terms():
     documents = [
         {"id": "a", "text": "Support vector machines use a margin.", "metadata": {}},
-        {"id": "b", "text": "Convolutional neural networks process images.", "metadata": {}},
+        {
+            "id": "b",
+            "text": "Convolutional neural networks process images.",
+            "metadata": {},
+        },
     ]
 
     assert retrieval_precision(documents, ["support vector"]) == 0.5
@@ -40,10 +44,13 @@ def test_retrieval_precision_skips_cases_without_gold_terms():
 def test_citation_hallucination_rate_detects_unknown_chunk_ids():
     documents = [{"id": "chunk-1", "text": "Evidence", "metadata": {}}]
 
-    assert citation_hallucination_rate(
-        "Supported [chunk-1], unsupported [chunk-9].",
-        documents,
-    ) == 0.5
+    assert (
+        citation_hallucination_rate(
+            "Supported [chunk-1], unsupported [chunk-9].",
+            documents,
+        )
+        == 0.5
+    )
 
 
 def test_citation_hallucination_rate_without_citations_is_zero():
@@ -60,7 +67,6 @@ def test_average_duration_uses_recorded_node_durations():
     assert average_duration_ms(logs) == 20.0
 
 
-
 def test_average_tool_execution_excludes_llm_node_durations():
     logs = [
         {"node": "retrieve", "duration_ms": 10},
@@ -75,27 +81,37 @@ def test_average_tool_execution_excludes_llm_node_durations():
 def test_citation_hallucination_rate_accepts_document_prefixed_chunk_ids():
     documents = [{"id": "chunk-1", "text": "Evidence", "metadata": {}}]
 
-    assert citation_hallucination_rate(
-        "Supported [Document chunk-1], unsupported [Document chunk-9].",
-        documents,
-    ) == 0.5
+    assert (
+        citation_hallucination_rate(
+            "Supported [Document chunk-1], unsupported [Document chunk-9].",
+            documents,
+        )
+        == 0.5
+    )
+
 
 def test_citation_hallucination_rate_accepts_unicode_space():
     documents = [{"id": "chunk-1", "text": "Evidence", "metadata": {}}]
 
-    assert citation_hallucination_rate(
-        "Supported [Document\u202fchunk-1].",
-        documents,
-    ) == 0.0
+    assert (
+        citation_hallucination_rate(
+            "Supported [Document\u202fchunk-1].",
+            documents,
+        )
+        == 0.0
+    )
 
 
 def test_citation_hallucination_rate_accepts_full_width_brackets():
     documents = [{"id": "chunk-1", "text": "Evidence", "metadata": {}}]
 
-    assert citation_hallucination_rate(
-        "Supported 【chunk-1】, unsupported 【chunk-9】.",
-        documents,
-    ) == 0.5
+    assert (
+        citation_hallucination_rate(
+            "Supported 【chunk-1】, unsupported 【chunk-9】.",
+            documents,
+        )
+        == 0.5
+    )
 
 
 def test_citation_hallucination_rate_handles_mixed_formats():
@@ -104,11 +120,7 @@ def test_citation_hallucination_rate_handles_mixed_formats():
         {"id": "chunk-2", "text": "More evidence", "metadata": {}},
     ]
 
-    answer = (
-        "[Document\u202fchunk-1] "
-        "[chunk-2] "
-        "【chunk-9】"
-    )
+    answer = "[Document\u202fchunk-1] [chunk-2] 【chunk-9】"
 
     assert citation_hallucination_rate(answer, documents) == 1 / 3
 
@@ -143,7 +155,10 @@ def test_guardrail_rejection_is_not_exempt_for_other_behaviors():
 
 
 def test_citation_hallucination_rate_ignores_numeric_references_only():
-    assert citation_hallucination_rate(
-        "The paper cites an earlier study [36].",
-        [],
-    ) == 0.0
+    assert (
+        citation_hallucination_rate(
+            "The paper cites an earlier study [36].",
+            [],
+        )
+        == 0.0
+    )

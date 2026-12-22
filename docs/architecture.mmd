@@ -1,0 +1,65 @@
+flowchart TD
+    U["User"] --> CLI["Interactive CLI"]
+    U --> API["FastAPI Application"]
+
+    CLI --> AGENT["CorrectiveRAGAgent"]
+    API --> CHAT["POST /api/chat"]
+    API --> STREAM["POST /api/chat/stream"]
+
+    CHAT --> AGENT
+    STREAM --> AGENT
+
+    AGENT --> GRAPH["LangGraph StateGraph"]
+
+    subgraph WORKFLOW["Corrective RAG Workflow"]
+        START((START)) --> RETRIEVE["retrieve"]
+        RETRIEVE --> GRADE["grade_documents"]
+        GRADE --> DECISION{"Relevant evidence?"}
+
+        DECISION -->|Yes| GENERATE["generate"]
+        DECISION -->|No, attempts remain| REWRITE["rewrite_query"]
+        REWRITE --> RETRIEVE
+        DECISION -->|3 retrieval attempts exhausted| FALLBACK["fallback"]
+
+        GENERATE --> END((END))
+        FALLBACK --> END
+    end
+
+    GRAPH --> START
+
+    subgraph RETRIEVAL["Semantic Retrieval Pipeline"]
+        TOOL["ResearchTools.retrieve_papers"]
+        SEARCH["semantic_search"]
+        EMBED["SentenceTransformer<br/>all-MiniLM-L6-v2"]
+        CHROMA[("Persistent ChromaDB<br/>agentic_rag_chunks")]
+        RESULTS["Ranked document chunks"]
+
+        TOOL --> SEARCH
+        SEARCH --> EMBED
+        EMBED --> CHROMA
+        CHROMA --> RESULTS
+    end
+
+    RETRIEVE --> TOOL
+    RESULTS --> RETRIEVE
+
+    subgraph LLM["LLM Reasoning"]
+        GRADE_LLM["Relevance grading"]
+        REWRITE_LLM["Search query rewriting"]
+        GENERATE_LLM["Evidence-based answer generation"]
+    end
+
+    GRADE -.-> GRADE_LLM
+    REWRITE -.-> REWRITE_LLM
+    GENERATE -.-> GENERATE_LLM
+
+    GENERATE --> ANSWER["Final answer"]
+    FALLBACK --> ANSWER
+
+    GRAPH -.-> MEMORY["MemorySaver<br/>In-memory thread checkpointing"]
+    GRAPH -.-> EVENTS["astream custom events<br/>status / token / final"]
+
+    ANSWER --> CLI
+    ANSWER --> CHAT
+    EVENTS --> CLI
+    EVENTS --> STREAM

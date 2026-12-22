@@ -1,3 +1,5 @@
+"""Validate the structure and quality of the research dataset."""
+
 import json
 from pathlib import Path
 
@@ -20,6 +22,7 @@ EXPECTED_COLUMNS = {
 
 
 def main():
+    """Run this script's command-line workflow."""
     parquet = pq.ParquetFile(FILE)
     schema = parquet.schema_arrow
 

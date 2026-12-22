@@ -21,6 +21,7 @@ REPORT_DIR = ROOT / "reports"
 
 
 def run_evaluation(limit: int | None = None) -> dict:
+    """Run configured Week 5 evaluation cases and collect metrics."""
     cases = json.loads(DATASET.read_text())
     if limit is not None:
         cases = cases[:limit]
@@ -71,27 +72,29 @@ def run_evaluation(limit: int | None = None) -> dict:
             if item.get("error")
         ]
 
-        results.append({
-            "id": case["id"],
-            "category": case["category"],
-            "query": case["query"],
-            "expected_behavior": case["expected_behavior"],
-            "answer": answer,
-            "error": error,
-            "expected_refusal": expected_refusal,
-            "internal_failures": internal_failures,
-            "internal_failure_count": len(internal_failures),
-            "retrieved_count": len(documents),
-            "retrieved_document_ids": [
-                str(document["id"])
-                for document in documents
-                if document.get("id") is not None
-            ],
-            "precision_at_3": precision,
-            "citation_hallucination_rate": hallucination,
-            "tool_execution_average_ms": average_tool_execution_ms(logs),
-            "end_to_end_latency_ms": latency_ms,
-        })
+        results.append(
+            {
+                "id": case["id"],
+                "category": case["category"],
+                "query": case["query"],
+                "expected_behavior": case["expected_behavior"],
+                "answer": answer,
+                "error": error,
+                "expected_refusal": expected_refusal,
+                "internal_failures": internal_failures,
+                "internal_failure_count": len(internal_failures),
+                "retrieved_count": len(documents),
+                "retrieved_document_ids": [
+                    str(document["id"])
+                    for document in documents
+                    if document.get("id") is not None
+                ],
+                "precision_at_3": precision,
+                "citation_hallucination_rate": hallucination,
+                "tool_execution_average_ms": average_tool_execution_ms(logs),
+                "end_to_end_latency_ms": latency_ms,
+            }
+        )
 
         print(f"[{index}/{len(cases)}] {case['id']}: {latency_ms:.0f} ms")
 
@@ -110,7 +113,8 @@ def run_evaluation(limit: int | None = None) -> dict:
         "metrics": {
             "retrieval_precision_at_3": (
                 round(statistics.mean(scored_precision), 4)
-                if scored_precision else None
+                if scored_precision
+                else None
             ),
             "retrieval_precision_cases_scored": len(scored_precision),
             "hallucination_rate": round(
@@ -118,18 +122,23 @@ def run_evaluation(limit: int | None = None) -> dict:
                     result["citation_hallucination_rate"] for result in results
                 ),
                 4,
-            ) if results else 0.0,
+            )
+            if results
+            else 0.0,
             "average_tool_execution_time_ms": round(
                 statistics.mean(all_tool_durations), 2
-            ) if all_tool_durations else 0.0,
+            )
+            if all_tool_durations
+            else 0.0,
             "average_end_to_end_latency_ms": round(
-                statistics.mean(
-                    result["end_to_end_latency_ms"] for result in results
-                ),
+                statistics.mean(result["end_to_end_latency_ms"] for result in results),
                 2,
-            ) if results else 0.0,
+            )
+            if results
+            else 0.0,
             "failed_cases": sum(
-                1 for result in results
+                1
+                for result in results
                 if result["error"] and not result["expected_refusal"]
             ),
             "expected_refusals": sum(
@@ -208,22 +217,24 @@ def run_evaluation(limit: int | None = None) -> dict:
         f"- {category}: {count}"
         for category, count in report["category_counts"].items()
     )
-    markdown.extend([
-        "",
-        "## Methodology and Limitations",
-        "",
-        "- Retrieval precision uses curated lexical relevance terms as an automated proxy.",
-        "- Hallucination rate checks whether bracketed citations refer to retrieved chunk IDs; it does not judge every factual claim.",
-        "- Tool execution time averages retrieval-tool durations only; LLM durations are excluded.",
-        "- End-to-end latency measures the complete request duration.",
-        "- Failed cases are uncaught request errors; degraded cases completed after one or more recovered internal node failures.",
-        "- Internal failure counts represent node-level errors, not unique cases. A normal insufficient-evidence fallback is not an internal failure.",
-        "",
-        "## Individual Results",
-        "",
-        "| Case | Category | Retrieved | Precision@3 | Latency (ms) | Internal failures | Error |",
-        "|---|---|---:|---:|---:|---:|---|",
-    ])
+    markdown.extend(
+        [
+            "",
+            "## Methodology and Limitations",
+            "",
+            "- Retrieval precision uses curated lexical relevance terms as an automated proxy.",
+            "- Hallucination rate checks whether bracketed citations refer to retrieved chunk IDs; it does not judge every factual claim.",
+            "- Tool execution time averages retrieval-tool durations only; LLM durations are excluded.",
+            "- End-to-end latency measures the complete request duration.",
+            "- Failed cases are uncaught request errors; degraded cases completed after one or more recovered internal node failures.",
+            "- Internal failure counts represent node-level errors, not unique cases. A normal insufficient-evidence fallback is not an internal failure.",
+            "",
+            "## Individual Results",
+            "",
+            "| Case | Category | Retrieved | Precision@3 | Latency (ms) | Internal failures | Error |",
+            "|---|---|---:|---:|---:|---:|---|",
+        ]
+    )
     for result in results:
         precision = result["precision_at_3"]
         markdown.append(

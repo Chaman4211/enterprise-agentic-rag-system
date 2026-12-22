@@ -1,3 +1,5 @@
+"""Clean and normalize the collected research dataset."""
+
 import gzip
 import json
 import os
@@ -20,22 +22,25 @@ OUTPUT_FILE = Path("data/processed/clean_corpus.parquet")
 
 BATCH_SIZE = 100
 
-SCHEMA = pa.schema([
-    ("id", pa.string()),
-    ("paper_title", pa.string()),
-    ("text", pa.string()),
-    ("source", pa.string()),
-    ("created", pa.string()),
-    ("added", pa.string()),
-    ("language", pa.string()),
-    ("text_length", pa.int64()),
-    ("license", pa.string()),
-    ("url", pa.string()),
-    ("metadata_json", pa.string()),
-])
+SCHEMA = pa.schema(
+    [
+        ("id", pa.string()),
+        ("paper_title", pa.string()),
+        ("text", pa.string()),
+        ("source", pa.string()),
+        ("created", pa.string()),
+        ("added", pa.string()),
+        ("language", pa.string()),
+        ("text_length", pa.int64()),
+        ("license", pa.string()),
+        ("url", pa.string()),
+        ("metadata_json", pa.string()),
+    ]
+)
 
 
 def to_string(value):
+    """Convert a nullable dataset value into a normalized string."""
     if value is None:
         return None
     if isinstance(value, (dict, list)):
@@ -44,6 +49,7 @@ def to_string(value):
 
 
 def make_row(record):
+    """Convert a source record into the normalized corpus row schema."""
     metadata = record.get("metadata") or {}
 
     if not isinstance(metadata, dict):
@@ -71,6 +77,7 @@ def make_row(record):
 
 
 def main():
+    """Run this script's command-line workflow."""
     if not RAW_FILE.exists():
         raise FileNotFoundError(f"Raw dataset not found: {RAW_FILE}")
 
@@ -147,10 +154,7 @@ def main():
         print(f"Filtered records:  {stats['filtered']}")
         print(f"Invalid JSON:      {stats['invalid_json']}")
         print(f"Output:            {OUTPUT_FILE}")
-        print(
-            f"Output size:       "
-            f"{OUTPUT_FILE.stat().st_size / (1024 * 1024):.2f} MB"
-        )
+        print(f"Output size:       {OUTPUT_FILE.stat().st_size / (1024 * 1024):.2f} MB")
         print("\nPreprocessing completed.")
 
     except Exception:

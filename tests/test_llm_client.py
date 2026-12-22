@@ -28,9 +28,7 @@ class MockCompletions:
 
 def make_client(outcomes, sleep_fn=lambda seconds: None):
     completions = MockCompletions(outcomes)
-    fake_client = SimpleNamespace(
-        chat=SimpleNamespace(completions=completions)
-    )
+    fake_client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
     llm = GroqLLMClient(
         client=fake_client,
         primary_model="openai/gpt-oss-120b",
@@ -53,11 +51,13 @@ def test_primary_model_success_does_not_call_fallback():
 
 def test_rate_limit_uses_fallback_model():
     expected = object()
-    llm, completions = make_client([
-        MockAPIError(429),
-        MockAPIError(429),
-        expected,
-    ])
+    llm, completions = make_client(
+        [
+            MockAPIError(429),
+            MockAPIError(429),
+            expected,
+        ]
+    )
 
     result = llm.complete([{"role": "user", "content": "Hello"}])
 
@@ -88,11 +88,13 @@ def test_invalid_request_does_not_use_fallback():
 
 
 def test_both_models_failing_raises_final_error():
-    llm, completions = make_client([
-        MockAPIError(429),
-        MockAPIError(429),
-        MockAPIError(503),
-    ])
+    llm, completions = make_client(
+        [
+            MockAPIError(429),
+            MockAPIError(429),
+            MockAPIError(503),
+        ]
+    )
 
     with pytest.raises(MockAPIError) as error:
         llm.complete([{"role": "user", "content": "Hello"}])
@@ -113,7 +115,6 @@ def test_duplicate_model_is_not_called_twice():
 
     assert llm.complete([{"role": "user", "content": "Hello"}]) is expected
     assert completions.models == ["openai/gpt-oss-120b"]
-
 
 
 def test_request_timeout_uses_fallback_model():
@@ -138,7 +139,6 @@ def test_context_length_error_is_reported_for_agent_recovery():
     assert completions.models == ["openai/gpt-oss-120b"]
 
 
-
 def completion(content):
     return SimpleNamespace(
         choices=[SimpleNamespace(message=SimpleNamespace(content=content))]
@@ -146,10 +146,12 @@ def completion(content):
 
 
 def test_empty_completion_uses_fallback_when_content_validation_enabled():
-    llm, completions = make_client([
-        completion("   "),
-        completion("Valid answer."),
-    ])
+    llm, completions = make_client(
+        [
+            completion("   "),
+            completion("Valid answer."),
+        ]
+    )
 
     result = llm.complete(
         [{"role": "user", "content": "Hello"}],
@@ -165,10 +167,12 @@ def test_empty_completion_uses_fallback_when_content_validation_enabled():
 
 
 def test_malformed_json_uses_fallback_when_json_validation_enabled():
-    llm, completions = make_client([
-        completion("not json"),
-        completion('{"relevant": true, "reason": "Relevant."}'),
-    ])
+    llm, completions = make_client(
+        [
+            completion("not json"),
+            completion('{"relevant": true, "reason": "Relevant."}'),
+        ]
+    )
 
     result = llm.complete(
         [{"role": "user", "content": "Grade this passage"}],
@@ -187,10 +191,13 @@ def test_validation_options_are_not_forwarded_to_groq_sdk():
     expected = completion("Valid answer.")
     llm, completions = make_client([expected])
 
-    assert llm.complete(
-        [{"role": "user", "content": "Hello"}],
-        validate_content=True,
-    ) is expected
+    assert (
+        llm.complete(
+            [{"role": "user", "content": "Hello"}],
+            validate_content=True,
+        )
+        is expected
+    )
     assert completions.models == ["openai/gpt-oss-120b"]
 
 
@@ -218,11 +225,7 @@ def test_non_gpt_oss_completion_does_not_receive_gpt_oss_settings():
 def test_gpt_oss_streaming_disables_reasoning_output():
     chunks = [
         SimpleNamespace(
-            choices=[
-                SimpleNamespace(
-                    delta=SimpleNamespace(content="Streamed answer.")
-                )
-            ]
+            choices=[SimpleNamespace(delta=SimpleNamespace(content="Streamed answer."))]
         )
     ]
     llm, completions = make_client([iter(chunks)])
@@ -233,7 +236,6 @@ def test_gpt_oss_streaming_disables_reasoning_output():
     request = completions.requests[0]
     assert request["include_reasoning"] is False
     assert request["reasoning_effort"] == "low"
-
 
 
 def test_rate_limit_wait_uses_retry_after_header():
@@ -278,9 +280,7 @@ def test_rate_limit_retries_stream_before_fallback():
     waits = []
     chunks = [
         SimpleNamespace(
-            choices=[
-                SimpleNamespace(delta=SimpleNamespace(content="Recovered."))
-            ]
+            choices=[SimpleNamespace(delta=SimpleNamespace(content="Recovered."))]
         )
     ]
     llm, completions = make_client(
@@ -313,6 +313,7 @@ def test_non_rate_limit_error_does_not_sleep():
         "openai/gpt-oss-20b",
     ]
 
+
 def test_non_retryable_rate_limit_uses_fallback_immediately():
     waits = []
     error = MockAPIError(429)
@@ -343,9 +344,7 @@ def test_non_retryable_stream_rate_limit_uses_fallback_immediately():
     )
     chunks = [
         SimpleNamespace(
-            choices=[
-                SimpleNamespace(delta=SimpleNamespace(content="Fallback stream."))
-            ]
+            choices=[SimpleNamespace(delta=SimpleNamespace(content="Fallback stream."))]
         )
     ]
     llm, completions = make_client(
@@ -363,12 +362,9 @@ def test_non_retryable_stream_rate_limit_uses_fallback_immediately():
     ]
 
 
-
 def test_exhausted_primary_is_skipped_on_subsequent_calls():
     error = MockAPIError(429)
-    error.response = SimpleNamespace(
-        headers={"x-should-retry": "false"}
-    )
+    error.response = SimpleNamespace(headers={"x-should-retry": "false"})
     first = completion("First fallback answer.")
     second = completion("Second fallback answer.")
     llm, completions = make_client([error, first, second])
@@ -385,9 +381,7 @@ def test_exhausted_primary_is_skipped_on_subsequent_calls():
 
 def test_exhausted_primary_is_skipped_for_later_streams():
     error = MockAPIError(429)
-    error.response = SimpleNamespace(
-        headers={"x-should-retry": "false"}
-    )
+    error.response = SimpleNamespace(headers={"x-should-retry": "false"})
     chunks = [
         SimpleNamespace(
             choices=[SimpleNamespace(delta=SimpleNamespace(content="Fallback."))]

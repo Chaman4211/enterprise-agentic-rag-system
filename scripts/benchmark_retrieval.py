@@ -1,3 +1,5 @@
+"""Measure retrieval quality and latency across configurations."""
+
 import json
 import math
 import statistics
@@ -31,12 +33,14 @@ QUERIES = [
 
 
 def percentile(values, percentile_value):
+    """Calculate a percentile from numeric measurements."""
     ordered = sorted(values)
     index = max(0, math.ceil(percentile_value * len(ordered)) - 1)
     return ordered[index]
 
 
 def main():
+    """Run this script's command-line workflow."""
     print("Loading embedding model...", flush=True)
     model = SentenceTransformer(MODEL_NAME, device="cpu")
 
@@ -78,9 +82,7 @@ def main():
 
         print(f"\n===== QUERY {index} =====")
         print("Query:", query)
-        print(
-            f"Average latency: {report['average_latency_ms']:.2f} ms"
-        )
+        print(f"Average latency: {report['average_latency_ms']:.2f} ms")
 
         for rank, result in enumerate(results[:3], start=1):
             snippet = result["text"][:220].replace("\n", " ")
