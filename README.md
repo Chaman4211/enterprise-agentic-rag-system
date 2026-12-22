@@ -48,6 +48,27 @@
   <a href="#-13-technology-stack--development-roadmap">Roadmap</a>
 </p>
 
+<p>
+  <a href="https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Stars"><img src="https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Stars" alt="GitHub stars"/></a>
+  <a href="https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Forks"><img src="https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Forks" alt="GitHub forks"/></a>
+  <a href="https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=git&label=Last%20commit"><img src="https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=git&label=Last%20commit" alt="Last commit"/></a>
+</p>
+
+<p>
+  <img src="https://skillicons.dev/icons?i=python,fastapi,pytorch,pandas,git,github,sqlite&perline=7" alt="Technology icons: Python, FastAPI, PyTorch, Pandas, Git, GitHub, SQLite"/>
+</p>
+
+### Project Snapshot
+
+<table>
+  <tr>
+    <td align="center"><strong>5,928</strong><br/><sub>Processed research records</sub></td>
+    <td align="center"><strong>527K+</strong><br/><sub>Indexed chunks · historical snapshot</sub></td>
+    <td align="center"><strong>164</strong><br/><sub>Passing tests · latest verified run</sub></td>
+    <td align="center"><strong>3</strong><br/><sub>Maximum retrieval attempts</sub></td>
+  </tr>
+</table>
+
 </div>
 ---
 
@@ -761,6 +782,37 @@ Generate Answer
 The run also exercised retry handling after a Groq rate-limit response.
 
 These are observed demonstration behaviors, not guarantees that every question will retrieve relevant evidence.
+
+### Self-Correction Execution Trace
+
+The sequence below shows the control flow observed during the corrective CLI run.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant Agent as LangGraph Agent
+    participant Retriever as Semantic Retriever
+    participant Grader as Relevance Grader
+    participant Rewriter as Query Rewriter
+    participant LLM as Answer Generator
+
+    User->>Agent: Submit research question
+    Agent->>Retriever: Retrieve with original query
+    Retriever-->>Agent: Top document chunks
+    Agent->>Grader: Grade retrieved evidence
+    Grader-->>Agent: Evidence not relevant
+    Agent->>Rewriter: Rewrite current query
+    Rewriter-->>Agent: Refined research query
+    Agent->>Retriever: Retrieve with rewritten query
+    Retriever-->>Agent: New document chunks
+    Agent->>Grader: Grade new evidence
+    Grader-->>Agent: Relevant evidence
+    Agent->>LLM: Generate using retrieved context
+    LLM-->>User: Evidence-grounded response
+```
+
+The graph limits retrieval to three total attempts. If evidence remains insufficient, it follows the fallback path rather than looping indefinitely.
 
 ### Current-Turn Diagnostics
 
