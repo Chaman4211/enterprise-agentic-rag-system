@@ -1114,14 +1114,14 @@ enterprise-agentic-rag-system/
 
 ### Development Roadmap
 
-| Stage | Focus | Status |
-|---|---|---|
-| Week 1 | Research dataset collection and preprocessing | <img src="https://img.shields.io/badge/Completed-Delivered-2EA44F?style=for-the-badge&labelColor=30363D" alt="Week 1: Completed"/> |
-| Week 2 | Chunking, embeddings, and vector database | <img src="https://img.shields.io/badge/Completed-Delivered-2EA44F?style=for-the-badge&labelColor=30363D" alt="Week 2: Completed"/> |
-| Week 3 | Research tools and agent foundation | <img src="https://img.shields.io/badge/Completed-Delivered-2EA44F?style=for-the-badge&labelColor=30363D" alt="Week 3: Completed"/> |
-| Week 4 | LangGraph corrective RAG workflow | <img src="https://img.shields.io/badge/Accepted-Verified-1F6FEB?style=for-the-badge&labelColor=30363D" alt="Week 4: Accepted"/> |
-| Week 5 | FastAPI streaming and system evaluation | <img src="https://img.shields.io/badge/Accepted-Verified-1F6FEB?style=for-the-badge&labelColor=30363D" alt="Week 5: Accepted"/> |
-| Week 6 | Architecture, benchmarks, code quality, CLI demonstration, and production release | <img src="https://img.shields.io/badge/Released-PR%20%238%20merged-238636?style=for-the-badge&labelColor=30363D" alt="Week 6: Released"/> |
+| Week | Development Milestone | Status |
+|:---:|---|:---:|
+| **Week 1** | Research dataset collection and preprocessing | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
+| **Week 2** | Chunking, embeddings, and vector database | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
+| **Week 3** | Research tools and agent foundation | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
+| **Week 4** | LangGraph corrective RAG workflow | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
+| **Week 5** | FastAPI streaming and system evaluation | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
+| **Week 6** | Architecture, benchmarks, code quality, CLI demonstration, and production release | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
 
 ### Week 6 Deliverables
 
