@@ -51,6 +51,8 @@
 </div>
 ---
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+
 ## 📌 01. Project Overview
 
 Enterprise Agentic RAG System is a research-oriented question-answering application that retrieves information from a local academic research corpus and generates evidence-grounded responses.
@@ -109,6 +111,8 @@ This project addresses that problem through:
 
 ---
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+
 ## 🎯 02. Project Objectives
 
 The project was developed around the following engineering objectives.
@@ -138,6 +142,8 @@ Use automated tests, static analysis, type checking, and performance measurement
 Expose the research assistant through both an interactive CLI and a FastAPI service with streaming support.
 
 ---
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 📊 03. Research Dataset & Processing
 
@@ -203,6 +209,8 @@ data/
 Raw data, processed datasets, and vector database files are local artifacts and are excluded from Git where configured in `.gitignore`.
 
 ---
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 🏗️ 04. System Architecture
 
@@ -334,6 +342,8 @@ Optional lexical and hybrid retrieval utilities are available in `src/retrieval.
 
 ---
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+
 ## 🧩 05. Document Chunking & Vector Database
 
 ### Chunking Configuration
@@ -379,6 +389,8 @@ This is a historical indexing snapshot, not a guarantee that a fresh installatio
 The vector database must be created locally from the processed corpus.
 
 ---
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## ⚡ 06. Retrieval & Performance Benchmarks
 
@@ -444,6 +456,8 @@ This distinction is important when interpreting benchmark results and describing
 
 ---
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+
 ## 🧪 07. LLM Integration, Tools & Agentic Reasoning
 
 The project integrates Groq-hosted language models for agent operations.
@@ -507,6 +521,8 @@ The LLM client includes retry and fallback handling for transient provider failu
 External API availability and rate limits can affect live demonstrations and evaluation latency.
 
 ---
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 🧪 08. Testing, API & System Evaluation
 
@@ -632,6 +648,8 @@ The evaluation cases are maintained in the project's evaluation data configurati
 
 ---
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+
 ## 💻 09. Interactive CLI Demonstration
 
 The project includes an interactive terminal walkthrough that demonstrates the corrective RAG workflow.
@@ -751,6 +769,8 @@ The CLI reports execution information for the current turn rather than mixing it
 This helps inspect retrieval attempts, retrieved document counts, and relevance decisions during a multi-turn session.
 
 ---
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## ⚙️ 10. Installation & Setup
 
@@ -889,6 +909,8 @@ python -m mypy
 
 ---
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+
 ## 🌐 11. FastAPI Endpoints
 
 The project provides a FastAPI interface for non-streaming and streaming research requests.
@@ -982,6 +1004,8 @@ The thread ID must contain between 1 and 200 characters.
 
 ---
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+
 ## 📂 12. Project Structure
 
 The repository is organized into modular source code, research data-processing scripts, architecture documentation, evaluation reports, and automated tests.
@@ -1063,6 +1087,8 @@ enterprise-agentic-rag-system/
 
 ---
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+
 ## 🛠️ 13. Technology Stack & Development Roadmap
 
 ### Technology Stack
@@ -1088,14 +1114,14 @@ enterprise-agentic-rag-system/
 
 ### Development Roadmap
 
-| Stage | Focus | Status |
-|---|---|---|
-| Week 1 | Research dataset collection and preprocessing | Completed |
-| Week 2 | Chunking, embeddings, and vector database | Completed |
-| Week 3 | Research tools and agent foundation | Completed |
-| Week 4 | LangGraph corrective RAG workflow | Accepted |
-| Week 5 | FastAPI streaming and system evaluation | Accepted |
-| Week 6 | Architecture, benchmarks, code quality, CLI demonstration, and production release | Completed — PR #8 merged |
+| Week | Development Milestone | Status |
+|:---:|---|:---:|
+| **Week 1** | Research dataset collection and preprocessing | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
+| **Week 2** | Chunking, embeddings, and vector database | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
+| **Week 3** | Research tools and agent foundation | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
+| **Week 4** | LangGraph corrective RAG workflow | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
+| **Week 5** | FastAPI streaming and system evaluation | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
+| **Week 6** | Architecture, benchmarks, code quality, CLI demonstration, and production release | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
 
 ### Week 6 Deliverables
 
@@ -1125,6 +1151,8 @@ Pytest:          164 passed
 
 ---
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+
 ## 👨‍💻 Developer
 
 <div align="center">
@@ -1151,12 +1179,12 @@ Pytest:          164 passed
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2563EB,50:164E63,100:0F172A&height=3&section=footer" width="100%" alt=""/>
-
 <p><strong>Enterprise Agentic RAG System</strong></p>
 
 <p>Research retrieval • Corrective reasoning • Evidence-grounded generation</p>
 
 <sub>Designed and developed with Python, LangGraph, ChromaDB, and FastAPI.</sub>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED&height=150&section=footer&animation=fadeIn" width="100%" alt="Animated gradient footer"/>
 
 </div>
