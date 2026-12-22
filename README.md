@@ -1157,7 +1157,7 @@ Pytest:          164 passed
 
 <h3>Chaman Afzaal</h3>
 
-<p>Software Engineering Graduate | Data Engineering & AI/ML Enthusiast</p>
+<p>Software Engineering Graduate | Data Engineering & AI/ML Engineer</p>
 
 <a href="https://github.com/Chaman4211">
   <img src="https://img.shields.io/badge/GitHub-Chaman4211-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
