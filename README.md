@@ -1145,9 +1145,7 @@ Mypy:            No issues in 13 source files
 Pytest:          164 passed
 ```
 
-**Week 6 engineering is complete:** the production-release pull request [#8](https://github.com/Chaman4211/enterprise-agentic-rag-system/pull/8) was merged into `main` (merge commit `125dc643`). The code-quality checks, architecture documentation, recruiter-ready README, evaluation reporting, and interactive CLI walkthrough have been delivered.
-
-**Platform administration remains separate:** the mandatory end-of-course survey and final platform submission still need to be completed. The internship platform's completion status and certificate eligibility are therefore not yet confirmed.
+**Week 6 engineering is complete:** The code-quality checks, architecture documentation, recruiter-ready README, evaluation reporting, and interactive CLI walkthrough have been delivered.
 
 ---
 
