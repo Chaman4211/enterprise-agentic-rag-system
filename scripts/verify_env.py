@@ -1,3 +1,5 @@
+"""Check Python, hardware, and dependency environment readiness."""
+
 import importlib
 import importlib.metadata
 import platform
@@ -7,6 +9,7 @@ import torch
 
 
 def check_python():
+    """Check whether the active Python interpreter meets project requirements."""
     print("\n--- Python Environment ---")
     print(f"Python version: {platform.python_version()}")
     print(f"Python executable: {sys.executable}")
@@ -15,6 +18,7 @@ def check_python():
 
 
 def check_gpu():
+    """Inspect whether a supported GPU is available."""
     print("\n--- GPU / CUDA Verification ---")
     print(f"PyTorch version: {torch.__version__}")
     print(f"CUDA available: {torch.cuda.is_available()}")
@@ -29,6 +33,7 @@ def check_gpu():
 
 
 def check_imports():
+    """Check whether required project dependencies can be imported."""
     print("\n--- Required Library Imports ---")
 
     packages = {
@@ -55,12 +60,11 @@ def check_imports():
             failed.append(package)
 
     if failed:
-        raise RuntimeError(
-            f"Failed imports: {', '.join(failed)}"
-        )
+        raise RuntimeError(f"Failed imports: {', '.join(failed)}")
 
 
 def main():
+    """Run this script's command-line workflow."""
     print("=" * 55)
     print("AGENTIC RAG SYSTEM - ENVIRONMENT VERIFICATION")
     print("=" * 55)

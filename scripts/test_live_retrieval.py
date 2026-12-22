@@ -1,3 +1,5 @@
+"""Run manual live checks against the research retrieval system."""
+
 import sys
 from pathlib import Path
 

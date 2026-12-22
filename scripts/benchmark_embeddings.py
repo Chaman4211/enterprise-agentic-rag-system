@@ -1,3 +1,5 @@
+"""Benchmark embedding-model performance and resource usage."""
+
 import argparse
 import sys
 import time
@@ -19,8 +21,8 @@ BATCH_SIZE = 16
 TOTAL_CHUNKS = 527103
 
 
-
 def main():
+    """Run this script's command-line workflow."""
     parser = argparse.ArgumentParser(description="Benchmark CPU embedding throughput.")
     parser.add_argument("--total-chunks", type=int, default=TOTAL_CHUNKS)
     args = parser.parse_args()

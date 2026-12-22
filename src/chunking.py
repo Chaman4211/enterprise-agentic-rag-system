@@ -1,3 +1,5 @@
+"""Document chunking and embedding-text preparation utilities."""
+
 import re
 from typing import Any
 
@@ -194,7 +196,7 @@ def _looks_like_publication_metadata(text: str) -> bool:
 
 
 def _clean_title(title: str) -> str:
-    marker = re.search(
+    title_match = re.search(
         r"111(?=\s*(?i:authors?\b|partially supported\b|"
         r"supported in part\b|supported by\b|corresponding author\b|"
         r"a preliminary version\b|preliminary version\b)|"
@@ -202,8 +204,8 @@ def _clean_title(title: str) -> str:
         r"[A-Z][a-z]+(?:\s+[A-Z][A-Za-z.'’-]+)+)",
         title,
     )
-    if marker and marker.start() > 0:
-        title = title[: marker.start()]
+    if title_match and title_match.start() > 0:
+        title = title[: title_match.start()]
 
     for marker in ("††thanks:", "†thanks:", "\\thanks{", "\\thanks "):
         title = title.split(marker, 1)[0]
@@ -242,6 +244,7 @@ def _is_valid_title(title: str) -> bool:
 
 
 def prepare_embedding_text(text: str, title: str | None = None) -> str:
+    """Prepare a document chunk's text for embedding generation."""
     if not title or not title.strip():
         return text
     return f"Title: {title.strip()} | {text}"
@@ -282,7 +285,7 @@ def chunk_text(
     if not offsets:
         return []
 
-    chunks = []
+    chunks: list[dict[str, str | int]] = []
     stride = chunk_size - chunk_overlap
 
     for start in range(0, len(offsets), stride):

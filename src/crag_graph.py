@@ -1,6 +1,8 @@
 """Self-correcting research RAG workflow implemented with LangGraph."""
 
 import json
+from collections.abc import AsyncIterator
+from contextlib import suppress
 import logging
 import re
 import time
@@ -66,10 +68,8 @@ def _parse_json_object(content: str) -> dict[str, Any]:
 
 
 def _emit_stream_event(event: dict[str, Any]) -> None:
-    try:
+    with suppress(RuntimeError, LookupError):
         get_stream_writer()(event)
-    except (RuntimeError, LookupError):
-        pass
 
 
 class CorrectiveRAGAgent:
@@ -119,7 +119,12 @@ class CorrectiveRAGAgent:
         started = time.perf_counter()
         query = state["current_query"]
         iteration = state.get("iteration_count", 0) + 1
-        _emit_stream_event({"type": "status", "message": f"Retrieving research documents (attempt {iteration})..."})
+        _emit_stream_event(
+            {
+                "type": "status",
+                "message": f"Retrieving research documents (attempt {iteration})...",
+            }
+        )
 
         retrieval_error = None
 
@@ -161,7 +166,9 @@ class CorrectiveRAGAgent:
     def _grade_documents_node(self, state: AgentState) -> dict[str, Any]:
         started = time.perf_counter()
         documents = state.get("retrieved_documents", [])
-        _emit_stream_event({"type": "status", "message": "Grading retrieved documents..."})
+        _emit_stream_event(
+            {"type": "status", "message": "Grading retrieved documents..."}
+        )
 
         grade_error = None
         if not documents:
@@ -228,7 +235,9 @@ class CorrectiveRAGAgent:
 
     def _rewrite_query_node(self, state: AgentState) -> dict[str, Any]:
         started = time.perf_counter()
-        _emit_stream_event({"type": "status", "message": "Rewriting query to improve retrieval..."})
+        _emit_stream_event(
+            {"type": "status", "message": "Rewriting query to improve retrieval..."}
+        )
         prompt = (
             "Rewrite this research question into a more effective search query. "
             "Use alternative technical terms and related academic concepts. "
@@ -284,7 +293,9 @@ class CorrectiveRAGAgent:
 
     def _generate_node(self, state: AgentState) -> dict[str, Any]:
         started = time.perf_counter()
-        _emit_stream_event({"type": "status", "message": "Generating an evidence-based answer..."})
+        _emit_stream_event(
+            {"type": "status", "message": "Generating an evidence-based answer..."}
+        )
         passages = "\n\n".join(
             f"[Document {item.get('id', 'unknown')}] {str(item.get('text', ''))[:3000]}"
             for item in state.get("retrieved_documents", [])
@@ -360,7 +371,12 @@ class CorrectiveRAGAgent:
         }
 
     def _fallback_node(self, state: AgentState) -> dict[str, Any]:
-        _emit_stream_event({"type": "status", "message": "No sufficiently relevant evidence found; returning a safe fallback."})
+        _emit_stream_event(
+            {
+                "type": "status",
+                "message": "No sufficiently relevant evidence found; returning a safe fallback.",
+            }
+        )
         return {
             "answer": FALLBACK_ANSWER,
             "messages": [{"role": "assistant", "content": FALLBACK_ANSWER}],
@@ -410,8 +426,9 @@ class CorrectiveRAGAgent:
 
         return workflow.compile(checkpointer=self.checkpointer)
 
-
-    async def astream(self, query: str, thread_id: str = "default"):
+    async def astream(
+        self, query: str, thread_id: str = "default"
+    ) -> AsyncIterator[dict[str, Any]]:
         """Yield LangGraph status/token events and the final answer."""
         cleaned = validate_user_query(query)
         if not isinstance(thread_id, str) or not thread_id.strip():
@@ -463,4 +480,7 @@ class CorrectiveRAGAgent:
             config={"configurable": {"thread_id": thread_id.strip()}},
         )
 
-        return result["answer"]
+        answer = result.get("answer", "")
+        if not isinstance(answer, str):
+            raise RuntimeError("The agent returned a non-string answer.")
+        return answer

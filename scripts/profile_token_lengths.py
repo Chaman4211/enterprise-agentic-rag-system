@@ -1,3 +1,5 @@
+"""Profile token-length distributions in the research corpus."""
+
 import json
 from pathlib import Path
 
@@ -13,6 +15,7 @@ MODEL_INPUT_LIMIT = 256
 
 
 def main():
+    """Run this script's command-line workflow."""
     if not DATASET.exists():
         raise FileNotFoundError(f"Dataset not found: {DATASET}")
 
@@ -68,9 +71,7 @@ def main():
             "maximum": int(np.max(values)),
             "minimum": int(np.min(values)),
         },
-        "documents_exceeding_model_limit": int(
-            np.sum(values > content_token_limit)
-        ),
+        "documents_exceeding_model_limit": int(np.sum(values > content_token_limit)),
         "percentage_exceeding_model_limit": round(
             float(np.mean(values > content_token_limit) * 100), 2
         ),

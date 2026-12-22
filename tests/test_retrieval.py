@@ -86,6 +86,7 @@ def test_empty_collection_returns_empty_results():
 
     assert results == []
 
+
 def test_lexical_search_returns_ranked_results(tmp_path):
     import json
     import sqlite3
@@ -107,8 +108,16 @@ def test_lexical_search_returns_ranked_results(tmp_path):
     connection.executemany(
         "INSERT INTO chunks VALUES (?, ?, ?)",
         [
-            ("chunk-1", "Transformer self attention architecture", json.dumps({"document_id": "paper-1"})),
-            ("chunk-2", "Database indexing and query optimization", json.dumps({"document_id": "paper-2"})),
+            (
+                "chunk-1",
+                "Transformer self attention architecture",
+                json.dumps({"document_id": "paper-1"}),
+            ),
+            (
+                "chunk-2",
+                "Database indexing and query optimization",
+                json.dumps({"document_id": "paper-2"}),
+            ),
         ],
     )
     connection.commit()
@@ -167,8 +176,16 @@ def test_hybrid_search_fuses_semantic_and_lexical_results(tmp_path):
     connection.executemany(
         "INSERT INTO chunks VALUES (?, ?, ?)",
         [
-            ("chunk-1", "machine learning neural networks", json.dumps({"document_id": "paper-1"})),
-            ("chunk-3", "machine learning classification", json.dumps({"document_id": "paper-3"})),
+            (
+                "chunk-1",
+                "machine learning neural networks",
+                json.dumps({"document_id": "paper-1"}),
+            ),
+            (
+                "chunk-3",
+                "machine learning classification",
+                json.dumps({"document_id": "paper-3"}),
+            ),
         ],
     )
     connection.commit()

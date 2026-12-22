@@ -1,0 +1,152 @@
+"""Interactive multi-turn walkthrough of the corrective RAG agent."""
+
+import argparse
+import asyncio
+import uuid
+
+from rich.console import Console
+from rich.panel import Panel
+from rich.prompt import Prompt
+
+from src.crag_graph import CorrectiveRAGAgent
+
+console = Console()
+
+
+async def run_turn(agent: CorrectiveRAGAgent, query: str, thread_id: str) -> None:
+    """Stream one query and display the graph's execution events."""
+    previous_state = agent.graph.get_state(
+        {"configurable": {"thread_id": thread_id}}
+    ).values
+    previous_log_count = len(previous_state.get("tool_execution_logs", []))
+
+    console.print(f"\n[bold cyan]You:[/bold cyan] {query}")
+    console.print("[bold green]Agent execution[/bold green]")
+
+    received_tokens = False
+
+    async for event in agent.astream(query, thread_id=thread_id):
+        event_type = event.get("type")
+
+        if event_type == "status":
+            console.print(f"[yellow]• {event.get('message', '')}[/yellow]")
+
+        elif event_type == "token":
+            content = event.get("content", "")
+            if content:
+                received_tokens = True
+                console.print(content, end="")
+
+        elif event_type == "final":
+            answer = event.get("answer", "")
+
+            if not received_tokens:
+                console.print(answer)
+            else:
+                console.print()
+
+            console.print("[dim]Turn completed.[/dim]")
+
+    state = agent.graph.get_state({"configurable": {"thread_id": thread_id}}).values
+
+    logs = state.get("tool_execution_logs", [])[previous_log_count:]
+    console.print("\n[bold]Current-turn execution diagnostics[/bold]")
+
+    for entry in logs[-10:]:
+        node = entry.get("node", "unknown")
+        iteration = entry.get("iteration", "-")
+
+        if node == "retrieve":
+            console.print(
+                f"[cyan]Retrieve #{iteration}[/cyan]: "
+                f"{entry.get('retrieved_count', 0)} documents"
+            )
+            if entry.get("error"):
+                console.print(f"[red]Error: {entry['error']}[/red]")
+
+        elif node == "grade_documents":
+            color = "green" if entry.get("relevant") else "yellow"
+            console.print(
+                f"[{color}]Grade #{iteration}: "
+                f"relevant={entry.get('relevant')}[/{color}]"
+            )
+            console.print(f"Reason: {entry.get('reason', 'Not recorded')}")
+            if entry.get("error"):
+                console.print(f"[red]Error: {entry['error']}[/red]")
+
+        elif node == "rewrite_query":
+            console.print(
+                f"[yellow]Rewrite #{iteration}:[/yellow] "
+                f"{entry.get('rewritten_query', '')}"
+            )
+            if entry.get("error"):
+                console.print(f"[red]Error: {entry['error']}[/red]")
+
+        elif node == "fallback":
+            console.print(
+                f"[red]Fallback reason:[/red] {entry.get('reason', 'Not recorded')}"
+            )
+
+
+async def walkthrough(thread_id: str) -> None:
+    """Run an interactive session with persistent conversation memory."""
+    console.print(
+        Panel(
+            "Ask research questions against the local corpus.\n"
+            "The same thread ID is reused to preserve conversation memory.\n"
+            "Watch retrieval, grading, query rewriting, and answer events.\n"
+            "Enter /quit to end the walkthrough.",
+            title="Enterprise Agentic RAG — Week 6 Demo",
+            border_style="cyan",
+        )
+    )
+
+    console.print(f"[dim]Conversation thread: {thread_id}[/dim]")
+
+    agent = CorrectiveRAGAgent()
+
+    while True:
+        try:
+            query = Prompt.ask("\n[bold cyan]Research question[/bold cyan]").strip()
+        except (EOFError, KeyboardInterrupt):
+            console.print("\n[dim]Walkthrough ended.[/dim]")
+            break
+
+        if query.casefold() in {"/quit", "/exit"}:
+            console.print("[dim]Walkthrough ended.[/dim]")
+            break
+
+        if not query:
+            console.print("[yellow]Enter a question or /quit.[/yellow]")
+            continue
+
+        try:
+            await run_turn(agent, query, thread_id)
+        except ValueError as error:
+            console.print(f"[red]Request rejected: {error}[/red]")
+        except Exception as error:
+            console.print(
+                f"[red]Execution failed: {type(error).__name__}: {error}[/red]"
+            )
+            console.print(
+                "[dim]Check the API key, API quota, and local vector store.[/dim]"
+            )
+
+
+def main() -> None:
+    """Parse CLI options and start the interactive walkthrough."""
+    parser = argparse.ArgumentParser(
+        description="Interactive multi-turn corrective RAG walkthrough."
+    )
+    parser.add_argument(
+        "--thread-id",
+        default=f"week6-demo-{uuid.uuid4().hex[:8]}",
+        help="Conversation thread ID. A new ID is generated by default.",
+    )
+
+    args = parser.parse_args()
+    asyncio.run(walkthrough(args.thread_id))
+
+
+if __name__ == "__main__":
+    main()

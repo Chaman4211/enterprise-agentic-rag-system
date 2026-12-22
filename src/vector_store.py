@@ -1,4 +1,7 @@
+"""Persistent ChromaDB vector-store configuration and access."""
+
 from pathlib import Path
+from typing import Any
 
 import chromadb
 
@@ -9,7 +12,7 @@ DEFAULT_DISTANCE_METRIC = "cosine"
 def get_vector_collection(
     persist_directory: str | Path = "data/chroma",
     collection_name: str = DEFAULT_COLLECTION_NAME,
-):
+) -> tuple[Any, Any]:
     """
     Open or create a persistent ChromaDB collection.
 
@@ -39,16 +42,20 @@ def memory_usage() -> dict[str, str]:
     import sys
 
     import psutil
+
     info = psutil.Process().memory_info()
     result = {"rss": f"{info.rss / (1024 * 1024):.2f} MB"}
     peak = getattr(info, "peak_wset", None)
     if peak is None:
         try:
             import resource
+
             peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
             if sys.platform != "darwin":
                 peak *= 1024
         except (ImportError, AttributeError, OSError, ValueError):
             peak = None
-    result["peak_rss"] = f"{peak / (1024 * 1024):.2f} MB" if peak is not None else "unavailable"
+    result["peak_rss"] = (
+        f"{peak / (1024 * 1024):.2f} MB" if peak is not None else "unavailable"
+    )
     return result

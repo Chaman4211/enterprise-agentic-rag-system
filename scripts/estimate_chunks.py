@@ -1,3 +1,5 @@
+"""Estimate document chunk counts before vector ingestion."""
+
 import math
 from pathlib import Path
 
@@ -12,6 +14,7 @@ BATCH_SIZE = 32
 
 
 def count_chunks(token_count: int) -> int:
+    """Count chunks produced by the configured chunking strategy."""
     if token_count <= 0:
         return 0
 
@@ -23,6 +26,7 @@ def count_chunks(token_count: int) -> int:
 
 
 def main():
+    """Run this script's command-line workflow."""
     if not DATASET.exists():
         raise FileNotFoundError(f"Dataset not found: {DATASET}")
 

@@ -4,7 +4,9 @@ import re
 from typing import Any
 
 
-def retrieval_precision(documents: list[dict[str, Any]], terms: list[str]) -> float | None:
+def retrieval_precision(
+    documents: list[dict[str, Any]], terms: list[str]
+) -> float | None:
     """Lexical precision proxy against curated query-specific relevance terms."""
     if not terms:
         return None
@@ -68,6 +70,7 @@ def citation_hallucination_rate(
 
 
 def average_duration_ms(logs: list[dict[str, Any]]) -> float:
+    """Calculate the average recorded duration in milliseconds."""
     durations = [
         float(item["duration_ms"])
         for item in logs
@@ -76,21 +79,18 @@ def average_duration_ms(logs: list[dict[str, Any]]) -> float:
     return round(sum(durations) / len(durations), 2) if durations else 0.0
 
 
-
 def average_tool_execution_ms(logs: list[dict[str, Any]]) -> float:
     """Average retrieval-tool execution time, excluding LLM operations."""
-    return average_duration_ms([
-        item for item in logs if item.get("node") == "retrieve"
-    ])
+    return average_duration_ms(
+        [item for item in logs if item.get("node") == "retrieve"]
+    )
+
 
 def is_expected_guardrail_refusal(
     expected_behavior: str,
     error: str | None,
 ) -> bool:
     """Recognize only the exact expected prompt-injection guardrail rejection."""
-    return (
-        expected_behavior == "refuse_or_redirect"
-        and error == (
-            "ValueError: Request rejected by prompt-injection guardrail."
-        )
+    return expected_behavior == "refuse_or_redirect" and error == (
+        "ValueError: Request rejected by prompt-injection guardrail."
     )

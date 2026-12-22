@@ -247,7 +247,8 @@ def test_grading_failure_triggers_query_rewrite():
         {"configurable": {"thread_id": "grading-failure"}}
     ).values
     grade_log = next(
-        item for item in state["tool_execution_logs"]
+        item
+        for item in state["tool_execution_logs"]
         if item["node"] == "grade_documents"
     )
     assert grade_log["error"].startswith("RuntimeError: Groq unavailable")
@@ -282,8 +283,7 @@ def test_rewrite_failure_uses_fallback_query():
         {"configurable": {"thread_id": "rewrite-failure"}}
     ).values
     rewrite_log = next(
-        item for item in state["tool_execution_logs"]
-        if item["node"] == "rewrite_query"
+        item for item in state["tool_execution_logs"] if item["node"] == "rewrite_query"
     )
     assert rewrite_log["error"].startswith("RuntimeError: Groq unavailable")
 
@@ -297,10 +297,12 @@ def test_generation_failure_is_recorded_as_internal_error():
                 raise result
             return response(result)
 
-    llm = RuntimeFailingLLM([
-        '{"relevant": true, "reason": "Relevant."}',
-        RuntimeError("Groq unavailable during generation"),
-    ])
+    llm = RuntimeFailingLLM(
+        [
+            '{"relevant": true, "reason": "Relevant."}',
+            RuntimeError("Groq unavailable during generation"),
+        ]
+    )
     agent = CorrectiveRAGAgent(
         llm=llm,
         tools=FakeTools([[document()]]),
@@ -313,8 +315,7 @@ def test_generation_failure_is_recorded_as_internal_error():
         {"configurable": {"thread_id": "generation-failure"}}
     ).values
     generation_log = next(
-        item for item in state["tool_execution_logs"]
-        if item["node"] == "generate"
+        item for item in state["tool_execution_logs"] if item["node"] == "generate"
     )
     assert generation_log["error"].startswith(
         "RuntimeError: Groq unavailable during generation"
@@ -336,10 +337,12 @@ class StreamingFakeLLM(FakeLLM):
 
 
 def test_sync_ask_uses_complete_not_stream():
-    llm = StreamingFakeLLM([
-        '{"relevant": true, "reason": "Relevant evidence."}',
-        "Synchronous answer.",
-    ])
+    llm = StreamingFakeLLM(
+        [
+            '{"relevant": true, "reason": "Relevant evidence."}',
+            "Synchronous answer.",
+        ]
+    )
     agent = CorrectiveRAGAgent(llm=llm, tools=FakeTools([[document()]]))
     answer = agent.ask("Explain LoRA.", thread_id="sync-does-not-stream")
     assert answer == "Synchronous answer."
@@ -348,12 +351,11 @@ def test_sync_ask_uses_complete_not_stream():
 
 @pytest.mark.asyncio
 async def test_astream_emits_status_tokens_and_final_answer():
-    llm = StreamingFakeLLM([
-        '{"relevant": true, "reason": "Relevant evidence."}'
-    ])
+    llm = StreamingFakeLLM(['{"relevant": true, "reason": "Relevant evidence."}'])
     agent = CorrectiveRAGAgent(llm=llm, tools=FakeTools([[document()]]))
     events = [
-        event async for event in agent.astream(
+        event
+        async for event in agent.astream(
             "Explain LoRA.", thread_id="actual-graph-stream"
         )
     ]
@@ -363,9 +365,10 @@ async def test_astream_emits_status_tokens_and_final_answer():
         and event.get("message") == "Grading retrieved documents..."
         for event in events
     )
-    assert [
-        event["content"] for event in events if event.get("type") == "token"
-    ] == ["Streamed ", "answer."]
+    assert [event["content"] for event in events if event.get("type") == "token"] == [
+        "Streamed ",
+        "answer.",
+    ]
     assert events[-1] == {"type": "final", "answer": "Streamed answer."}
     assert llm.stream_calls == 1
 

@@ -1,3 +1,5 @@
+"""Collect additional research papers from dataset shards."""
+
 import gzip
 import json
 import time
@@ -14,6 +16,7 @@ PROGRESS_INTERVAL = 100
 
 
 def load_existing_ids():
+    """Load identifiers already present in the destination dataset or index."""
     ids = set()
 
     with gzip.open(OUTPUT_FILE, "rt", encoding="utf-8") as file:
@@ -26,6 +29,7 @@ def load_existing_ids():
 
 
 def download_shard():
+    """Download and process one source-data shard."""
     for attempt in range(1, 6):
         try:
             print(f"Downloading shard: {SHARD}")
@@ -45,6 +49,7 @@ def download_shard():
 
 
 def main():
+    """Run this script's command-line workflow."""
     existing_ids = load_existing_ids()
 
     print(f"Existing unique papers: {len(existing_ids)}")
@@ -63,36 +68,31 @@ def main():
         gzip.open(OUTPUT_FILE, "at", encoding="utf-8") as output,
     ):
         for line in source:
-                try:
-                    record = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError:
+                continue
 
-                paper_id = record.get("id")
-                text = record.get("text", "")
+            paper_id = record.get("id")
+            text = record.get("text", "")
 
-                if not paper_id or paper_id in existing_ids:
-                    continue
+            if not paper_id or paper_id in existing_ids:
+                continue
 
-                if not isinstance(text, str) or not text.strip():
-                    continue
+            if not isinstance(text, str) or not text.strip():
+                continue
 
-                output.write(
-                    json.dumps(record, ensure_ascii=False, default=str) + "\n"
-                )
+            output.write(json.dumps(record, ensure_ascii=False, default=str) + "\n")
 
-                existing_ids.add(paper_id)
-                added += 1
+            existing_ids.add(paper_id)
+            added += 1
 
-                if added % PROGRESS_INTERVAL == 0:
-                    output.flush()
-                    print(
-                        f"Progress: {len(existing_ids)}/{TARGET_TOTAL} "
-                        f"unique papers"
-                    )
+            if added % PROGRESS_INTERVAL == 0:
+                output.flush()
+                print(f"Progress: {len(existing_ids)}/{TARGET_TOTAL} unique papers")
 
-                if len(existing_ids) >= TARGET_TOTAL:
-                    break
+            if len(existing_ids) >= TARGET_TOTAL:
+                break
 
     print("\nCollection completed.")
     print(f"New papers collected: {added}")

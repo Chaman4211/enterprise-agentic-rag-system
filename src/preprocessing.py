@@ -1,8 +1,12 @@
+"""Research corpus cleaning and preprocessing utilities."""
+
 import re
 import unicodedata
 from typing import Any
 
 from bs4 import BeautifulSoup
+from typing import cast
+
 from langdetect import DetectorFactory, LangDetectException, detect
 
 from src.chunking import extract_paper_title
@@ -47,7 +51,7 @@ def detect_language(text: str) -> str:
         return "unknown"
 
     try:
-        return detect(text[:LANGUAGE_SAMPLE_LENGTH])
+        return cast(str, detect(text[:LANGUAGE_SAMPLE_LENGTH]))
     except LangDetectException:
         return "unknown"
 
