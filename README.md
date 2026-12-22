@@ -1,8 +1,9 @@
-
 <div align="center">
 
+<img src="https://capsule-render.vercel.app/api?type=waving&height=190&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED&text=ENTERPRISE%20AGENTIC%20RAG&fontSize=34&fontColor=FFFFFF&fontAlignY=38&desc=Corrective%20Retrieval%20%7C%20Autonomous%20Research%20Assistant&descAlignY=58&descSize=15&animation=fadeIn" width="100%" alt="Animated Enterprise Agentic RAG banner"/>
+
 <a href="https://github.com/Chaman4211/enterprise-agentic-rag-system">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=25&duration=3000&pause=900&color=36BCF7&center=true&vCenter=true&width=850&lines=Enterprise+Agentic+RAG+System;Corrective+Retrieval-Augmented+Generation;LangGraph+%7C+ChromaDB+%7C+FastAPI;Research+Assistant+with+Self-Correction" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=25&duration=2800&pause=850&color=58A6FF&center=true&vCenter=true&width=900&height=60&lines=Enterprise+Agentic+RAG+System;Corrective+Retrieval-Augmented+Generation;LangGraph+%7C+ChromaDB+%7C+FastAPI;Research+Assistant+with+Self-Correction" alt="Animated project title"/>
 </a>
 
 <h1>Enterprise Agentic RAG System</h1>
@@ -13,22 +14,29 @@
 
 <p>
   <a href="https://github.com/Chaman4211/enterprise-agentic-rag-system">
-    <img src="https://img.shields.io/badge/Project-Enterprise%20Agentic%20RAG-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Project"/>
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repository"/>
   </a>
-  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/LangGraph-Agentic%20Workflow-1C3C3C?style=for-the-badge" alt="LangGraph"/>
-  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/Parallax%20Labs-Cohort%204-8957E5?style=for-the-badge" alt="Parallax Labs Cohort 4"/>
+  <img src="https://img.shields.io/badge/Track-B%20%7C%20Autonomous%20Agents-6F42C1?style=for-the-badge" alt="Track B"/>
+  <img src="https://img.shields.io/badge/Week%206-Completed-238636?style=for-the-badge" alt="Week 6 completed"/>
 </p>
 
 <p>
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11"/>
+  <img src="https://img.shields.io/badge/LangGraph-Agentic%20Workflow-1C3C3C?style=flat-square" alt="LangGraph"/>
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
   <img src="https://img.shields.io/badge/ChromaDB-Vector%20Database-orange?style=flat-square" alt="ChromaDB"/>
   <img src="https://img.shields.io/badge/Groq-LLM%20Inference-F55036?style=flat-square" alt="Groq"/>
-  <img src="https://img.shields.io/badge/Pytest-164%20Passing-0A9EDC?style=flat-square&logo=pytest" alt="Tests"/>
-  <img src="https://img.shields.io/badge/Ruff-Passing-D7FF64?style=flat-square&logo=ruff" alt="Ruff"/>
-  <img src="https://img.shields.io/badge/Mypy-Passing-2A6DB2?style=flat-square" alt="Mypy"/>
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F172A,50:164E63,100:2563EB&height=3&section=header" width="100%" alt=""/>
+<p>
+  <img src="https://img.shields.io/badge/Pytest-164%20Passed-2EA44F?style=flat-square&logo=pytest" alt="164 tests passed"/>
+  <img src="https://img.shields.io/badge/Ruff-Passing-D7FF64?style=flat-square&logo=ruff" alt="Ruff passed"/>
+  <img src="https://img.shields.io/badge/Mypy-Passing-2A6DB2?style=flat-square" alt="Mypy passed"/>
+  <img src="https://img.shields.io/badge/Release-PR%20%238%20Merged-238636?style=flat-square&logo=github" alt="Release PR 8 merged"/>
+</p>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient divider"/>
 
 <p>
   <a href="#-01-project-overview">Overview</a> •
@@ -36,11 +44,11 @@
   <a href="#-06-retrieval--performance-benchmarks">Benchmarks</a> •
   <a href="#-08-testing-api--system-evaluation">Evaluation</a> •
   <a href="#-09-interactive-cli-demonstration">Demo</a> •
-  <a href="#️-10-installation--setup">Installation</a>
+  <a href="#️-10-installation--setup">Installation</a> •
+  <a href="#-13-technology-stack--development-roadmap">Roadmap</a>
 </p>
 
 </div>
-
 ---
 
 ## 📌 01. Project Overview
@@ -1087,7 +1095,7 @@ enterprise-agentic-rag-system/
 | Week 3 | Research tools and agent foundation | Completed |
 | Week 4 | LangGraph corrective RAG workflow | Accepted |
 | Week 5 | FastAPI streaming and system evaluation | Accepted |
-| Week 6 | Architecture, benchmarks, code quality, and launch preparation | In progress |
+| Week 6 | Architecture, benchmarks, code quality, CLI demonstration, and production release | Completed — PR #8 merged |
 
 ### Week 6 Deliverables
 
@@ -1111,7 +1119,9 @@ Mypy:            No issues in 13 source files
 Pytest:          164 passed
 ```
 
-The Week 6 release and final submission remain subject to completion of the remaining launch requirements.
+**Week 6 engineering is complete:** the production-release pull request [#8](https://github.com/Chaman4211/enterprise-agentic-rag-system/pull/8) was merged into `main` (merge commit `125dc643`). The code-quality checks, architecture documentation, recruiter-ready README, evaluation reporting, and interactive CLI walkthrough have been delivered.
+
+**Platform administration remains separate:** the mandatory end-of-course survey and final platform submission still need to be completed. The internship platform's completion status and certificate eligibility are therefore not yet confirmed.
 
 ---
 
