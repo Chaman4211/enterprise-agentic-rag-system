@@ -125,11 +125,21 @@ This project addresses that limitation through:
 
 The following recording demonstrates the interactive research assistant running from the terminal.
 
-<p align="center">   <strong>Enterprise Agentic RAG — Interactive CLI Demo</strong> </p>
+<p align="center"><strong>Enterprise Agentic RAG — Interactive CLI Demo</strong></p>
 
-[Watch the demo recording](https://raw.githubusercontent.com/Chaman4211/enterprise-agentic-rag-system/main/docs/demo/agentic-rag-demo.webm)
+<div align="center">
+  <video controls preload="metadata" width="100%">
+    <source src="https://raw.githubusercontent.com/Chaman4211/enterprise-agentic-rag-system/main/docs/demo/agentic-rag-demo.webm" type="video/webm">
+    Your browser does not support embedded WebM playback.
+    <a href="https://github.com/Chaman4211/enterprise-agentic-rag-system/blob/main/docs/demo/agentic-rag-demo.webm">Open or download the full demo recording</a>.
+  </video>
+</div>
 
-<p align="center">   <a href="https://github.com/Chaman4211/enterprise-agentic-rag-system/blob/main/docs/demo/agentic-rag-demo.webm">     <img src="https://img.shields.io/badge/Watch-Full%20Demo-2563EB?style=for-the-badge&logo=webm&logoColor=white" alt="Watch demo"/>   </a> </p>
+<p align="center">
+  <a href="https://github.com/Chaman4211/enterprise-agentic-rag-system/blob/main/docs/demo/agentic-rag-demo.webm">
+    <img src="https://img.shields.io/badge/Watch-Full%20Demo-2563EB?style=for-the-badge&logo=webm&logoColor=white" alt="Watch or download full demo"/>
+  </a>
+</p>
 
 The demonstration illustrates:
 
