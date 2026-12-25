@@ -1,67 +1,67 @@
-&#x20;\<div align="center">
+ <div align="center">
 
-\<img src="[https://capsule-render.vercel.app/api?type=waving&height=190&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED&text=ENTERPRISE%20AGENTIC%20RAG&fontSize=34&fontColor=FFFFFF&fontAlignY=38&desc=Corrective%20Retrieval%20%7C%20Autonomous%20Research%20Assistant&descAlignY=58&descSize=15&animation=fadeIn](https://capsule-render.vercel.app/api?type=waving\&height=190\&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED\&text=ENTERPRISE%20AGENTIC%20RAG\&fontSize=34\&fontColor=FFFFFF\&fontAlignY=38\&desc=Corrective%20Retrieval%20%7C%20Autonomous%20Research%20Assistant\&descAlignY=58\&descSize=15\&animation=fadeIn)" width="100%" alt="Animated Enterprise Agentic RAG banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=190&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED&text=ENTERPRISE%20AGENTIC%20RAG&fontSize=34&fontColor=FFFFFF&fontAlignY=38&desc=Corrective%20Retrieval%20%7C%20Autonomous%20Research%20Assistant&descAlignY=58&descSize=15&animation=fadeIn" width="100%" alt="Animated Enterprise Agentic RAG banner"/>
 
-\<a href="[https://github.com/Chaman4211/enterprise-agentic-rag-system](https://github.com/Chaman4211/enterprise-agentic-rag-system)">
-&#x20; \<img src="[https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=25&duration=2800&pause=850&color=58A6FF&center=true&vCenter=true&width=900&height=60&lines=Enterprise+Agentic+RAG+System;Corrective+Retrieval-Augmented+Generation;LangGraph+%7C+ChromaDB+%7C+FastAPI;Research+Assistant+with+Self-Correction](https://readme-typing-svg.demolab.com?font=JetBrains+Mono\&weight=700\&size=25\&duration=2800\&pause=850\&color=58A6FF\&center=true\&vCenter=true\&width=900\&height=60\&lines=Enterprise+Agentic+RAG+System;Corrective+Retrieval-Augmented+Generation;LangGraph+%7C+ChromaDB+%7C+FastAPI;Research+Assistant+with+Self-Correction)" alt="Animated project title"/>
-\</a>
+<a href="https://github.com/Chaman4211/enterprise-agentic-rag-system">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=25&duration=2800&pause=850&color=58A6FF&center=true&vCenter=true&width=900&height=60&lines=Enterprise+Agentic+RAG+System;Corrective+Retrieval-Augmented+Generation;LangGraph+%7C+ChromaDB+%7C+FastAPI;Research+Assistant+with+Self-Correction" alt="Animated project title"/>
+</a>
 
-\<h1>Enterprise Agentic RAG System\</h1>
+<h1>Enterprise Agentic RAG System</h1>
 
-\<p>
-&#x20; \<strong>An autonomous research assistant using corrective retrieval, LangGraph, ChromaDB, and Groq LLMs.\</strong>
-\</p>
+<p>
+  <strong>An autonomous research assistant using corrective retrieval, LangGraph, ChromaDB, and Groq LLMs.</strong>
+</p>
 
-\<p>
-&#x20; \<a href="[https://github.com/Chaman4211/enterprise-agentic-rag-system](https://github.com/Chaman4211/enterprise-agentic-rag-system)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub Repository"/>
-&#x20; \</a>
-&#x20; \<img src="[https://img.shields.io/badge/Parallax%20Labs-Cohort%204-8957E5?style=for-the-badge](https://img.shields.io/badge/Parallax%20Labs-Cohort%204-8957E5?style=for-the-badge)" alt="Parallax Labs Cohort 4"/>
-&#x20; \<img src="[https://img.shields.io/badge/Internship-Track%20B%20%7C%20Autonomous%20Agentic%20Systems-6F42C1?style=for-the-badge](https://img.shields.io/badge/Internship-Track%20B%20%7C%20Autonomous%20Agentic%20Systems-6F42C1?style=for-the-badge)" alt="Internship Track B"/>
-\</p>
+<p>
+  <a href="https://github.com/Chaman4211/enterprise-agentic-rag-system">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repository"/>
+  </a>
+  <img src="https://img.shields.io/badge/Parallax%20Labs-Cohort%204-8957E5?style=for-the-badge" alt="Parallax Labs Cohort 4"/>
+  <img src="https://img.shields.io/badge/Internship-Track%20B%20%7C%20Autonomous%20Agentic%20Systems-6F42C1?style=for-the-badge" alt="Internship Track B"/>
+</p>
 
-\<p>
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square\&logo=python\&logoColor=white)" alt="Python 3.11"/>
-&#x20; \<img src="[https://img.shields.io/badge/LangGraph-Agentic%20Workflow-1C3C3C?style=flat-square](https://img.shields.io/badge/LangGraph-Agentic%20Workflow-1C3C3C?style=flat-square)" alt="LangGraph"/>
-&#x20; \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square\&logo=fastapi\&logoColor=white)" alt="FastAPI"/>
-&#x20; \<img src="[https://img.shields.io/badge/ChromaDB-Vector%20Database-orange?style=flat-square](https://img.shields.io/badge/ChromaDB-Vector%20Database-orange?style=flat-square)" alt="ChromaDB"/>
-&#x20; \<img src="[https://img.shields.io/badge/Groq-LLM%20Inference-F55036?style=flat-square](https://img.shields.io/badge/Groq-LLM%20Inference-F55036?style=flat-square)" alt="Groq"/>
-\</p>
+<p>
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11"/>
+  <img src="https://img.shields.io/badge/LangGraph-Agentic%20Workflow-1C3C3C?style=flat-square" alt="LangGraph"/>
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/ChromaDB-Vector%20Database-orange?style=flat-square" alt="ChromaDB"/>
+  <img src="https://img.shields.io/badge/Groq-LLM%20Inference-F55036?style=flat-square" alt="Groq"/>
+</p>
 
-\<p>
-&#x20; \<img src="[https://img.shields.io/badge/Tests-194%20Passed-2EA44F?style=flat-square&logo=pytest](https://img.shields.io/badge/Tests-194%20Passed-2EA44F?style=flat-square\&logo=pytest)" alt="194 tests passed"/>
-&#x20; \<img src="[https://img.shields.io/badge/Ruff-Passing-D7FF64?style=flat-square&logo=ruff](https://img.shields.io/badge/Ruff-Passing-D7FF64?style=flat-square\&logo=ruff)" alt="Ruff passed"/>
-&#x20; \<img src="[https://img.shields.io/badge/Mypy-Passing-2A6DB2?style=flat-square](https://img.shields.io/badge/Mypy-Passing-2A6DB2?style=flat-square)" alt="Mypy passed"/>
-&#x20; \<a href="[https://github.com/Chaman4211/enterprise-agentic-rag-system/actions](https://github.com/Chaman4211/enterprise-agentic-rag-system/actions)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?style=flat-square&logo=githubactions&logoColor=white](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?style=flat-square\&logo=githubactions\&logoColor=white)" alt="GitHub Actions"/>
-&#x20; \</a>
-\</p>
+<p>
+  <img src="https://img.shields.io/badge/Tests-194%20Passed-2EA44F?style=flat-square&logo=pytest" alt="194 tests passed"/>
+  <img src="https://img.shields.io/badge/Ruff-Passing-D7FF64?style=flat-square&logo=ruff" alt="Ruff passed"/>
+  <img src="https://img.shields.io/badge/Mypy-Passing-2A6DB2?style=flat-square" alt="Mypy passed"/>
+  <a href="https://github.com/Chaman4211/enterprise-agentic-rag-system/actions">
+    <img src="https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"/>
+  </a>
+</p>
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient divider"/>
 
-\<p>
-&#x20; \<a href="#-project-overview">Overview\</a> •
-&#x20; \<a href="#-project-demonstration">Demo\</a> •
-&#x20; \<a href="#-system-architecture">Architecture\</a> •
-&#x20; \<a href="#-retrieval--benchmarks">Benchmarks\</a> •
-&#x20; \<a href="#-testing--evaluation">Evaluation\</a> •
-&#x20; \<a href="#-installation--setup">Installation\</a> •
-&#x20; \<a href="#-api-documentation">API\</a>
-\</p>
+<p>
+  <a href="#-project-overview">Overview</a> •
+  <a href="#-project-demonstration">Demo</a> •
+  <a href="#-system-architecture">Architecture</a> •
+  <a href="#-retrieval--benchmarks">Benchmarks</a> •
+  <a href="#-testing--evaluation">Evaluation</a> •
+  <a href="#-installation--setup">Installation</a> •
+  <a href="#-api-documentation">API</a>
+</p>
 
-\<p>
-&#x20; \<a href="[https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Stars](https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge\&logo=github\&label=Stars)">\<img src="[https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Stars](https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge\&logo=github\&label=Stars)" alt="GitHub stars"/>\</a>
-&#x20; \<a href="[https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Forks](https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge\&logo=github\&label=Forks)">\<img src="[https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Forks](https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge\&logo=github\&label=Forks)" alt="GitHub forks"/>\</a>
-&#x20; \<a href="[https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=git&label=Last%20commit](https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge\&logo=git\&label=Last%20commit)">\<img src="[https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=git&label=Last%20commit](https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge\&logo=git\&label=Last%20commit)" alt="Last commit"/>\</a>
-\</p>
+<p>
+  <a href="https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Stars"><img src="https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Stars" alt="GitHub stars"/></a>
+  <a href="https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Forks"><img src="https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Forks" alt="GitHub forks"/></a>
+  <a href="https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=git&label=Last%20commit"><img src="https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=git&label=Last%20commit" alt="Last commit"/></a>
+</p>
 
-\<p>   \<img src="[https://skillicons.dev/icons?i=python,fastapi,pytorch,pandas,git,github,sqlite&perline=7](https://skillicons.dev/icons?i=python,fastapi,pytorch,pandas,git,github,sqlite\&perline=7)" alt="Technology icons: Python, FastAPI, PyTorch, Pandas, Git, GitHub, SQLite"/> \</p>
+<p>   <img src="https://skillicons.dev/icons?i=python,fastapi,pytorch,pandas,git,github,sqlite&perline=7" alt="Technology icons: Python, FastAPI, PyTorch, Pandas, Git, GitHub, SQLite"/> </p>
 
 ### Project Snapshot
 
-\<table>   \<tr>     \<td align="center">\<strong>5,928\</strong>\<br/>\<sub>Processed research records\</sub>\</td>     \<td align="center">\<strong>527K+\</strong>\<br/>\<sub>Historically indexed chunks\</sub>\</td>     \<td align="center">\<strong>194\</strong>\<br/>\<sub>Passing automated tests\</sub>\</td>     \<td align="center">\<strong>3\</strong>\<br/>\<sub>Maximum retrieval attempts\</sub>\</td>   \</tr> \</table>
+<table>   <tr>     <td align="center"><strong>5,928</strong><br/><sub>Processed research records</sub></td>     <td align="center"><strong>527K+</strong><br/><sub>Historically indexed chunks</sub></td>     <td align="center"><strong>194</strong><br/><sub>Passing automated tests</sub></td>     <td align="center"><strong>3</strong><br/><sub>Maximum retrieval attempts</sub></td>   </tr> </table>
 
-\</div>
+</div>
 
 ---
 
@@ -119,17 +119,17 @@ This project addresses that limitation through:
 
 ---
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 🎬 Project Demonstration
 
 The following recording demonstrates the interactive research assistant running from the terminal.
 
-\<p align="center">   \<strong>Enterprise Agentic RAG — Interactive CLI Demo\</strong> \</p>
+<p align="center">   <strong>Enterprise Agentic RAG — Interactive CLI Demo</strong> </p>
 
-\<video src="[https://raw.githubusercontent.com/Chaman4211/enterprise-agentic-rag-system/hardening/post-internship-improvements/docs/demo/agentic-rag-demo.webm](https://raw.githubusercontent.com/Chaman4211/enterprise-agentic-rag-system/hardening/post-internship-improvements/docs/demo/agentic-rag-demo.webm)" controls width="100%">\</video>
+[Watch the demo recording](https://raw.githubusercontent.com/Chaman4211/enterprise-agentic-rag-system/main/docs/demo/agentic-rag-demo.webm)
 
-\<p align="center">   \<a href="[https://github.com/Chaman4211/enterprise-agentic-rag-system/blob/hardening/post-internship-improvements/docs/demo/agentic-rag-demo.webm](https://github.com/Chaman4211/enterprise-agentic-rag-system/blob/hardening/post-internship-improvements/docs/demo/agentic-rag-demo.webm)">     \<img src="[https://img.shields.io/badge/Watch-Full%20Demo-2563EB?style=for-the-badge&logo=webm&logoColor=white](https://img.shields.io/badge/Watch-Full%20Demo-2563EB?style=for-the-badge\&logo=webm\&logoColor=white)" alt="Watch demo"/>   \</a> \</p>
+<p align="center">   <a href="https://github.com/Chaman4211/enterprise-agentic-rag-system/blob/main/docs/demo/agentic-rag-demo.webm">     <img src="https://img.shields.io/badge/Watch-Full%20Demo-2563EB?style=for-the-badge&logo=webm&logoColor=white" alt="Watch demo"/>   </a> </p>
 
 The demonstration illustrates:
 
@@ -145,7 +145,7 @@ The CLI also exposes workflow status and execution diagnostics, making the agent
 
 ---
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 📊 Research Dataset & Processing
 
@@ -205,7 +205,7 @@ Raw data, processed datasets, and vector database files are local artifacts and 
 
 ---
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 🏗️ System Architecture
 
@@ -338,7 +338,7 @@ Optional lexical and hybrid retrieval utilities are available in `src/retrieval.
 
 ---
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 🧩 Document Chunking & Vector Database
 
@@ -386,7 +386,7 @@ The vector database must be created locally from the processed corpus.
 
 ---
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## ⚡ Retrieval & Benchmarks
 
@@ -452,7 +452,7 @@ This distinction is important when interpreting benchmark results and describing
 
 ---
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 🧪 LLM Integration, Tools & Agentic Reasoning
 
@@ -522,7 +522,7 @@ External API availability and rate limits can still affect live demonstrations a
 
 ---
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 🧪 Testing & Evaluation
 
@@ -530,9 +530,9 @@ External API availability and rate limits can still affect live demonstrations a
 
 The project uses Pytest for unit and integration testing.
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Tests-194%20Passed-2EA44F?style=for-the-badge&logo=pytest&logoColor=white](https://img.shields.io/badge/Tests-194%20Passed-2EA44F?style=for-the-badge\&logo=pytest\&logoColor=white)" alt="194 tests passed"/>
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Tests-194%20Passed-2EA44F?style=for-the-badge&logo=pytest&logoColor=white" alt="194 tests passed"/>
+</p>
 
 Latest verified local test result:
 
@@ -672,7 +672,7 @@ The evaluation framework provides measurable signals for retrieval quality, evid
 
 ---
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 💻 Interactive CLI
 
@@ -749,7 +749,7 @@ This helps inspect retrieval attempts, retrieved document counts, and relevance 
 
 ---
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## ⚙️ Installation & Setup
 
@@ -888,7 +888,7 @@ python -m mypy src
 
 ---
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 🌐 API Documentation
 
@@ -975,7 +975,7 @@ The thread ID must contain between 1 and 200 characters.
 
 ---
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 📂 Project Structure
 
@@ -1066,7 +1066,7 @@ enterprise-agentic-rag-system/
 
 ---
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 🛠️ Technology Stack
 
@@ -1092,36 +1092,36 @@ enterprise-agentic-rag-system/
 
 ---
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 👨‍💻 Developer
 
-\<div align="center">
+<div align="center">
 
-\<h3>Chaman Afzaal\</h3>
+<h3>Chaman Afzaal</h3>
 
-\<p>Software Engineering Graduate | Data Engineering & AI/ML\</p>
+<p>Software Engineering Graduate | Data Engineering & AI/ML</p>
 
-\<a href="[https://github.com/Chaman4211](https://github.com/Chaman4211)">   \<img src="[https://img.shields.io/badge/GitHub-Chaman4211-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Chaman4211-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub"/> \</a>
+<a href="https://github.com/Chaman4211">   <img src="https://img.shields.io/badge/GitHub-Chaman4211-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/> </a>
 
-\<a href="[https://github.com/Chaman4211/enterprise-agentic-rag-system](https://github.com/Chaman4211/enterprise-agentic-rag-system)">   \<img src="[https://img.shields.io/badge/Repository-Enterprise%20Agentic%20RAG-2563EB?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/Repository-Enterprise%20Agentic%20RAG-2563EB?style=for-the-badge\&logo=github\&logoColor=white)" alt="Repository"/> \</a>
+<a href="https://github.com/Chaman4211/enterprise-agentic-rag-system">   <img src="https://img.shields.io/badge/Repository-Enterprise%20Agentic%20RAG-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Repository"/> </a>
 
-\<p>   Developed as part of the \<strong>Parallax Labs — Cohort 4, AI/ML Engineer Internship, Track B: Autonomous Agentic Systems.\</strong> \</p>
+<p>   Developed as part of the <strong>Parallax Labs — Cohort 4, AI/ML Engineer Internship, Track B: Autonomous Agentic Systems.</strong> </p>
 
-\<p>   Focus areas: Python, agentic AI, retrieval systems, LangGraph, data processing, and backend engineering. \</p>
+<p>   Focus areas: Python, agentic AI, retrieval systems, LangGraph, data processing, and backend engineering. </p>
 
-\</div>
+</div>
 
 ---
 
-\<div align="center">
+<div align="center">
 
-\<p>\<strong>Enterprise Agentic RAG System\</strong>\</p>
+<p><strong>Enterprise Agentic RAG System</strong></p>
 
-\<p>Research retrieval • Corrective reasoning • Evidence-grounded generation\</p>
+<p>Research retrieval • Corrective reasoning • Evidence-grounded generation</p>
 
-\<sub>Designed and developed with Python, LangGraph, ChromaDB, and FastAPI.\</sub>
+<sub>Designed and developed with Python, LangGraph, ChromaDB, and FastAPI.</sub>
 
-\<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED&height=150&section=footer&animation=fadeIn](https://capsule-render.vercel.app/api?type=waving\&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED\&height=150\&section=footer\&animation=fadeIn)" width="100%" alt="Animated gradient footer"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED&height=150&section=footer&animation=fadeIn" width="100%" alt="Animated gradient footer"/>
 
-\</div>
+</div>
