@@ -1,96 +1,95 @@
-<div align="center">
+&#x20;\<div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=190&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED&text=ENTERPRISE%20AGENTIC%20RAG&fontSize=34&fontColor=FFFFFF&fontAlignY=38&desc=Corrective%20Retrieval%20%7C%20Autonomous%20Research%20Assistant&descAlignY=58&descSize=15&animation=fadeIn" width="100%" alt="Animated Enterprise Agentic RAG banner"/>
+\<img src="[https://capsule-render.vercel.app/api?type=waving&height=190&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED&text=ENTERPRISE%20AGENTIC%20RAG&fontSize=34&fontColor=FFFFFF&fontAlignY=38&desc=Corrective%20Retrieval%20%7C%20Autonomous%20Research%20Assistant&descAlignY=58&descSize=15&animation=fadeIn](https://capsule-render.vercel.app/api?type=waving\&height=190\&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED\&text=ENTERPRISE%20AGENTIC%20RAG\&fontSize=34\&fontColor=FFFFFF\&fontAlignY=38\&desc=Corrective%20Retrieval%20%7C%20Autonomous%20Research%20Assistant\&descAlignY=58\&descSize=15\&animation=fadeIn)" width="100%" alt="Animated Enterprise Agentic RAG banner"/>
 
-<a href="https://github.com/Chaman4211/enterprise-agentic-rag-system">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=25&duration=2800&pause=850&color=58A6FF&center=true&vCenter=true&width=900&height=60&lines=Enterprise+Agentic+RAG+System;Corrective+Retrieval-Augmented+Generation;LangGraph+%7C+ChromaDB+%7C+FastAPI;Research+Assistant+with+Self-Correction" alt="Animated project title"/>
-</a>
+\<a href="[https://github.com/Chaman4211/enterprise-agentic-rag-system](https://github.com/Chaman4211/enterprise-agentic-rag-system)">
+&#x20; \<img src="[https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=25&duration=2800&pause=850&color=58A6FF&center=true&vCenter=true&width=900&height=60&lines=Enterprise+Agentic+RAG+System;Corrective+Retrieval-Augmented+Generation;LangGraph+%7C+ChromaDB+%7C+FastAPI;Research+Assistant+with+Self-Correction](https://readme-typing-svg.demolab.com?font=JetBrains+Mono\&weight=700\&size=25\&duration=2800\&pause=850\&color=58A6FF\&center=true\&vCenter=true\&width=900\&height=60\&lines=Enterprise+Agentic+RAG+System;Corrective+Retrieval-Augmented+Generation;LangGraph+%7C+ChromaDB+%7C+FastAPI;Research+Assistant+with+Self-Correction)" alt="Animated project title"/>
+\</a>
 
-<h1>Enterprise Agentic RAG System</h1>
+\<h1>Enterprise Agentic RAG System\</h1>
 
-<p>
-  <strong>An agentic research assistant powered by LangGraph, semantic retrieval, ChromaDB, and Groq LLMs.</strong>
-</p>
+\<p>
+&#x20; \<strong>An autonomous research assistant using corrective retrieval, LangGraph, ChromaDB, and Groq LLMs.\</strong>
+\</p>
 
-<p>
-  <a href="https://github.com/Chaman4211/enterprise-agentic-rag-system">
-    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repository"/>
-  </a>
-  <img src="https://img.shields.io/badge/Parallax%20Labs-Cohort%204-8957E5?style=for-the-badge" alt="Parallax Labs Cohort 4"/>
-  <img src="https://img.shields.io/badge/Track-B%20%7C%20Autonomous%20Agents-6F42C1?style=for-the-badge" alt="Track B"/>
-  <img src="https://img.shields.io/badge/Week%206-Completed-238636?style=for-the-badge" alt="Week 6 completed"/>
-</p>
+\<p>
+&#x20; \<a href="[https://github.com/Chaman4211/enterprise-agentic-rag-system](https://github.com/Chaman4211/enterprise-agentic-rag-system)">
+&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub Repository"/>
+&#x20; \</a>
+&#x20; \<img src="[https://img.shields.io/badge/Parallax%20Labs-Cohort%204-8957E5?style=for-the-badge](https://img.shields.io/badge/Parallax%20Labs-Cohort%204-8957E5?style=for-the-badge)" alt="Parallax Labs Cohort 4"/>
+&#x20; \<img src="[https://img.shields.io/badge/Internship-Track%20B%20%7C%20Autonomous%20Agentic%20Systems-6F42C1?style=for-the-badge](https://img.shields.io/badge/Internship-Track%20B%20%7C%20Autonomous%20Agentic%20Systems-6F42C1?style=for-the-badge)" alt="Internship Track B"/>
+\</p>
 
-<p>
-  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11"/>
-  <img src="https://img.shields.io/badge/LangGraph-Agentic%20Workflow-1C3C3C?style=flat-square" alt="LangGraph"/>
-  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
-  <img src="https://img.shields.io/badge/ChromaDB-Vector%20Database-orange?style=flat-square" alt="ChromaDB"/>
-  <img src="https://img.shields.io/badge/Groq-LLM%20Inference-F55036?style=flat-square" alt="Groq"/>
-</p>
+\<p>
+&#x20; \<img src="[https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square\&logo=python\&logoColor=white)" alt="Python 3.11"/>
+&#x20; \<img src="[https://img.shields.io/badge/LangGraph-Agentic%20Workflow-1C3C3C?style=flat-square](https://img.shields.io/badge/LangGraph-Agentic%20Workflow-1C3C3C?style=flat-square)" alt="LangGraph"/>
+&#x20; \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square\&logo=fastapi\&logoColor=white)" alt="FastAPI"/>
+&#x20; \<img src="[https://img.shields.io/badge/ChromaDB-Vector%20Database-orange?style=flat-square](https://img.shields.io/badge/ChromaDB-Vector%20Database-orange?style=flat-square)" alt="ChromaDB"/>
+&#x20; \<img src="[https://img.shields.io/badge/Groq-LLM%20Inference-F55036?style=flat-square](https://img.shields.io/badge/Groq-LLM%20Inference-F55036?style=flat-square)" alt="Groq"/>
+\</p>
 
-<p>
-  <img src="https://img.shields.io/badge/Pytest-164%20Passed-2EA44F?style=flat-square&logo=pytest" alt="164 tests passed"/>
-  <img src="https://img.shields.io/badge/Ruff-Passing-D7FF64?style=flat-square&logo=ruff" alt="Ruff passed"/>
-  <img src="https://img.shields.io/badge/Mypy-Passing-2A6DB2?style=flat-square" alt="Mypy passed"/>
-  <img src="https://img.shields.io/badge/Release-PR%20%238%20Merged-238636?style=flat-square&logo=github" alt="Release PR 8 merged"/>
-</p>
+\<p>
+&#x20; \<img src="[https://img.shields.io/badge/Tests-194%20Passed-2EA44F?style=flat-square&logo=pytest](https://img.shields.io/badge/Tests-194%20Passed-2EA44F?style=flat-square\&logo=pytest)" alt="194 tests passed"/>
+&#x20; \<img src="[https://img.shields.io/badge/Ruff-Passing-D7FF64?style=flat-square&logo=ruff](https://img.shields.io/badge/Ruff-Passing-D7FF64?style=flat-square\&logo=ruff)" alt="Ruff passed"/>
+&#x20; \<img src="[https://img.shields.io/badge/Mypy-Passing-2A6DB2?style=flat-square](https://img.shields.io/badge/Mypy-Passing-2A6DB2?style=flat-square)" alt="Mypy passed"/>
+&#x20; \<a href="[https://github.com/Chaman4211/enterprise-agentic-rag-system/actions](https://github.com/Chaman4211/enterprise-agentic-rag-system/actions)">
+&#x20;   \<img src="[https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?style=flat-square&logo=githubactions&logoColor=white](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?style=flat-square\&logo=githubactions\&logoColor=white)" alt="GitHub Actions"/>
+&#x20; \</a>
+\</p>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient divider"/>
 
-<p>
-  <a href="#-01-project-overview">Overview</a> •
-  <a href="#-04-system-architecture">Architecture</a> •
-  <a href="#-06-retrieval--performance-benchmarks">Benchmarks</a> •
-  <a href="#-08-testing-api--system-evaluation">Evaluation</a> •
-  <a href="#-09-interactive-cli-demonstration">Demo</a> •
-  <a href="#️-10-installation--setup">Installation</a> •
-  <a href="#-13-technology-stack--development-roadmap">Roadmap</a>
-</p>
+\<p>
+&#x20; \<a href="#-project-overview">Overview\</a> •
+&#x20; \<a href="#-project-demonstration">Demo\</a> •
+&#x20; \<a href="#-system-architecture">Architecture\</a> •
+&#x20; \<a href="#-retrieval--benchmarks">Benchmarks\</a> •
+&#x20; \<a href="#-testing--evaluation">Evaluation\</a> •
+&#x20; \<a href="#-installation--setup">Installation\</a> •
+&#x20; \<a href="#-api-documentation">API\</a>
+\</p>
 
-<p>
-  <a href="https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Stars"><img src="https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Stars" alt="GitHub stars"/></a>
-  <a href="https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Forks"><img src="https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Forks" alt="GitHub forks"/></a>
-  <a href="https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=git&label=Last%20commit"><img src="https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=git&label=Last%20commit" alt="Last commit"/></a>
-</p>
+\<p>
+&#x20; \<a href="[https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Stars](https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge\&logo=github\&label=Stars)">\<img src="[https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Stars](https://img.shields.io/github/stars/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge\&logo=github\&label=Stars)" alt="GitHub stars"/>\</a>
+&#x20; \<a href="[https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Forks](https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge\&logo=github\&label=Forks)">\<img src="[https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=github&label=Forks](https://img.shields.io/github/forks/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge\&logo=github\&label=Forks)" alt="GitHub forks"/>\</a>
+&#x20; \<a href="[https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=git&label=Last%20commit](https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge\&logo=git\&label=Last%20commit)">\<img src="[https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge&logo=git&label=Last%20commit](https://img.shields.io/github/last-commit/Chaman4211/enterprise-agentic-rag-system?style=for-the-badge\&logo=git\&label=Last%20commit)" alt="Last commit"/>\</a>
+\</p>
 
-<p>
-  <img src="https://skillicons.dev/icons?i=python,fastapi,pytorch,pandas,git,github,sqlite&perline=7" alt="Technology icons: Python, FastAPI, PyTorch, Pandas, Git, GitHub, SQLite"/>
-</p>
+\<p>   \<img src="[https://skillicons.dev/icons?i=python,fastapi,pytorch,pandas,git,github,sqlite&perline=7](https://skillicons.dev/icons?i=python,fastapi,pytorch,pandas,git,github,sqlite\&perline=7)" alt="Technology icons: Python, FastAPI, PyTorch, Pandas, Git, GitHub, SQLite"/> \</p>
 
 ### Project Snapshot
 
-<table>
-  <tr>
-    <td align="center"><strong>5,928</strong><br/><sub>Processed research records</sub></td>
-    <td align="center"><strong>527K+</strong><br/><sub>Indexed chunks · historical snapshot</sub></td>
-    <td align="center"><strong>164</strong><br/><sub>Passing tests · latest verified run</sub></td>
-    <td align="center"><strong>3</strong><br/><sub>Maximum retrieval attempts</sub></td>
-  </tr>
-</table>
+\<table>   \<tr>     \<td align="center">\<strong>5,928\</strong>\<br/>\<sub>Processed research records\</sub>\</td>     \<td align="center">\<strong>527K+\</strong>\<br/>\<sub>Historically indexed chunks\</sub>\</td>     \<td align="center">\<strong>194\</strong>\<br/>\<sub>Passing automated tests\</sub>\</td>     \<td align="center">\<strong>3\</strong>\<br/>\<sub>Maximum retrieval attempts\</sub>\</td>   \</tr> \</table>
 
-</div>
+\</div>
+
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+## 📌 Project Overview
 
-## 📌 01. Project Overview
+Enterprise Agentic RAG System is a research-oriented question-answering application that retrieves information from an academic research corpus and generates evidence-grounded responses.
 
-Enterprise Agentic RAG System is a research-oriented question-answering application that retrieves information from a local academic research corpus and generates evidence-grounded responses.
+Unlike a basic Retrieval-Augmented Generation pipeline, this project uses an autonomous corrective retrieval workflow. It evaluates retrieved documents, rewrites unsuccessful queries, and performs additional retrieval attempts when the available evidence is not sufficiently relevant.
 
-Traditional Retrieval-Augmented Generation systems typically follow a fixed retrieval-and-generation pipeline. This project extends that approach with a corrective agent workflow.
+The system is orchestrated using **LangGraph**, with ChromaDB for semantic vector search and Groq-hosted language models for agent operations.
 
-The system uses **LangGraph** to coordinate retrieval, document relevance grading, query rewriting, answer generation, and fallback handling.
+### Internship Project
 
-When retrieved documents are not sufficiently relevant, the agent can reformulate the original query and perform another retrieval cycle instead of immediately generating an unsupported response.
+This project was developed as part of:
+
+**Parallax Labs — Cohort 4**
+
+**AI/ML Engineer Internship — Track B: Autonomous Agentic Systems**
+
+The project involved designing and implementing an agentic research assistant, including data processing, semantic retrieval, tool integration, corrective RAG, API development, evaluation, and software quality practices.
+
+This repository presents the resulting engineering project as a standalone portfolio project.
 
 ### Problem Statement
 
-Research assistants need to retrieve relevant information from large collections of academic documents while reducing unsupported answers.
+Traditional RAG systems generally follow a fixed retrieval-and-generation process. When retrieval returns irrelevant passages, the language model may still attempt to generate an answer.
 
-A basic RAG pipeline may retrieve irrelevant passages and still attempt to generate a response.
-
-This project addresses that problem through:
+This project addresses that limitation through:
 
 - Semantic retrieval over an academic research corpus.
 - Relevance grading of retrieved document chunks.
@@ -101,107 +100,82 @@ This project addresses that problem through:
 - Fallback responses when sufficient evidence cannot be found.
 - Conversation continuity using thread-based graph checkpointing.
 
-### Project Goals
-
-| Objective | Implementation |
-|---|---|
-| Academic document processing | Python preprocessing pipeline |
-| Semantic retrieval | Sentence Transformers |
-| Vector storage | Persistent ChromaDB |
-| Agent orchestration | LangGraph StateGraph |
-| Corrective retrieval | Relevance grading and query rewriting |
-| LLM integration | Groq API |
-| Research tools | Retrieval, metadata search, calculator |
-| Backend service | FastAPI |
-| Streaming responses | Server-Sent Events |
-| Evaluation | Custom benchmark and test suite |
-| Code quality | Ruff, Mypy, Pytest |
-
 ### Key Features
 
 - Corrective Retrieval-Augmented Generation.
-- Multi-step agent reasoning and conditional graph routing.
-- Semantic search over locally stored research papers.
-- Query rewriting and bounded retrieval retries.
-- Tool execution with structured schemas.
+- LangGraph-based agent orchestration.
+- Semantic search using Sentence Transformers.
+- Persistent ChromaDB vector storage.
+- Automatic query rewriting and retrieval retries.
+- Structured research tools and function calling.
+- Groq LLM integration with fallback handling.
 - Multi-turn conversation support.
 - FastAPI REST and streaming endpoints.
+- Server-Sent Events (SSE).
 - Interactive terminal demonstration.
-- Automated tests and evaluation scripts.
+- Automated testing and evaluation.
+- Optional semantic faithfulness evaluation with an LLM judge.
 - CPU-based embedding and retrieval workflow.
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
 
-## 🎯 02. Project Objectives
+## 🎬 Project Demonstration
 
-The project was developed around the following engineering objectives.
+The following recording demonstrates the interactive research assistant running from the terminal.
 
-**1. Reliable retrieval**
+\<p align="center">   \<strong>Enterprise Agentic RAG — Interactive CLI Demo\</strong> \</p>
 
-Retrieve relevant research passages from a large local vector collection.
+\<video src="[https://raw.githubusercontent.com/Chaman4211/enterprise-agentic-rag-system/hardening/post-internship-improvements/docs/demo/agentic-rag-demo.webm](https://raw.githubusercontent.com/Chaman4211/enterprise-agentic-rag-system/hardening/post-internship-improvements/docs/demo/agentic-rag-demo.webm)" controls width="100%">\</video>
 
-**2. Self-correcting workflow**
+\<p align="center">   \<a href="[https://github.com/Chaman4211/enterprise-agentic-rag-system/blob/hardening/post-internship-improvements/docs/demo/agentic-rag-demo.webm](https://github.com/Chaman4211/enterprise-agentic-rag-system/blob/hardening/post-internship-improvements/docs/demo/agentic-rag-demo.webm)">     \<img src="[https://img.shields.io/badge/Watch-Full%20Demo-2563EB?style=for-the-badge&logo=webm&logoColor=white](https://img.shields.io/badge/Watch-Full%20Demo-2563EB?style=for-the-badge\&logo=webm\&logoColor=white)" alt="Watch demo"/>   \</a> \</p>
 
-Evaluate retrieved evidence and retry retrieval with a rewritten query when necessary.
+The demonstration illustrates:
 
-**3. Controlled generation**
+1. Submitting a research question through the CLI.
+2. Retrieving relevant academic document chunks.
+3. Grading retrieved evidence.
+4. Generating a response from retrieved context.
+5. Displaying the final answer and available citations.
 
-Generate answers from retrieved research context and provide a fallback when evidence is insufficient.
+The CLI also exposes workflow status and execution diagnostics, making the agent's behavior easier to inspect.
 
-**4. Modular architecture**
-
-Separate data processing, retrieval, agent orchestration, tools, LLM integration, and API functionality.
-
-**5. Evaluation and maintainability**
-
-Use automated tests, static analysis, type checking, and performance measurements to validate the system.
-
-**6. Production-oriented interface**
-
-Expose the research assistant through both an interactive CLI and a FastAPI service with streaming support.
+**Note:** Live LLM inference requires a valid Groq API key and is subject to provider availability and rate limits.
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
 
-## 📊 03. Research Dataset & Processing
+## 📊 Research Dataset & Processing
 
 The system uses an academic research corpus collected from arXiv-related sources.
 
 ### Dataset Overview
 
-| Property | Details |
-|---|---|
-| Data source | arXiv research papers |
-| Collection target | Approximately 6,000 papers |
-| Earlier processed snapshot | 5,965 records |
-| Latest verified processed corpus | 5,928 records |
-| Storage format | Parquet |
-| Main processed file | `clean_corpus.parquet` |
-| Primary content | Research paper text |
-| Processing framework | Python and Pandas |
+| Property                         | Details                |
+| -------------------------------- | ---------------------- |
+| Data source                      | arXiv research papers  |
+| Latest verified processed corpus | 5,928 records          |
+| Storage format                   | Parquet                |
+| Main processed file              | `clean_corpus.parquet` |
+| Primary content                  | Research paper text    |
+| Processing framework             | Python and Pandas      |
 
-The corpus has been processed and stored locally. Dataset files are not committed to the Git repository.
+Dataset files are stored locally and are not committed to the Git repository.
 
 ### Dataset Fields
 
-The processed dataset includes:
+The processed corpus contains research text and associated metadata. Common fields used by the project include:
 
-| Field | Description |
-|---|---|
-| `id` | Research paper identifier |
-| `paper_title` | Paper title |
-| `text` | Extracted research text |
-| `source` | Source information |
-| `created` | Original creation date |
-| `added` | Collection or ingestion date |
-| `language` | Detected language |
-| `text_length` | Text length information |
-| `license` | License metadata when available |
-| `url` | Source URL |
-| `metadata_json` | Additional metadata |
+| Field           | Description                        |
+| --------------- | ---------------------------------- |
+| `id`            | Research paper or chunk identifier |
+| `paper_title`   | Paper title                        |
+| `text`          | Extracted research text            |
+| `source`        | Source information                 |
+| `url`           | Source URL                         |
+| `metadata_json` | Additional metadata                |
 
 ### Processing Pipeline
 
@@ -231,15 +205,15 @@ Raw data, processed datasets, and vector database files are local artifacts and 
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
 
-## 🏗️ 04. System Architecture
+## 🏗️ System Architecture
 
 The system follows a modular architecture with separate data-processing, retrieval, agent-orchestration, and API layers.
 
 ### Architecture Diagram
 
-The diagram below represents the implemented corrective retrieval workflow and its semantic retrieval pipeline.
+The diagram represents the corrective retrieval workflow and its semantic retrieval pipeline.
 
 The editable architecture source is maintained in `docs/architecture.mmd`.
 
@@ -299,13 +273,13 @@ flowchart TD
 
 The corrective agent is implemented through a LangGraph StateGraph.
 
-| Node | Responsibility |
-|---|---|
-| `retrieve` | Retrieve research document chunks |
-| `grade_documents` | Evaluate retrieved evidence |
-| `rewrite_query` | Reformulate an unsuccessful query |
-| `generate` | Generate an evidence-grounded response |
-| `fallback` | Return a response when evidence remains insufficient |
+| Node              | Responsibility                                       |
+| ----------------- | ---------------------------------------------------- |
+| `retrieve`        | Retrieve research document chunks                    |
+| `grade_documents` | Evaluate retrieved evidence                          |
+| `rewrite_query`   | Reformulate an unsuccessful query                    |
+| `generate`        | Generate an evidence-grounded response               |
+| `fallback`        | Return a response when evidence remains insufficient |
 
 ### Conditional Routing
 
@@ -338,6 +312,7 @@ The graph maintains structured state containing:
 - Relevance explanation.
 - Generated answer.
 - Streaming tokens.
+- Workflow error information.
 
 ### Conversation Checkpointing
 
@@ -363,25 +338,25 @@ Optional lexical and hybrid retrieval utilities are available in `src/retrieval.
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
 
-## 🧩 05. Document Chunking & Vector Database
+## 🧩 Document Chunking & Vector Database
 
 ### Chunking Configuration
 
 The document chunking pipeline uses overlapping text windows to preserve context between adjacent chunks.
 
-| Parameter | Configuration |
-|---|---:|
-| Chunk size | 220 |
-| Chunk overlap | 40 |
-| Chunk stride | 180 |
-| Embedding model | `all-MiniLM-L6-v2` |
-| Embedding dimensions | 384 |
-| Vector database | ChromaDB |
-| Collection | `agentic_rag_chunks` |
-| Distance metric | Cosine |
-| Execution device | CPU |
+| Parameter            |        Configuration |
+| -------------------- | -------------------: |
+| Chunk size           |                  220 |
+| Chunk overlap        |                   40 |
+| Chunk stride         |                  180 |
+| Embedding model      |   `all-MiniLM-L6-v2` |
+| Embedding dimensions |                  384 |
+| Vector database      |             ChromaDB |
+| Collection           | `agentic_rag_chunks` |
+| Distance metric      |               Cosine |
+| Execution device     |                  CPU |
 
 ### Why Chunking Matters
 
@@ -411,22 +386,22 @@ The vector database must be created locally from the processed corpus.
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
 
-## ⚡ 06. Retrieval & Performance Benchmarks
+## ⚡ Retrieval & Benchmarks
 
 The project includes embedding and retrieval benchmarking scripts.
 
 ### Historical Retrieval Infrastructure
 
-| Metric | Recorded Value |
-|---|---:|
-| Earlier processed corpus | 5,965 documents |
-| Indexed chunks | 527,103 |
-| Embedding dimensions | 384 |
-| Embedding throughput | 33.94 chunks/sec |
-| Average retrieval latency | 8.42 ms |
-| P95 retrieval latency | 10.41 ms |
+| Metric                    |   Recorded Value |
+| ------------------------- | ---------------: |
+| Earlier processed corpus  |  5,965 documents |
+| Indexed chunks            |          527,103 |
+| Embedding dimensions      |              384 |
+| Embedding throughput      | 33.94 chunks/sec |
+| Average retrieval latency |          8.42 ms |
+| P95 retrieval latency     |         10.41 ms |
 
 These values are historical local benchmark results. They depend on the machine, data snapshot, embedding model, and index configuration.
 
@@ -462,12 +437,12 @@ The embedding model is loaded on CPU.
 
 ### Retrieval Scripts
 
-| Script | Purpose |
-|---|---|
-| `benchmark_embeddings.py` | Measure embedding performance |
-| `benchmark_retrieval.py` | Measure retrieval performance |
-| `test_live_retrieval.py` | Inspect live retrieval behavior |
-| `build_lexical_index.py` | Build an optional lexical index |
+| Script                    | Purpose                         |
+| ------------------------- | ------------------------------- |
+| `benchmark_embeddings.py` | Measure embedding performance   |
+| `benchmark_retrieval.py`  | Measure retrieval performance   |
+| `test_live_retrieval.py`  | Inspect live retrieval behavior |
+| `build_lexical_index.py`  | Build an optional lexical index |
 
 ### Important Retrieval Limitation
 
@@ -477,9 +452,9 @@ This distinction is important when interpreting benchmark results and describing
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
 
-## 🧪 07. LLM Integration, Tools & Agentic Reasoning
+## 🧪 LLM Integration, Tools & Agentic Reasoning
 
 The project integrates Groq-hosted language models for agent operations.
 
@@ -501,11 +476,11 @@ The API key must be supplied through a local `.env` file and must never be commi
 
 The research agent provides structured tools for its workflow.
 
-| Tool | Purpose |
-|---|---|
-| `retrieve_papers` | Retrieve relevant academic research passages |
-| `search_paper_metadata` | Search paper metadata |
-| `calculate` | Perform safe mathematical calculations |
+| Tool                    | Purpose                                      |
+| ----------------------- | -------------------------------------------- |
+| `retrieve_papers`       | Retrieve relevant academic research passages |
+| `search_paper_metadata` | Search paper metadata                        |
+| `calculate`             | Perform safe mathematical calculations       |
 
 ### Tool Execution
 
@@ -535,30 +510,34 @@ The agent follows a controlled workflow:
 6. Repeat retrieval within the configured limit.
 7. Generate an evidence-based response or use fallback handling.
 
-### Error Handling
+### Error Handling and Reliability
 
 The LLM client includes retry and fallback handling for transient provider failures.
 
-External API availability and rate limits can affect live demonstrations and evaluation latency.
+The system distinguishes exhausted model request quotas from temporary rate limits, avoiding unnecessary retries when a provider's daily quota has been exhausted.
+
+Workflow error handling prevents retrieval, grading, and query-rewriting failures from being incorrectly treated as ordinary irrelevant evidence.
+
+External API availability and rate limits can still affect live demonstrations and evaluation latency.
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
 
-## 🧪 08. Testing, API & System Evaluation
+## 🧪 Testing & Evaluation
 
 ### Automated Testing
 
 The project uses Pytest for unit and integration testing.
 
-Latest verified test result:
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Tests-194%20Passed-2EA44F?style=for-the-badge&logo=pytest&logoColor=white](https://img.shields.io/badge/Tests-194%20Passed-2EA44F?style=for-the-badge\&logo=pytest\&logoColor=white)" alt="194 tests passed"/>
+\</p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Tests-164%20Passed-2EA44F?style=for-the-badge&logo=pytest&logoColor=white" alt="164 tests passed"/>
-</p>
+Latest verified local test result:
 
 ```text
-164 passed in 11.10s
+194 passed
 ```
 
 The test suite covers:
@@ -575,6 +554,7 @@ The test suite covers:
 - Title context.
 - Tool execution.
 - Vector-store behavior.
+- Evaluation CLI behavior.
 
 Run the tests:
 
@@ -584,41 +564,63 @@ python -m pytest -q
 
 ### Code Quality
 
-The Week 6 codebase is checked using Ruff and Mypy.
+The codebase is checked using Ruff and Mypy.
 
-Latest verified results:
+Latest verified local results:
 
-| Validation | Result |
-|---|---|
-| Ruff lint | Passed |
-| Ruff formatting | 42 files formatted |
-| Mypy | No issues in 13 source files |
-| Pytest | 164 passed |
+| Validation      | Result                       |
+| --------------- | ---------------------------- |
+| Ruff lint       | Passed                       |
+| Ruff formatting | 45 files already formatted   |
+| Mypy            | No issues in 13 source files |
+| Pytest          | 194 passed                   |
+| Git diff check  | Passed                       |
 
 Commands:
 
 ```bash
-python -m ruff check src scripts tests
-python -m ruff format --check src scripts tests
-python -m mypy
+python -m ruff check .
+python -m ruff format --check .
+python -m mypy src
 python -m pytest -q
 ```
 
-### Week 5 Evaluation
+### Continuous Integration
 
-The evaluation suite contains 30 research question cases:
+The repository includes GitHub Actions CI.
 
-| Category | Cases |
-|---|---:|
-| Simple | 8 |
-| Multi-hop | 8 |
-| Ambiguous | 7 |
-| Adversarial | 7 |
-| **Total** | **30** |
+The workflow performs automated checks on pushes and pull requests, including:
+
+- Python environment setup.
+- Dependency installation.
+- Automated tests.
+- Ruff linting.
+- Ruff formatting validation.
+- Mypy type checking.
+
+Workflow configuration:
+
+```text
+.github/workflows/ci.yml
+```
+
+[View repository workflows](https://github.com/Chaman4211/enterprise-agentic-rag-system/actions)
+
+### Evaluation Dataset
+
+The evaluation suite contains 30 research question cases.
+
+| Category    |  Cases |
+| ----------- | -----: |
+| Simple      |      8 |
+| Multi-hop   |      8 |
+| Ambiguous   |      7 |
+| Adversarial |      7 |
+| **Total**   | **30** |
 
 The evaluation framework tracks:
 
-- Precision@3.
+- Lexical retrieval precision proxy.
 - Citation hallucination proxy.
 - Tool execution latency.
 - End-to-end response latency.
@@ -626,56 +628,57 @@ The evaluation framework tracks:
 - Unexpected failures.
 - Internal node failures.
 
-### Historical Evaluation Results
+### Semantic Faithfulness Evaluation
 
-The recorded Week 5 evaluation report was generated on December 18, 2026.
+In addition to retrieval and citation-oriented metrics, the project includes an optional semantic faithfulness evaluator.
 
-| Metric | Recorded Result |
-|---|---:|
-| Retrieval precision@3 | 0.7681 |
-| Scored cases | 23 |
-| Unsupported citation proxy rate | 0.0 |
-| Average retrieval-tool execution | 111.65 ms |
-| Average end-to-end latency | 15,282.73 ms |
-| Expected guardrail refusals | 1 |
-| Degraded cases | 18 |
-| Internal node failures | 53 |
-| Unexpected failed cases | 0 |
+It uses an LLM judge to examine whether individual answer claims are supported by the retrieved research evidence.
 
-### Evaluation Interpretation
+The evaluator distinguishes:
 
-These results should be interpreted with their limitations.
+- Supported claims.
+- Unsupported claims.
+- Uncertain claims.
 
-- The report was generated before the latest LLM model configuration and quota-handling changes.
-- Only 23 cases contributed to the recorded precision@3 result.
-- A zero citation proxy rate does not establish factual correctness.
-- Lexical precision does not necessarily represent semantic relevance.
-- Retrieval-tool execution time does not include all LLM inference time.
-- Provider rate limits affected grading, rewriting, and generation operations.
-- Degraded cases and internal node failures indicate areas requiring further evaluation.
+It reports faithfulness and evidence coverage scores.
 
-The benchmark is a historical evaluation snapshot, not a claim of perfect factual accuracy or production reliability.
+The judge is optional because it makes additional Groq API calls and consumes provider quota.
 
-### Evaluation Files
+Run the evaluation with the optional semantic judge:
 
-```text
-src/evaluation.py
-reports/
-├── week5_evaluation.json
-└── week5_evaluation.md
+```bash
+python -m scripts.evaluate_week5 --semantic-judge
 ```
 
-The evaluation cases are maintained in the project's evaluation data configuration.
+Run the standard evaluation without the semantic judge:
+
+```bash
+python -m scripts.evaluate_week5
+```
+
+### Evaluation Limitations
+
+Evaluation results should be interpreted with their limitations.
+
+- The retrieval precision metric is a lexical proxy, not a full semantic precision measurement.
+- A zero citation proxy rate does not prove that every answer is factually correct.
+- Lexical precision does not necessarily represent semantic relevance.
+- Retrieval-tool execution time does not include all LLM inference time.
+- Provider rate limits can affect grading, rewriting, and generation operations.
+- LLM-as-a-judge evaluation is itself an estimate and can produce incorrect judgments.
+- Semantic faithfulness scores should only be reported when the optional judge has actually been executed.
+
+The evaluation framework provides measurable signals for retrieval quality, evidence grounding, and system behavior rather than a guarantee of perfect factual accuracy.
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
 
-## 💻 09. Interactive CLI Demonstration
+## 💻 Interactive CLI
 
 The project includes an interactive terminal walkthrough that demonstrates the corrective RAG workflow.
 
-The CLI uses:
+CLI implementation:
 
 ```text
 scripts/demo_cli.py
@@ -690,7 +693,7 @@ python -m scripts.demo_cli
 To reuse a conversation thread:
 
 ```bash
-python -m scripts.demo_cli --thread-id week6-demo-01
+python -m scripts.demo_cli --thread-id research-session-01
 ```
 
 The same thread ID preserves in-process conversation context through the graph checkpointer.
@@ -707,85 +710,9 @@ The CLI displays:
 - Streaming answer output.
 - Current-turn execution diagnostics.
 
-### Verified Demonstration: Information Retrieval
-
-A live demonstration used the research question:
-
-```text
-How does MapReduce support large-scale information retrieval experiments?
-```
-
-The observed workflow was:
-
-```text
-User Query
-    |
-    v
-Retrieve Documents
-    |
-    v
-Retrieved 3 Documents
-    |
-    v
-Grade Documents
-    |
-    v
-Relevant Evidence: True
-    |
-    v
-Generate Answer
-    |
-    v
-Final Research Response
-```
-
-The retrieved research evidence included the MIREX paper:
-
-```text
-MapReduce Information Retrieval Experiments
-```
-
-The generated response discussed the paper's use of MapReduce for large-scale information retrieval experiments.
-
-### Verified Self-Correction Demonstration
-
-A separate multi-turn demonstration showed the corrective behavior:
-
-```text
-User Question
-    |
-    v
-First Retrieval
-    |
-    v
-Document Grading
-    |
-    v
-Evidence Not Relevant
-    |
-    v
-Rewrite Query
-    |
-    v
-Second Retrieval
-    |
-    v
-Document Grading
-    |
-    v
-Relevant Evidence
-    |
-    v
-Generate Answer
-```
-
-The run also exercised retry handling after a Groq rate-limit response.
-
-These are observed demonstration behaviors, not guarantees that every question will retrieve relevant evidence.
-
 ### Self-Correction Execution Trace
 
-The sequence below shows the control flow observed during the corrective CLI run.
+The sequence below shows the corrective retrieval control flow.
 
 ```mermaid
 sequenceDiagram
@@ -822,9 +749,9 @@ This helps inspect retrieval attempts, retrieved document counts, and relevance 
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
 
-## ⚙️ 10. Installation & Setup
+## ⚙️ Installation & Setup
 
 ### Prerequisites
 
@@ -952,18 +879,18 @@ http://127.0.0.1:8000/api/health
 ```bash
 python -m pytest -q
 
-python -m ruff check src scripts tests
+python -m ruff check .
 
-python -m ruff format --check src scripts tests
+python -m ruff format --check .
 
-python -m mypy
+python -m mypy src
 ```
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
 
-## 🌐 11. FastAPI Endpoints
+## 🌐 API Documentation
 
 The project provides a FastAPI interface for non-streaming and streaming research requests.
 
@@ -979,14 +906,6 @@ Example:
 
 ```bash
 curl http://127.0.0.1:8000/api/health
-```
-
-Response:
-
-```json
-{
-  "status": "ok"
-}
 ```
 
 ### Standard Chat
@@ -1033,13 +952,13 @@ The endpoint returns Server-Sent Events.
 
 The event stream supports:
 
-| Event | Purpose |
-|---|---|
-| `status` | Workflow progress |
-| `token` | Streaming response content |
-| `final` | Completed answer |
-| `error` | Streaming error |
-| `done` | Stream completion |
+| Event    | Purpose                    |
+| -------- | -------------------------- |
+| `status` | Workflow progress          |
+| `token`  | Streaming response content |
+| `final`  | Completed answer           |
+| `error`  | Streaming error            |
+| `done`   | Stream completion          |
 
 ### API Request Model
 
@@ -1056,14 +975,18 @@ The thread ID must contain between 1 and 200 characters.
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
 
-## 📂 12. Project Structure
+## 📂 Project Structure
 
-The repository is organized into modular source code, research data-processing scripts, architecture documentation, evaluation reports, and automated tests.
+The repository is organized into modular source code, research data-processing scripts, architecture documentation, evaluation reports, demo assets, and automated tests.
 
 ```text
 enterprise-agentic-rag-system/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 │
 ├── data/
 │   ├── raw/
@@ -1072,10 +995,13 @@ enterprise-agentic-rag-system/
 │   └── chroma/
 │
 ├── docs/
+│   ├── demo/
+│   │   └── agentic-rag-demo.webm
 │   ├── architecture.mmd
 │   └── architecture-flow.svg
 │
 ├── reports/
+│   ├── agent_evaluation_*.jsonl
 │   ├── week5_evaluation.json
 │   └── week5_evaluation.md
 │
@@ -1118,6 +1044,7 @@ enterprise-agentic-rag-system/
 │   ├── test_api.py
 │   ├── test_chunking.py
 │   ├── test_crag_graph.py
+│   ├── test_evaluate_week5.py
 │   ├── test_evaluation.py
 │   ├── test_guardrails.py
 │   ├── test_llm_client.py
@@ -1135,106 +1062,66 @@ enterprise-agentic-rag-system/
 └── README.md
 ```
 
-**Note:** The data directories are generated or populated locally. The `architecture-flow.svg` file is a legacy planned visualization; `architecture.mmd` is the current editable architecture source.
+**Note:** The data directories are generated or populated locally. The `architecture-flow.svg` file is a legacy visualization; `architecture.mmd` is the editable architecture source. Historical evaluation JSONL reports are retained as local research artifacts.
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
 
-## 🛠️ 13. Technology Stack & Development Roadmap
+## 🛠️ Technology Stack
 
-### Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Programming language | Python 3.11 |
-| Data processing | Pandas, NumPy, PyArrow |
-| NLP and embeddings | Sentence Transformers |
-| Embedding model | all-MiniLM-L6-v2 |
-| Vector database | ChromaDB |
-| Agent orchestration | LangGraph |
-| LLM inference | Groq |
-| Backend | FastAPI |
-| API server | Uvicorn |
-| Data validation | Pydantic |
-| Testing | Pytest |
-| HTTP testing | HTTPX |
-| Linting | Ruff |
-| Type checking | Mypy |
-| Architecture documentation | Mermaid |
-| Version control | Git and GitHub |
-
-### Development Roadmap
-
-| Week | Development Milestone | Status |
-|:---:|---|:---:|
-| **Week 1** | Research dataset collection and preprocessing | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
-| **Week 2** | Chunking, embeddings, and vector database | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
-| **Week 3** | Research tools and agent foundation | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
-| **Week 4** | LangGraph corrective RAG workflow | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
-| **Week 5** | FastAPI streaming and system evaluation | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
-| **Week 6** | Architecture, benchmarks, code quality, CLI demonstration, and production release | <img src="https://img.shields.io/badge/Completed-2EA44F?style=for-the-badge" alt="Completed"/> |
-
-### Week 6 Deliverables
-
-The final engineering stage focuses on:
-
-- PEP 8 and Ruff compliance.
-- Comprehensive type hints.
-- Public module, class, function, and method docstrings.
-- Architecture documentation.
-- Benchmark reporting.
-- Multi-turn CLI demonstration.
-- Recruiter-ready repository documentation.
-- Final project release preparation.
-
-Latest validation:
-
-```text
-Ruff lint:       Passed
-Ruff formatting: 42 files formatted
-Mypy:            No issues in 13 source files
-Pytest:          164 passed
-```
-
-**Week 6 engineering is complete:** The code-quality checks, architecture documentation, recruiter-ready README, evaluation reporting, and interactive CLI walkthrough have been delivered.
+| Category                   | Technologies           |
+| -------------------------- | ---------------------- |
+| Programming language       | Python 3.11            |
+| Data processing            | Pandas, NumPy, PyArrow |
+| NLP and embeddings         | Sentence Transformers  |
+| Embedding model            | all-MiniLM-L6-v2       |
+| Vector database            | ChromaDB               |
+| Agent orchestration        | LangGraph              |
+| LLM inference              | Groq                   |
+| Backend                    | FastAPI                |
+| API server                 | Uvicorn                |
+| Data validation            | Pydantic               |
+| Testing                    | Pytest                 |
+| HTTP testing               | HTTPX                  |
+| Linting                    | Ruff                   |
+| Type checking              | Mypy                   |
+| Architecture documentation | Mermaid                |
+| Version control            | Git and GitHub         |
+| Continuous integration     | GitHub Actions         |
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
+\<img src="[https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header](https://capsule-render.vercel.app/api?type=rect\&color=0:58A6FF,50:8957E5,100:22C55E\&height=3\&section=header)" width="100%" alt="Gradient section divider"/>
 
 ## 👨‍💻 Developer
 
-<div align="center">
+\<div align="center">
 
-<h3>Chaman Afzaal</h3>
+\<h3>Chaman Afzaal\</h3>
 
-<p>Software Engineering Graduate | Data Engineering & AI/ML Engineer</p>
+\<p>Software Engineering Graduate | Data Engineering & AI/ML\</p>
 
-<a href="https://github.com/Chaman4211">
-  <img src="https://img.shields.io/badge/GitHub-Chaman4211-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-</a>
+\<a href="[https://github.com/Chaman4211](https://github.com/Chaman4211)">   \<img src="[https://img.shields.io/badge/GitHub-Chaman4211-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Chaman4211-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub"/> \</a>
 
-<a href="https://github.com/Chaman4211/enterprise-agentic-rag-system">
-  <img src="https://img.shields.io/badge/Repository-Enterprise%20Agentic%20RAG-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Repository"/>
-</a>
+\<a href="[https://github.com/Chaman4211/enterprise-agentic-rag-system](https://github.com/Chaman4211/enterprise-agentic-rag-system)">   \<img src="[https://img.shields.io/badge/Repository-Enterprise%20Agentic%20RAG-2563EB?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/Repository-Enterprise%20Agentic%20RAG-2563EB?style=for-the-badge\&logo=github\&logoColor=white)" alt="Repository"/> \</a>
 
-<p>
-  Built as part of the <strong>Parallax Labs — Cohort 4, Track B: Autonomous Agentic Systems</strong> internship project.
-</p>
+\<p>   Developed as part of the \<strong>Parallax Labs — Cohort 4, AI/ML Engineer Internship, Track B: Autonomous Agentic Systems.\</strong> \</p>
 
-</div>
+\<p>   Focus areas: Python, agentic AI, retrieval systems, LangGraph, data processing, and backend engineering. \</p>
+
+\</div>
 
 ---
 
-<div align="center">
+\<div align="center">
 
-<p><strong>Enterprise Agentic RAG System</strong></p>
+\<p>\<strong>Enterprise Agentic RAG System\</strong>\</p>
 
-<p>Research retrieval • Corrective reasoning • Evidence-grounded generation</p>
+\<p>Research retrieval • Corrective reasoning • Evidence-grounded generation\</p>
 
-<sub>Designed and developed with Python, LangGraph, ChromaDB, and FastAPI.</sub>
+\<sub>Designed and developed with Python, LangGraph, ChromaDB, and FastAPI.\</sub>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED&height=150&section=footer&animation=fadeIn" width="100%" alt="Animated gradient footer"/>
+\<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED&height=150&section=footer&animation=fadeIn](https://capsule-render.vercel.app/api?type=waving\&color=0:0B1220,35:164E63,70:2563EB,100:7C3AED\&height=150\&section=footer\&animation=fadeIn)" width="100%" alt="Animated gradient footer"/>
 
-</div>
+\</div>

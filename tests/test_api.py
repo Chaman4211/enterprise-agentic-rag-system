@@ -114,3 +114,44 @@ async def test_stream_endpoint_emits_error_event(test_app):
     assert response.status_code == 200
     assert "event: error\n" in response.text
     assert "Invalid research question" in response.text
+
+
+@pytest.mark.asyncio
+async def test_lifespan_initializes_agent_once(monkeypatch):
+    import src.api as api
+
+    created_agents = []
+
+    def fake_agent_factory():
+        agent = FakeAgent()
+        created_agents.append(agent)
+        return agent
+
+    monkeypatch.setattr(api, "CorrectiveRAGAgent", fake_agent_factory)
+
+    application = create_app()
+
+    assert application.state.agent is None
+    assert created_agents == []
+
+    async with application.router.lifespan_context(application):
+        assert len(created_agents) == 1
+        assert application.state.agent is created_agents[0]
+
+    assert len(created_agents) == 1
+
+
+@pytest.mark.asyncio
+async def test_lifespan_preserves_injected_agent(monkeypatch):
+    import src.api as api
+
+    def unexpected_factory():
+        raise AssertionError("Injected agent should be preserved.")
+
+    monkeypatch.setattr(api, "CorrectiveRAGAgent", unexpected_factory)
+
+    injected_agent = FakeAgent()
+    application = create_app(agent=injected_agent)
+
+    async with application.router.lifespan_context(application):
+        assert application.state.agent is injected_agent

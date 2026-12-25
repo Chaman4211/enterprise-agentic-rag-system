@@ -192,34 +192,67 @@ def test_max_iterations_cannot_exceed_three():
         )
 
 
-def test_retrieval_failure_uses_bounded_fallback():
+def test_empty_retrieval_returns_insufficient_evidence_fallback():
+    tools = FakeTools([[]])
+    llm = FakeLLM([])
+    agent = CorrectiveRAGAgent(
+        llm=llm,
+        tools=tools,
+        max_iterations=1,
+    )
+
+    answer = agent.ask(
+        "How does LoRA work?",
+        thread_id="empty-retrieval",
+    )
+
+    assert answer == FALLBACK_ANSWER
+    assert len(tools.calls) == 1
+    assert llm.calls == []
+
+    state = agent.graph.get_state(
+        {"configurable": {"thread_id": "empty-retrieval"}}
+    ).values
+
+    assert state["iteration_count"] == 1
+    assert state["workflow_error"] == ""
+    assert state["retrieved_documents"] == []
+    assert any(item["node"] == "fallback" for item in state["tool_execution_logs"])
+    assert not any(item.get("error") for item in state["tool_execution_logs"])
+
+
+def test_retrieval_failure_returns_service_error_without_grading():
     class FailingTools:
+        def __init__(self):
+            self.calls = []
+
         def retrieve_papers(self, query, top_k=5):
+            self.calls.append(query)
             raise RuntimeError("Chroma unavailable")
 
     llm = FakeLLM([])
-    agent = CorrectiveRAGAgent(llm=llm, tools=FailingTools(), max_iterations=1)
+    tools = FailingTools()
+    agent = CorrectiveRAGAgent(llm=llm, tools=tools, max_iterations=3)
 
     answer = agent.ask("How does LoRA work?", thread_id="retrieval-failure")
 
-    assert answer == FALLBACK_ANSWER
+    assert "temporarily unavailable" in answer
+    assert answer != FALLBACK_ANSWER
+    assert len(tools.calls) == 1
+    assert llm.calls == []
+
     state = agent.graph.get_state(
         {"configurable": {"thread_id": "retrieval-failure"}}
     ).values
     assert state["iteration_count"] == 1
-    assert state["tool_execution_logs"][0]["error"] == "RuntimeError"
-
-
-def test_grading_failure_triggers_query_rewrite():
-    llm = FakeLLM(
-        [
-            RuntimeError("Groq unavailable"),
-            "LoRA low-rank adaptation parameter-efficient fine-tuning",
-            '{"relevant": true, "reason": "Relevant evidence."}',
-            "LoRA uses low-rank updates.",
-        ]
+    assert state["workflow_error"].startswith("retrieve: RuntimeError:")
+    assert any(
+        item["node"] == "retrieve" and item["error"] == "RuntimeError"
+        for item in state["tool_execution_logs"]
     )
 
+
+def test_grading_failure_returns_service_error_without_retrieval_retry():
     class RuntimeFailingLLM(FakeLLM):
         def complete(self, **kwargs):
             self.calls.append(kwargs)
@@ -228,24 +261,21 @@ def test_grading_failure_triggers_query_rewrite():
                 raise result
             return response(result)
 
-    llm = RuntimeFailingLLM(
-        [
-            RuntimeError("Groq unavailable"),
-            "LoRA low-rank adaptation parameter-efficient fine-tuning",
-            '{"relevant": true, "reason": "Relevant evidence."}',
-            "LoRA uses low-rank updates.",
-        ]
-    )
-    tools = FakeTools([[document(text="Initial passage.")], [document()]])
+    llm = RuntimeFailingLLM([RuntimeError("Groq unavailable")])
+    tools = FakeTools([[document(text="Initial passage.")]])
     agent = CorrectiveRAGAgent(llm=llm, tools=tools)
 
     answer = agent.ask("How does LoRA work?", thread_id="grading-failure")
 
-    assert answer == "LoRA uses low-rank updates."
-    assert len(tools.calls) == 2
+    assert "temporarily unavailable" in answer
+    assert answer != FALLBACK_ANSWER
+    assert len(tools.calls) == 1
+    assert len(llm.calls) == 1
+
     state = agent.graph.get_state(
         {"configurable": {"thread_id": "grading-failure"}}
     ).values
+    assert state["workflow_error"].startswith("grade_documents: RuntimeError:")
     grade_log = next(
         item
         for item in state["tool_execution_logs"]
@@ -254,7 +284,7 @@ def test_grading_failure_triggers_query_rewrite():
     assert grade_log["error"].startswith("RuntimeError: Groq unavailable")
 
 
-def test_rewrite_failure_uses_fallback_query():
+def test_rewrite_failure_returns_service_error_without_fallback_query():
     class RuntimeFailingLLM(FakeLLM):
         def complete(self, **kwargs):
             self.calls.append(kwargs)
@@ -267,25 +297,27 @@ def test_rewrite_failure_uses_fallback_query():
         [
             '{"relevant": false, "reason": "Unrelated."}',
             RuntimeError("Groq unavailable"),
-            '{"relevant": true, "reason": "Relevant evidence."}',
-            "LoRA uses low-rank updates.",
         ]
     )
-    tools = FakeTools([[document(text="Unrelated passage.")], [document()]])
+    tools = FakeTools([[document(text="Unrelated passage.")]])
     agent = CorrectiveRAGAgent(llm=llm, tools=tools)
 
     answer = agent.ask("How does LoRA work?", thread_id="rewrite-failure")
 
-    assert answer == "LoRA uses low-rank updates."
-    assert len(tools.calls) == 2
-    assert "related methods approaches research" in tools.calls[1]["query"]
+    assert "temporarily unavailable" in answer
+    assert answer != FALLBACK_ANSWER
+    assert len(tools.calls) == 1
+    assert len(llm.calls) == 2
+
     state = agent.graph.get_state(
         {"configurable": {"thread_id": "rewrite-failure"}}
     ).values
+    assert state["workflow_error"].startswith("rewrite_query: RuntimeError:")
     rewrite_log = next(
         item for item in state["tool_execution_logs"] if item["node"] == "rewrite_query"
     )
     assert rewrite_log["error"].startswith("RuntimeError: Groq unavailable")
+    assert tools.calls[0]["query"] == "How does LoRA work?"
 
 
 def test_generation_failure_is_recorded_as_internal_error():

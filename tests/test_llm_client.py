@@ -31,7 +31,7 @@ def make_client(outcomes, sleep_fn=lambda seconds: None):
     fake_client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
     llm = GroqLLMClient(
         client=fake_client,
-        primary_model="openai/gpt-oss-120b",
+        primary_model="qwen/qwen3.8-27b",
         fallback_model="openai/gpt-oss-20b",
         sleep_fn=sleep_fn,
     )
@@ -45,8 +45,8 @@ def test_primary_model_success_does_not_call_fallback():
     result = llm.complete([{"role": "user", "content": "Hello"}])
 
     assert result is expected
-    assert completions.models == ["openai/gpt-oss-120b"]
-    assert llm.last_model == "openai/gpt-oss-120b"
+    assert completions.models == ["qwen/qwen3.8-27b"]
+    assert llm.last_model == "qwen/qwen3.8-27b"
 
 
 def test_rate_limit_uses_fallback_model():
@@ -63,8 +63,8 @@ def test_rate_limit_uses_fallback_model():
 
     assert result is expected
     assert completions.models == [
-        "openai/gpt-oss-120b",
-        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
+        "qwen/qwen3.8-27b",
         "openai/gpt-oss-20b",
     ]
     assert llm.last_model == "openai/gpt-oss-20b"
@@ -84,7 +84,7 @@ def test_invalid_request_does_not_use_fallback():
     with pytest.raises(MockAPIError):
         llm.complete([{"role": "user", "content": "Hello"}])
 
-    assert completions.models == ["openai/gpt-oss-120b"]
+    assert completions.models == ["qwen/qwen3.8-27b"]
 
 
 def test_both_models_failing_raises_final_error():
@@ -101,8 +101,8 @@ def test_both_models_failing_raises_final_error():
 
     assert error.value.status_code == 503
     assert completions.models == [
-        "openai/gpt-oss-120b",
-        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
+        "qwen/qwen3.8-27b",
         "openai/gpt-oss-20b",
     ]
 
@@ -114,7 +114,7 @@ def test_duplicate_model_is_not_called_twice():
     llm.models = (llm.primary_model, llm.fallback_model)
 
     assert llm.complete([{"role": "user", "content": "Hello"}]) is expected
-    assert completions.models == ["openai/gpt-oss-120b"]
+    assert completions.models == ["qwen/qwen3.8-27b"]
 
 
 def test_request_timeout_uses_fallback_model():
@@ -123,7 +123,7 @@ def test_request_timeout_uses_fallback_model():
 
     assert llm.complete([{"role": "user", "content": "Hello"}]) is expected
     assert completions.models == [
-        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
         "openai/gpt-oss-20b",
     ]
 
@@ -136,7 +136,7 @@ def test_context_length_error_is_reported_for_agent_recovery():
     with pytest.raises(TokenBudgetExceededError, match="context budget"):
         llm.complete([{"role": "user", "content": "Hello"}])
 
-    assert completions.models == ["openai/gpt-oss-120b"]
+    assert completions.models == ["qwen/qwen3.8-27b"]
 
 
 def completion(content):
@@ -160,7 +160,7 @@ def test_empty_completion_uses_fallback_when_content_validation_enabled():
 
     assert result.choices[0].message.content == "Valid answer."
     assert completions.models == [
-        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
         "openai/gpt-oss-20b",
     ]
     assert llm.last_model == "openai/gpt-oss-20b"
@@ -182,7 +182,7 @@ def test_malformed_json_uses_fallback_when_json_validation_enabled():
 
     assert result.choices[0].message.content.startswith("{")
     assert completions.models == [
-        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
         "openai/gpt-oss-20b",
     ]
 
@@ -198,11 +198,12 @@ def test_validation_options_are_not_forwarded_to_groq_sdk():
         )
         is expected
     )
-    assert completions.models == ["openai/gpt-oss-120b"]
+    assert completions.models == ["qwen/qwen3.8-27b"]
 
 
 def test_gpt_oss_completion_disables_reasoning_output():
     llm, completions = make_client([completion("Valid answer.")])
+    llm.models = ("openai/gpt-oss-20b",)
 
     llm.complete([{"role": "user", "content": "Hello"}])
 
@@ -229,6 +230,7 @@ def test_gpt_oss_streaming_disables_reasoning_output():
         )
     ]
     llm, completions = make_client([iter(chunks)])
+    llm.models = ("openai/gpt-oss-20b",)
 
     result = list(llm.stream([{"role": "user", "content": "Hello"}]))
 
@@ -256,8 +258,8 @@ def test_rate_limit_wait_uses_retry_after_header():
     assert result.choices[0].message.content == "Recovered."
     assert waits == [3.5]
     assert completions.models == [
-        "openai/gpt-oss-120b",
-        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
+        "qwen/qwen3.8-27b",
     ]
 
 
@@ -293,8 +295,8 @@ def test_rate_limit_retries_stream_before_fallback():
     assert result == ["Recovered."]
     assert waits == [2.0]
     assert completions.models == [
-        "openai/gpt-oss-120b",
-        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
+        "qwen/qwen3.8-27b",
     ]
 
 
@@ -309,7 +311,7 @@ def test_non_rate_limit_error_does_not_sleep():
     assert llm.complete([{"role": "user", "content": "Hello"}]) is expected
     assert waits == []
     assert completions.models == [
-        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
         "openai/gpt-oss-20b",
     ]
 
@@ -331,7 +333,7 @@ def test_non_retryable_rate_limit_uses_fallback_immediately():
     assert result.choices[0].message.content == "Fallback answer."
     assert waits == []
     assert completions.models == [
-        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
         "openai/gpt-oss-20b",
     ]
 
@@ -357,7 +359,7 @@ def test_non_retryable_stream_rate_limit_uses_fallback_immediately():
     assert result == ["Fallback stream."]
     assert waits == []
     assert completions.models == [
-        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
         "openai/gpt-oss-20b",
     ]
 
@@ -372,11 +374,11 @@ def test_exhausted_primary_is_skipped_on_subsequent_calls():
     assert llm.complete([{"role": "user", "content": "First"}]) is first
     assert llm.complete([{"role": "user", "content": "Second"}]) is second
     assert completions.models == [
-        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
         "openai/gpt-oss-20b",
         "openai/gpt-oss-20b",
     ]
-    assert "openai/gpt-oss-120b" in llm.unavailable_models
+    assert "qwen/qwen3.8-27b" in llm.unavailable_models
 
 
 def test_exhausted_primary_is_skipped_for_later_streams():
@@ -392,7 +394,47 @@ def test_exhausted_primary_is_skipped_for_later_streams():
     assert list(llm.stream([{"role": "user", "content": "First"}])) == ["Fallback."]
     assert list(llm.stream([{"role": "user", "content": "Second"}])) == ["Fallback."]
     assert completions.models == [
-        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
         "openai/gpt-oss-20b",
         "openai/gpt-oss-20b",
     ]
+
+
+def test_daily_request_quota_exhaustion_uses_fallback_without_retry():
+    waits = []
+    error = MockAPIError(429)
+    error.args = ("Rate limit reached: requests per day (RPD) exhausted",)
+    expected = completion("Fallback answer.")
+    llm, completions = make_client([error, expected], sleep_fn=waits.append)
+
+    result = llm.complete([{"role": "user", "content": "Hello"}])
+
+    assert result.choices[0].message.content == "Fallback answer."
+    assert waits == []
+    assert completions.models == [
+        "qwen/qwen3.8-27b",
+        "openai/gpt-oss-20b",
+    ]
+    assert "qwen/qwen3.8-27b" in llm.unavailable_models
+
+
+def test_daily_request_quota_exhaustion_uses_stream_fallback_without_retry():
+    waits = []
+    error = MockAPIError(429)
+    error.args = ("Rate limit reached: requests per day (RPD) exhausted",)
+    chunks = [
+        SimpleNamespace(
+            choices=[SimpleNamespace(delta=SimpleNamespace(content="Fallback stream."))]
+        )
+    ]
+    llm, completions = make_client([error, iter(chunks)], sleep_fn=waits.append)
+
+    result = list(llm.stream([{"role": "user", "content": "Hello"}]))
+
+    assert result == ["Fallback stream."]
+    assert waits == []
+    assert completions.models == [
+        "qwen/qwen3.8-27b",
+        "openai/gpt-oss-20b",
+    ]
+    assert "qwen/qwen3.8-27b" in llm.unavailable_models

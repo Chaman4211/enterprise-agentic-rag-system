@@ -214,6 +214,7 @@ class GroqLLMClient:
                         )
                     if (
                         getattr(error, "status_code", None) == 429
+                        and not self._is_model_quota_exhausted(error)
                         and self._should_retry_rate_limit(error)
                         and rate_limit_attempts < self.rate_limit_retries
                     ):
@@ -316,6 +317,7 @@ class GroqLLMClient:
 
                     if (
                         getattr(error, "status_code", None) == 429
+                        and not self._is_model_quota_exhausted(error)
                         and self._should_retry_rate_limit(error)
                         and rate_limit_attempts < self.rate_limit_retries
                     ):

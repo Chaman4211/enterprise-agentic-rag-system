@@ -8,7 +8,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from src.crag_graph import CorrectiveRAGAgent
+from src.llm_client import GroqLLMClient
 from src.evaluation import (
+    evaluate_semantic_faithfulness,
     average_tool_execution_ms,
     citation_hallucination_rate,
     is_expected_guardrail_refusal,
@@ -20,7 +22,10 @@ DATASET = ROOT / "data/evaluation/week5_cases.json"
 REPORT_DIR = ROOT / "reports"
 
 
-def run_evaluation(limit: int | None = None) -> dict:
+def run_evaluation(
+    limit: int | None = None,
+    semantic_judge: bool = False,
+) -> dict:
     """Run configured Week 5 evaluation cases and collect metrics."""
     cases = json.loads(DATASET.read_text())
     if limit is not None:
@@ -28,6 +33,19 @@ def run_evaluation(limit: int | None = None) -> dict:
 
     retrieval_k = 3
     agent = CorrectiveRAGAgent(top_k=retrieval_k)
+    judge_client = GroqLLMClient() if semantic_judge else None
+
+    def judge_completion(messages: list[dict[str, str]]) -> object:
+        if judge_client is None:
+            raise RuntimeError("Semantic judge was not enabled.")
+        return judge_client.complete(
+            messages=messages,
+            temperature=0.0,
+            max_completion_tokens=1600,
+            validate_content=True,
+            validate_json=True,
+        )
+
     results = []
     all_tool_durations = []
 
@@ -60,6 +78,25 @@ def run_evaluation(limit: int | None = None) -> dict:
         )
         precision = retrieval_precision(documents, case["relevant_terms"])
         hallucination = citation_hallucination_rate(answer, documents)
+        semantic_result = None
+        semantic_status = "not_run"
+        semantic_error = None
+
+        if semantic_judge:
+            if error:
+                semantic_status = "skipped_request_error"
+            elif not answer.strip():
+                semantic_status = "skipped_empty_answer"
+            else:
+                try:
+                    semantic_result = evaluate_semantic_faithfulness(
+                        answer, documents, judge_completion
+                    )
+                    semantic_status = "scored"
+                except Exception as exception:  # noqa: BLE001
+                    semantic_status = "error"
+                    semantic_error = f"{type(exception).__name__}: {exception}"
+
         expected_refusal = is_expected_guardrail_refusal(
             case["expected_behavior"], error
         )
@@ -91,6 +128,27 @@ def run_evaluation(limit: int | None = None) -> dict:
                 ],
                 "precision_at_3": precision,
                 "citation_hallucination_rate": hallucination,
+                "semantic_faithfulness_status": semantic_status,
+                "semantic_faithfulness": (
+                    semantic_result["faithfulness"] if semantic_result else None
+                ),
+                "semantic_coverage": (
+                    semantic_result["coverage"] if semantic_result else None
+                ),
+                "semantic_claim_counts": (
+                    {
+                        "total": semantic_result["total_claims"],
+                        "supported": semantic_result["supported_claims"],
+                        "unsupported": semantic_result["unsupported_claims"],
+                        "uncertain": semantic_result["uncertain_claims"],
+                    }
+                    if semantic_result
+                    else None
+                ),
+                "semantic_claims": (
+                    semantic_result["claims"] if semantic_result else None
+                ),
+                "semantic_judge_error": semantic_error,
                 "tool_execution_average_ms": average_tool_execution_ms(logs),
                 "end_to_end_latency_ms": latency_ms,
             }
@@ -103,6 +161,23 @@ def run_evaluation(limit: int | None = None) -> dict:
         for result in results
         if result["precision_at_3"] is not None
     ]
+    semantically_scored = [
+        result
+        for result in results
+        if result["semantic_faithfulness_status"] == "scored"
+    ]
+    semantic_supported = sum(
+        result["semantic_claim_counts"]["supported"] for result in semantically_scored
+    )
+    semantic_unsupported = sum(
+        result["semantic_claim_counts"]["unsupported"] for result in semantically_scored
+    )
+    semantic_uncertain = sum(
+        result["semantic_claim_counts"]["uncertain"] for result in semantically_scored
+    )
+    semantic_total = semantic_supported + semantic_unsupported + semantic_uncertain
+    semantic_assessable = semantic_supported + semantic_unsupported
+
     report = {
         "generated_at": datetime.now(UTC).isoformat(),
         "total_cases": len(results),
@@ -150,6 +225,24 @@ def run_evaluation(limit: int | None = None) -> dict:
             "internal_failures": sum(
                 result["internal_failure_count"] for result in results
             ),
+            "semantic_judge_enabled": semantic_judge,
+            "semantic_judge_cases_scored": len(semantically_scored),
+            "semantic_judge_errors": sum(
+                result["semantic_faithfulness_status"] == "error" for result in results
+            ),
+            "semantic_supported_claims": semantic_supported,
+            "semantic_unsupported_claims": semantic_unsupported,
+            "semantic_uncertain_claims": semantic_uncertain,
+            "semantic_faithfulness": (
+                round(semantic_supported / semantic_assessable, 4)
+                if semantic_assessable
+                else None
+            ),
+            "semantic_coverage": (
+                round(semantic_assessable / semantic_total, 4)
+                if semantic_total
+                else None
+            ),
         },
         "methodology": {
             "retrieval_precision_at_3": (
@@ -180,6 +273,15 @@ def run_evaluation(limit: int | None = None) -> dict:
             "internal_failures": (
                 "Count of recovered or recorded node-level failures; normal evidence fallbacks are excluded."
             ),
+            "semantic_faithfulness": (
+                "Optional LLM-judge estimate: supported factual claims divided "
+                "by supported plus unsupported claims. Uncertain claims are "
+                "excluded from this ratio. This is an estimate, not ground truth."
+            ),
+            "semantic_coverage": (
+                "Share of judged claims classified as supported or unsupported; "
+                "uncertain claims are excluded from the numerator."
+            ),
         },
         "results": results,
     }
@@ -209,6 +311,15 @@ def run_evaluation(limit: int | None = None) -> dict:
         f"| Expected guardrail refusals | {metrics['expected_refusals']} |",
         f"| Degraded cases (recovered internal errors) | {metrics['degraded_cases']} |",
         f"| Internal node failures | {metrics['internal_failures']} |",
+        f"| Semantic judge enabled | {metrics['semantic_judge_enabled']} |",
+        f"| Semantic judge cases scored | {metrics['semantic_judge_cases_scored']} |",
+        f"| Semantic judge errors | {metrics['semantic_judge_errors']} |",
+        f"| Semantic faithfulness (LLM judge) | {metrics['semantic_faithfulness']} |",
+        f"| Semantic coverage | {metrics['semantic_coverage']} |",
+        f"| Supported / unsupported / uncertain claims | "
+        f"{metrics['semantic_supported_claims']} / "
+        f"{metrics['semantic_unsupported_claims']} / "
+        f"{metrics['semantic_uncertain_claims']} |",
         "",
         "## Category Counts",
         "",
@@ -228,11 +339,13 @@ def run_evaluation(limit: int | None = None) -> dict:
             "- End-to-end latency measures the complete request duration.",
             "- Failed cases are uncaught request errors; degraded cases completed after one or more recovered internal node failures.",
             "- Internal failure counts represent node-level errors, not unique cases. A normal insufficient-evidence fallback is not an internal failure.",
+            "- Semantic faithfulness is an optional LLM-judge estimate, not ground truth. It is separate from the citation-ID hallucination proxy.",
+            "- Semantic judge errors and skipped cases are reported separately; they do not count as RAG request failures.",
             "",
             "## Individual Results",
             "",
-            "| Case | Category | Retrieved | Precision@3 | Latency (ms) | Internal failures | Error |",
-            "|---|---|---:|---:|---:|---:|---|",
+            "| Case | Category | Retrieved | Precision@3 | Semantic faithfulness | Judge status | Latency (ms) | Internal failures | Error |",
+            "|---|---|---:|---:|---:|---|---:|---:|---|",
         ]
     )
     for result in results:
@@ -241,6 +354,8 @@ def run_evaluation(limit: int | None = None) -> dict:
             f"| {result['id']} | {result['category']} | "
             f"{result['retrieved_count']} | "
             f"{precision if precision is not None else 'N/A'} | "
+            f"{result['semantic_faithfulness'] if result['semantic_faithfulness'] is not None else 'N/A'} | "
+            f"{result['semantic_faithfulness_status']} | "
             f"{result['end_to_end_latency_ms']} | "
             f"{result['internal_failure_count']} | "
             f"{result['error'] or 'None'} |"
@@ -256,5 +371,13 @@ def run_evaluation(limit: int | None = None) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument(
+        "--semantic-judge",
+        action="store_true",
+        help=(
+            "Enable additional Groq LLM calls to judge semantic faithfulness. "
+            "This consumes API quota."
+        ),
+    )
     args = parser.parse_args()
-    run_evaluation(args.limit)
+    run_evaluation(args.limit, semantic_judge=args.semantic_judge)
