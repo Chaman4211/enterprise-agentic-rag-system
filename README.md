@@ -127,17 +127,11 @@ The following recording demonstrates the interactive research assistant running 
 
 <p align="center"><strong>Enterprise Agentic RAG — Interactive CLI Demo</strong></p>
 
-<div align="center">
-  <video controls preload="metadata" width="100%">
-    <source src="https://raw.githubusercontent.com/Chaman4211/enterprise-agentic-rag-system/main/docs/demo/agentic-rag-demo.webm" type="video/webm">
-    Your browser does not support embedded WebM playback.
-    <a href="https://github.com/Chaman4211/enterprise-agentic-rag-system/blob/main/docs/demo/agentic-rag-demo.webm">Open or download the full demo recording</a>.
-  </video>
-</div>
+https://github.com/user-attachments/assets/7da52f0b-0642-4d10-a0ee-5c415b6c42e8
 
 <p align="center">
   <a href="https://github.com/Chaman4211/enterprise-agentic-rag-system/blob/main/docs/demo/agentic-rag-demo.webm">
-    <img src="https://img.shields.io/badge/Watch-Full%20Demo-2563EB?style=for-the-badge&logo=webm&logoColor=white" alt="Watch or download full demo"/>
+    <img src="https://img.shields.io/badge/Download-Full%20Demo-2563EB?style=for-the-badge&logo=webm&logoColor=white" alt="Download full demo recording"/>
   </a>
 </p>
 
@@ -148,14 +142,6 @@ The demonstration illustrates:
 3. Grading retrieved evidence.
 4. Generating a response from retrieved context.
 5. Displaying the final answer and available citations.
-
-The CLI also exposes workflow status and execution diagnostics, making the agent's behavior easier to inspect.
-
-**Note:** Live LLM inference requires a valid Groq API key and is subject to provider availability and rate limits.
-
----
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:58A6FF,50:8957E5,100:22C55E&height=3&section=header" width="100%" alt="Gradient section divider"/>
 
 ## 📊 Research Dataset & Processing
 
