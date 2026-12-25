@@ -7,7 +7,7 @@ DEFAULT_CHUNK_SIZE = 220
 DEFAULT_CHUNK_OVERLAP = 40
 
 
-def extract_paper_title(text: str) -> str | None:
+def _extract_markdown_paper_title(text: str) -> str | None:
     """Extract a clearly marked Markdown title near the start of raw text."""
     if not isinstance(text, str) or not text.strip():
         return None
@@ -16,31 +16,59 @@ def extract_paper_title(text: str) -> str | None:
     limit = min(len(lines), 15)
 
     for index, line in enumerate(lines[:limit]):
+        heading_match = re.match(r"^(#{1,6})\s+(.+)$", line)
+
         if line == "#":
             if index + 1 >= limit:
                 return None
-
             title_parts = [lines[index + 1]]
+            heading_level = 1
             next_index = index + 2
-        elif line.startswith("# "):
-            title_parts = [line[2:].strip()]
+        elif heading_match:
+            heading_level = len(heading_match.group(1))
+            heading_text = heading_match.group(2).strip()
+
+            numbered_title = re.match(
+                r"^0(?:\.\d+)+\s+(.+)$",
+                heading_text,
+            )
+            if numbered_title:
+                heading_text = numbered_title.group(1).strip()
+            elif re.match(r"^\d{1,2}(?:\.\d+)*\s+", heading_text):
+                continue
+
+            title_parts = [heading_text]
             next_index = index + 1
         else:
             continue
 
-        if _looks_like_publication_metadata(title_parts[0]) and next_index < limit:
+        if _looks_like_publication_metadata(title_parts[0]):
+            if next_index >= limit:
+                continue
             title_parts = [lines[next_index]]
             next_index += 1
 
         while next_index < limit:
             continuation = lines[next_index]
+            continuation_match = re.match(
+                r"^(#{1,6})\s+(.+)$",
+                continuation,
+            )
 
-            if continuation.startswith("# "):
-                title_parts.append(continuation[2:].strip())
+            if continuation_match:
+                if len(continuation_match.group(1)) != heading_level:
+                    break
+                continuation_text = continuation_match.group(2).strip()
+                if re.match(r"^\d+(?:\.\d+)*\s+", continuation_text):
+                    break
+                title_parts.append(continuation_text)
                 next_index += 1
                 continue
 
             if _is_footnoted_author_line(continuation):
+                break
+
+            if _is_contextual_author_boundary(lines, next_index):
                 break
 
             if _contains_email_address(continuation) or _looks_like_author_line(
@@ -72,9 +100,198 @@ def extract_paper_title(text: str) -> str | None:
 
         title = " ".join(part for part in title_parts if part)
         title = _clean_title(title)
-        return title if _is_valid_title(title) else None
+        if _is_valid_title(title):
+            return title
 
     return None
+
+
+def extract_paper_title(text: str) -> str | None:
+    """Extract a paper title from Markdown or a plain-text opening block."""
+    if not isinstance(text, str) or not text.strip():
+        return None
+
+    title = _extract_markdown_paper_title(text)
+    if title:
+        return title
+
+    return _extract_plain_text_paper_title(text)
+
+
+def _extract_plain_text_paper_title(text: str) -> str | None:
+    """Extract a title from a recognizable plain-text document header."""
+    lines = text.splitlines()
+    start = 0
+    skipped_report_identifier = False
+
+    while start < len(lines):
+        line = lines[start].strip()
+        if not line:
+            start += 1
+            continue
+        if _looks_like_report_identifier(line):
+            skipped_report_identifier = True
+            start += 1
+            continue
+        break
+
+    if start >= len(lines):
+        return None
+
+    first_line = lines[start].strip()
+    if first_line.startswith("#") or first_line.startswith("§"):
+        return None
+
+    title_parts: list[str] = []
+    stopped_at_blank = False
+    numbered_author_boundary = False
+    inline_presentation_note = False
+
+    for line_index in range(start, len(lines)):
+        line = lines[line_index].strip()
+
+        if not line:
+            stopped_at_blank = True
+            break
+
+        if _is_plain_text_author_boundary(line) or _is_contextual_author_boundary(
+            lines, line_index
+        ):
+            numbered_author_boundary = _is_numbered_author_line(line)
+            break
+
+        if re.search(
+            r"111\s*(?:Talk given|Presented at|Contribution to)\b",
+            line,
+            re.IGNORECASE,
+        ):
+            title_parts.append(_clean_plain_text_title_line(line))
+            inline_presentation_note = True
+            break
+
+        title_parts.append(line)
+
+    if not title_parts:
+        return None
+
+    has_structural_evidence = (
+        skipped_report_identifier
+        or len(title_parts) > 1
+        or stopped_at_blank
+        or numbered_author_boundary
+        or inline_presentation_note
+    )
+    if not has_structural_evidence:
+        return None
+
+    title = _clean_title(" ".join(title_parts))
+    return title if _is_valid_title(title) else None
+
+
+def _looks_like_report_identifier(line: str) -> bool:
+    """Identify report codes, dates, and institutional document identifiers."""
+    value = re.sub(r"[‐‑‒–—−]", "-", line.strip())
+
+    patterns = (
+        r"[A-Z]{2,}(?:-[A-Z0-9]+)+",
+        r"[A-Z]{2,}-[A-Z]{2,}\s+\d+(?:\s+[A-Z][a-z]+\s+\d{4})?",
+        r"[A-Z]{2,}/\d{2,4}/\d+",
+        r"[A-Z]{2,}\d{2,4}-\d+",
+        r"[A-Z]{2,}\s+\d{2,4}-\d+",
+        r"[A-Z]{2,}\s+\d{2,4}\s+\d+",
+        r"\d{4}\.\d{4,5}(?:\s+\[[a-z-]+\])?",
+        r"\d{1,2}[/-]\d{1,2}[/-]\d{2,4}",
+        r"\d{4}-\d{2,4}",
+        r"\d{4}-\d{2}-\d{2}",
+        r"\d{1,2}\.\d{2}\.\d{4}",
+    )
+
+    return any(re.fullmatch(pattern, value) for pattern in patterns)
+
+
+def _is_plain_text_author_boundary(line: str) -> bool:
+    """Identify author names, affiliations, and section headings."""
+    heading = re.sub(r"^#+\s*", "", line).strip().casefold()
+
+    if heading in {"abstract", "abstract:", "introduction", "1 introduction"}:
+        return True
+
+    lowered = line.casefold()
+    if lowered.startswith(("file:", "abstract:", "dedicated to ")):
+        return True
+
+    if "e-mail address" in lowered or "email address" in lowered:
+        return True
+
+    if _contains_email_address(line):
+        return True
+
+    if _looks_like_author_line(line) or _is_numbered_author_line(line):
+        return True
+
+    return _looks_like_publication_metadata(line)
+
+
+def _is_contextual_author_boundary(lines: list[str], index: int) -> bool:
+    """Recognize a two-part author name when followed by affiliation evidence."""
+    line = lines[index].strip()
+    name_token = r"[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ'’.-]+"
+
+    if not re.fullmatch(rf"{name_token}\s+{name_token}", line):
+        return False
+
+    next_index = index + 1
+    if next_index >= len(lines):
+        return False
+
+    following_line = lines[next_index].strip()
+    if not following_line:
+        return False
+
+    return (
+        _contains_email_address(following_line)
+        or _looks_like_author_line(following_line)
+        or _is_numbered_author_line(following_line)
+    )
+
+
+def _is_numbered_author_line(line: str) -> bool:
+    """Recognize author names followed by arXiv-style numbered footnotes."""
+    match = re.match(r"^(.*?)111(.*)$", line)
+    if not match:
+        return False
+
+    name = match.group(1).strip()
+    suffix = match.group(2).strip().casefold()
+    tokens = name.split()
+
+    if not 2 <= len(tokens) <= 4:
+        return False
+
+    for token in tokens:
+        cleaned = token.strip(".,'’")
+        if not cleaned or not cleaned[0].isupper():
+            return False
+
+    author_suffixes = (
+        "supported",
+        "partially",
+        "corresponding author",
+        "and ",
+    )
+    return any(suffix.startswith(value) for value in author_suffixes)
+
+
+def _clean_plain_text_title_line(line: str) -> str:
+    """Remove inline presentation notes and LaTeX title footnote markers."""
+    line = re.sub(
+        r"111\s*(?=(?:Talk given|Presented at|Contribution to)\b).*$",
+        "",
+        line,
+        flags=re.IGNORECASE,
+    )
+    line = re.split(r"\\star", line, maxsplit=1)[0]
+    return line.strip()
 
 
 def _has_title_footnote_marker(text: str) -> bool:
@@ -172,22 +389,7 @@ def _looks_like_author_line(text: str) -> bool:
         )
 
     # Names written with space-separated initials, e.g. D J Aldous.
-    if re.match(r"^(?:[A-Z]\s+){1,2}[A-Z][a-z]", text):
-        return True
-
-    # Two-part personal names, e.g. Michael Efroimsky.
-    if re.fullmatch(
-        rf"{name_token}\s+{name_token}",
-        text.strip(),
-    ):
-        return True
-
-    # LaTeX-formatted author names with institution superscripts.
-    return bool(
-        "$" in text
-        and re.search(r"\band\b", text)
-        and re.search(r"\$.*\$.*\$.*\$", text)
-    )
+    return bool(re.match(r"^(?:[A-Z]\s+){1,2}[A-Z][a-z]", text))
 
 
 def _looks_like_publication_metadata(text: str) -> bool:
@@ -224,11 +426,28 @@ def _contains_email_address(text: str) -> bool:
 
 
 def _is_valid_title(title: str) -> bool:
+    """Reject obvious metadata and formatting residue without over-filtering."""
     if not title or len(title) > 300:
         return False
 
-    normalized = title.strip().casefold().rstrip(".:")
-    if normalized in {"abstract", "contents", "introduction"}:
+    normalized = title.strip().casefold().rstrip(".:").strip()
+
+    if normalized in {
+        "abstract",
+        "contents",
+        "introduction",
+        "0pt",
+        "figuret",
+    }:
+        return False
+
+    if re.fullmatch(r"\d+(?:\.\d+)*", normalized):
+        return False
+
+    if re.fullmatch(r"\d{1,2}[./-]\d{1,2}[./-]\d{2,4}", normalized):
+        return False
+
+    if re.fullmatch(r"[\W_]+", normalized):
         return False
 
     invalid_markers = (
@@ -237,10 +456,18 @@ def _is_valid_title(title: str) -> bool:
         "usepackage",
     )
 
-    if any(marker in title.casefold() for marker in invalid_markers):
+    if any(marker in normalized for marker in invalid_markers):
         return False
 
     return not _contains_email_address(title) and not title.startswith("\\")
+
+
+def resolve_paper_title(text: str, existing_title: Any = None) -> str | None:
+    """Prefer an existing corpus title and extract one only as a fallback."""
+    if isinstance(existing_title, str) and existing_title.strip():
+        return existing_title.strip()
+
+    return extract_paper_title(text)
 
 
 def prepare_embedding_text(text: str, title: str | None = None) -> str:

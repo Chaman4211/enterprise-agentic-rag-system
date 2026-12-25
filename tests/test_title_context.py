@@ -1,4 +1,8 @@
-from src.chunking import extract_paper_title, prepare_embedding_text
+from src.chunking import (
+    extract_paper_title,
+    prepare_embedding_text,
+    resolve_paper_title,
+)
 
 
 def test_extract_title_with_author_separator():
@@ -328,3 +332,236 @@ def test_111th_inside_title_is_preserved():
 
 def test_title_ending_in_111_is_preserved():
     assert extract_paper_title("# A Study of 111") == "A Study of 111"
+
+
+def test_extract_title_from_plain_text_arxiv_headers():
+    cases = [
+        (
+            """Gauss–Berezin integral operators,
+spinors over orthosymplectic supergroups,
+and Lagrangian super-Grassmannians
+
+Yuri A. Neretin111Supported by research funding""",
+            "Gauss–Berezin integral operators, spinors over orthosymplectic supergroups, and Lagrangian super-Grassmannians",
+        ),
+        (
+            """DAMTP-2007-77
+
+Epsilon Expansion for Multicritical Fixed Points
+and Exact Renormalisation Group Equations
+
+J. O’Dwyer111 and H. Osborn222""",
+            "Epsilon Expansion for Multicritical Fixed Points and Exact Renormalisation Group Equations",
+        ),
+        (
+            """On harmonic quasiconformal quasi-isometries
+
+M. Mateljević and M. Vuorinen
+
+FILE: main.tex, printed on:""",
+            "On harmonic quasiconformal quasi-isometries",
+        ),
+        (
+            """Balanced Metrics and Noncommutative Kähler Geometry
+
+Balanced Metrics
+and Noncommutative Kähler Geometry\\star\\star
+Sergio LUKIĆ""",
+            "Balanced Metrics and Noncommutative Kähler Geometry",
+        ),
+        (
+            """Dynamical symmetry breaking of lambda and vee-type three-level systems on
+quantization of the field modes
+Mihir Ranjan Nath111 and Surajit Sen222
+###### Abstract""",
+            "Dynamical symmetry breaking of lambda and vee-type three-level systems on quantization of the field modes",
+        ),
+        (
+            """On the local time of the asymmetric Bernoulli walk
+
+Dedicated to Professor Sándor Csörgő on his sixtieth birthday""",
+            "On the local time of the asymmetric Bernoulli walk",
+        ),
+        (
+            """TRANSIENT NEAREST NEIGHBOR RANDOM WALK
+AND BESSEL PROCESS
+
+Endre Csáki111Research supported by a grant""",
+            "TRANSIENT NEAREST NEIGHBOR RANDOM WALK AND BESSEL PROCESS",
+        ),
+        (
+            """Could dark matter or neutrinos discriminate between the enantiomers of a
+chiral molecule?
+Pedro Bargueño
+Instituto de Matemáticas y Física Fundamental, CSIC""",
+            "Could dark matter or neutrinos discriminate between the enantiomers of a chiral molecule?",
+        ),
+        (
+            """Towards A Realistic Grand Gauge-Higgs Unification Scenario111 Talk given at
+International Workshop on Physics
+Nobuhito Maru""",
+            "Towards A Realistic Grand Gauge-Higgs Unification Scenario",
+        ),
+        (
+            """Development of bakelite based Resistive Plate Chambers
+
+S. Biswasa, S. Bhattacharyab, S. Boseb
+Abstract""",
+            "Development of bakelite based Resistive Plate Chambers",
+        ),
+        (
+            """OU-HET 599 February 2008
+
+Fiber Bundles and Matrix Models
+Takaaki Ishii*** e-mail address""",
+            "Fiber Bundles and Matrix Models",
+        ),
+    ]
+
+    for raw_text, expected in cases:
+        assert extract_paper_title(raw_text) == expected
+
+
+def test_plain_text_math_title_with_and_is_not_misidentified_as_author():
+    text = """New constraints on $H_{0}$ and $\\Omega_{m}$ from SZE/X-RAY data and Baryon
+Acoustic Oscillations
+
+R. F. L. HOLANDA111holanda@astro.iag.usp.br, J. V. CUNHA222cunhajv@astro.iag.usp.br"""
+
+    assert (
+        extract_paper_title(text)
+        == "New constraints on $H_{0}$ and $\\Omega_{m}$ from "
+        "SZE/X-RAY data and Baryon Acoustic Oscillations"
+    )
+
+
+def test_plain_text_introduction_without_title_is_not_extracted():
+    text = "\n\n§ INTRODUCTION\nOne of the most fascinating puzzles"
+    assert extract_paper_title(text) is None
+
+
+def test_plain_text_title_preserves_legitimate_111():
+    assert (
+        extract_paper_title("111 Years of Scientific Discovery\n\nAuthor Name")
+        == "111 Years of Scientific Discovery"
+    )
+
+
+def test_resolve_title_preserves_existing_corpus_title():
+    existing = "A reliable title from the processed corpus"
+    extracted_text = "# A different title\\nAuthor Name\\n"
+
+    assert resolve_paper_title(extracted_text, existing) == existing
+    assert resolve_paper_title(extracted_text, "  Existing Title  ") == "Existing Title"
+
+
+def test_resolve_title_extracts_when_existing_title_is_missing():
+    text = "# Extracted Research Title\nAuthor Name\n"
+
+    assert resolve_paper_title(text, None) == "Extracted Research Title"
+
+
+def test_resolve_title_extracts_when_existing_title_is_blank():
+    text = "# Extracted Research Title\nAuthor Name\n"
+
+    assert resolve_paper_title(text, "   ") == "Extracted Research Title"
+
+
+def test_extract_numbered_markdown_title():
+    from src.chunking import extract_paper_title
+
+    text = """## 0.1 The Enigma of the Mass.
+
+We investigate the problem in this paper.
+"""
+    assert extract_paper_title(text) == "The Enigma of the Mass."
+
+
+def test_extract_deeply_numbered_markdown_title():
+    from src.chunking import extract_paper_title
+
+    text = """## 0.0.1 Fundamentals and Applications of Isotope Effect in Modern Technology.
+
+This paper discusses isotope effects.
+"""
+    assert (
+        extract_paper_title(text)
+        == "Fundamentals and Applications of Isotope Effect in Modern Technology."
+    )
+
+
+def test_numbered_section_heading_is_not_used_as_title():
+    from src.chunking import extract_paper_title
+
+    text = """## 1 Isotope dependence of band-gap energy.
+
+## 1.1 Experimental results
+
+The paper begins here.
+"""
+    assert extract_paper_title(text) is None
+
+
+def test_report_identifier_formats_are_recognized():
+    from src.chunking import _looks_like_report_identifier
+
+    identifiers = (
+        "KU-TP 041",
+        "IPPP/11/35",
+        "DESY 11-191",
+        "TTP12-042",
+        "DPF2013-148",
+        "UT–13–34",
+        "2011-204",
+        "21-11-2010",
+    )
+
+    assert all(_looks_like_report_identifier(value) for value in identifiers)
+
+
+def test_arxiv_identifier_is_recognized():
+    from src.chunking import _looks_like_report_identifier
+
+    assert _looks_like_report_identifier("0804.1156 [hep-th]")
+
+
+def test_clear_title_noise_is_rejected():
+    from src.chunking import _is_valid_title
+
+    invalid_titles = (
+        "∎",
+        "—",
+        "1",
+        "0pt",
+        "figuret",
+        "21-11-2010",
+    )
+
+    assert all(not _is_valid_title(value) for value in invalid_titles)
+
+
+def test_legitimate_scientific_title_is_preserved():
+    from src.chunking import _is_valid_title
+
+    titles = (
+        "A de Bruijn - Erdős theorem and metric spaces",
+        "The Lumer-Phillips Theorem For Two–parameter C0-semigroups",
+        "Singular Bott-Chern Classes and the Arithmetic Grothendieck "
+        "Riemann Roch Theorem for Closed Immersions",
+    )
+
+    assert all(_is_valid_title(value) for value in titles)
+
+
+def test_report_identifier_before_plain_text_title():
+    from src.chunking import extract_paper_title
+
+    text = """KU-TP 041
+Epsilon Expansion for Multicritical Fixed Points
+
+Abstract
+We study multicritical fixed points.
+"""
+    assert extract_paper_title(text) == (
+        "Epsilon Expansion for Multicritical Fixed Points"
+    )

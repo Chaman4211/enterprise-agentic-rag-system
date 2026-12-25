@@ -162,3 +162,99 @@ def test_citation_hallucination_rate_ignores_numeric_references_only():
         )
         == 0.0
     )
+
+
+def test_semantic_faithfulness_scores_claims_and_uncertainty():
+    from src.evaluation import score_semantic_faithfulness
+
+    result = score_semantic_faithfulness(
+        {
+            "claims": [
+                {"claim": "A", "verdict": "supported", "evidence": "Evidence A"},
+                {"claim": "B", "verdict": "unsupported", "evidence": "No support"},
+                {"claim": "C", "verdict": "uncertain", "evidence": "Ambiguous"},
+                {"claim": "D", "verdict": "supported", "evidence": "Evidence D"},
+            ]
+        }
+    )
+
+    assert result["total_claims"] == 4
+    assert result["supported_claims"] == 2
+    assert result["unsupported_claims"] == 1
+    assert result["uncertain_claims"] == 1
+    assert result["faithfulness"] == 0.6667
+    assert result["coverage"] == 0.75
+
+
+def test_semantic_faithfulness_returns_none_when_no_claims_exist():
+    from src.evaluation import score_semantic_faithfulness
+
+    result = score_semantic_faithfulness({"claims": []})
+
+    assert result["total_claims"] == 0
+    assert result["faithfulness"] is None
+    assert result["coverage"] is None
+
+
+def test_semantic_faithfulness_rejects_invalid_verdict():
+    import pytest
+
+    from src.evaluation import score_semantic_faithfulness
+
+    with pytest.raises(ValueError, match="invalid verdict"):
+        score_semantic_faithfulness(
+            {"claims": [{"claim": "A", "verdict": "maybe", "evidence": ""}]}
+        )
+
+
+def test_semantic_faithfulness_rejects_malformed_claim_schema():
+    import pytest
+
+    from src.evaluation import score_semantic_faithfulness
+
+    with pytest.raises(ValueError, match="invalid claim"):
+        score_semantic_faithfulness(
+            {"claims": [{"claim": "", "verdict": "supported", "evidence": "Text"}]}
+        )
+
+
+def test_semantic_faithfulness_uses_injected_judge():
+    from src.evaluation import evaluate_semantic_faithfulness
+
+    captured = {}
+
+    def fake_judge(messages):
+        captured["messages"] = messages
+        return (
+            '{"claims":[{"claim":"The paper uses transformers.",'
+            '"verdict":"supported","evidence":"The retrieved text describes transformers."}]}'
+        )
+
+    result = evaluate_semantic_faithfulness(
+        "The paper uses transformers.",
+        [{"id": "chunk-1", "text": "The paper describes transformer models."}],
+        fake_judge,
+    )
+
+    assert result["faithfulness"] == 1.0
+    assert result["coverage"] == 1.0
+    assert captured["messages"][0]["role"] == "system"
+    assert "chunk-1" in captured["messages"][1]["content"]
+
+
+def test_semantic_faithfulness_rejects_malformed_judge_json():
+    import pytest
+
+    from src.evaluation import evaluate_semantic_faithfulness
+
+    with pytest.raises(ValueError, match="malformed JSON"):
+        evaluate_semantic_faithfulness("An answer.", [], lambda messages: "not json")
+
+
+def test_semantic_faithfulness_rejects_missing_claims_list():
+    import pytest
+
+    from src.evaluation import score_semantic_faithfulness
+
+    with pytest.raises(ValueError, match="claims list"):
+        score_semantic_faithfulness({"result": "supported"})

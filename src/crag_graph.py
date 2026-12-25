@@ -27,6 +27,11 @@ FALLBACK_ANSWER = (
     "technical terms, or consult additional research sources."
 )
 
+WORKFLOW_ERROR_ANSWER = (
+    "I could not complete the research workflow because a service was temporarily "
+    "unavailable. Please try again shortly."
+)
+
 
 class AgentState(TypedDict, total=False):
     """Shared state persisted between turns in a conversation."""
@@ -41,6 +46,7 @@ class AgentState(TypedDict, total=False):
     relevance_reason: str
     answer: str
     stream_tokens: bool
+    workflow_error: str
 
 
 def _message_content(response: Any) -> str:
@@ -127,6 +133,7 @@ class CorrectiveRAGAgent:
         )
 
         retrieval_error = None
+        workflow_error = ""
 
         try:
             result = self.tools.retrieve_papers(query, top_k=self.top_k)
@@ -138,6 +145,7 @@ class CorrectiveRAGAgent:
             logger.exception("Paper retrieval failed")
             documents = []
             retrieval_error = type(error).__name__
+            workflow_error = f"retrieve: {type(error).__name__}: {str(error)[:300]}"
 
         logger.info(
             "Retrieval cycle %s returned %s documents",
@@ -160,6 +168,7 @@ class CorrectiveRAGAgent:
             "iteration_count": iteration,
             "documents_relevant": False,
             "relevance_reason": "",
+            "workflow_error": workflow_error,
             "tool_execution_logs": [log_entry],
         }
 
@@ -171,6 +180,7 @@ class CorrectiveRAGAgent:
         )
 
         grade_error = None
+        workflow_error = ""
         if not documents:
             relevant = False
             reason = "No documents were retrieved."
@@ -216,6 +226,9 @@ class CorrectiveRAGAgent:
                 relevant = False
                 reason = f"The relevance grader failed ({type(error).__name__})."
                 grade_error = f"{type(error).__name__}: {str(error)[:300]}"
+                workflow_error = (
+                    f"grade_documents: {type(error).__name__}: {str(error)[:300]}"
+                )
 
         grade_log = {
             "node": "grade_documents",
@@ -230,6 +243,7 @@ class CorrectiveRAGAgent:
         return {
             "documents_relevant": relevant,
             "relevance_reason": reason,
+            "workflow_error": workflow_error,
             "tool_execution_logs": [grade_log],
         }
 
@@ -248,6 +262,8 @@ class CorrectiveRAGAgent:
         )
 
         rewrite_error = None
+        workflow_error = ""
+        rewritten = state["current_query"]
         try:
             rewritten = (
                 self._complete(
@@ -274,7 +290,9 @@ class CorrectiveRAGAgent:
         except Exception as error:
             logger.exception("Query rewriting failed")
             rewrite_error = f"{type(error).__name__}: {str(error)[:300]}"
-            rewritten = f"{state['original_query']} related methods approaches research"
+            workflow_error = (
+                f"rewrite_query: {type(error).__name__}: {str(error)[:300]}"
+            )
 
         rewrite_log = {
             "node": "rewrite_query",
@@ -288,6 +306,7 @@ class CorrectiveRAGAgent:
 
         return {
             "current_query": rewritten,
+            "workflow_error": workflow_error,
             "tool_execution_logs": [rewrite_log],
         }
 
@@ -389,7 +408,36 @@ class CorrectiveRAGAgent:
             ],
         }
 
+    def _workflow_error_node(self, state: AgentState) -> dict[str, Any]:
+        """Return a safe response when a required workflow service fails."""
+        _emit_stream_event(
+            {
+                "type": "status",
+                "message": "A research service is temporarily unavailable.",
+            }
+        )
+        return {
+            "answer": WORKFLOW_ERROR_ANSWER,
+            "messages": [{"role": "assistant", "content": WORKFLOW_ERROR_ANSWER}],
+            "tool_execution_logs": [
+                {
+                    "node": "workflow_error",
+                    "iteration": state.get("iteration_count", 0),
+                    "error": state.get("workflow_error", "Unknown workflow error"),
+                }
+            ],
+        }
+
+    def _route_after_retrieve(self, state: AgentState) -> str:
+        return "workflow_error" if state.get("workflow_error") else "grade_documents"
+
+    def _route_after_rewrite(self, state: AgentState) -> str:
+        return "workflow_error" if state.get("workflow_error") else "retrieve"
+
     def _route_after_grade(self, state: AgentState) -> str:
+        if state.get("workflow_error"):
+            return "workflow_error"
+
         if state.get("documents_relevant", False):
             return "generate"
 
@@ -406,9 +454,17 @@ class CorrectiveRAGAgent:
         workflow.add_node("rewrite_query", self._rewrite_query_node)
         workflow.add_node("generate", self._generate_node)
         workflow.add_node("fallback", self._fallback_node)
+        workflow.add_node("workflow_error", self._workflow_error_node)
 
         workflow.add_edge(START, "retrieve")
-        workflow.add_edge("retrieve", "grade_documents")
+        workflow.add_conditional_edges(
+            "retrieve",
+            self._route_after_retrieve,
+            {
+                "grade_documents": "grade_documents",
+                "workflow_error": "workflow_error",
+            },
+        )
 
         workflow.add_conditional_edges(
             "grade_documents",
@@ -417,12 +473,21 @@ class CorrectiveRAGAgent:
                 "generate": "generate",
                 "rewrite_query": "rewrite_query",
                 "fallback": "fallback",
+                "workflow_error": "workflow_error",
             },
         )
 
-        workflow.add_edge("rewrite_query", "retrieve")
+        workflow.add_conditional_edges(
+            "rewrite_query",
+            self._route_after_rewrite,
+            {
+                "retrieve": "retrieve",
+                "workflow_error": "workflow_error",
+            },
+        )
         workflow.add_edge("generate", END)
         workflow.add_edge("fallback", END)
+        workflow.add_edge("workflow_error", END)
 
         return workflow.compile(checkpointer=self.checkpointer)
 
@@ -445,6 +510,7 @@ class CorrectiveRAGAgent:
             "relevance_reason": "",
             "answer": "",
             "stream_tokens": True,
+            "workflow_error": "",
         }
 
         async for event in self.graph.astream(
@@ -476,6 +542,7 @@ class CorrectiveRAGAgent:
                 "relevance_reason": "",
                 "answer": "",
                 "stream_tokens": False,
+                "workflow_error": "",
             },
             config={"configurable": {"thread_id": thread_id.strip()}},
         )

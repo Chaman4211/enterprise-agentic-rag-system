@@ -15,7 +15,7 @@ from sentence_transformers import SentenceTransformer
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.chunking import chunk_text, extract_paper_title, prepare_embedding_text
+from src.chunking import chunk_text, prepare_embedding_text, resolve_paper_title
 from src.vector_store import (
     DEFAULT_COLLECTION_NAME,
     get_vector_collection,
@@ -109,7 +109,7 @@ def build_metadata(record: dict[str, Any], chunk: dict[str, Any]) -> dict[str, A
 
 def ingest_document(record, tokenizer, model, collection):
     """Chunk, embed, and persist one source document."""
-    paper_title = extract_paper_title(record["text"])
+    paper_title = resolve_paper_title(record["text"], record.get("paper_title"))
     if paper_title:
         record["paper_title"] = paper_title
 

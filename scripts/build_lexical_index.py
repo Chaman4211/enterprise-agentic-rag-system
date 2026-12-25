@@ -15,7 +15,7 @@ from sentence_transformers import SentenceTransformer
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.chunking import chunk_text, extract_paper_title, prepare_embedding_text
+from src.chunking import chunk_text, prepare_embedding_text, resolve_paper_title
 
 DATASET = ROOT / "data/processed/clean_corpus.parquet"
 INDEX = ROOT / "data/lexical/chunks.sqlite3"
@@ -140,7 +140,9 @@ def main():
                         f"Invalid document at position {processed_documents}"
                     )
 
-                paper_title = extract_paper_title(record["text"])
+                paper_title = resolve_paper_title(
+                    record["text"], record.get("paper_title")
+                )
                 if paper_title:
                     record["paper_title"] = paper_title
 

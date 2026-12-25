@@ -1,6 +1,7 @@
 """FastAPI interface for the LangGraph corrective RAG agent."""
 
 import asyncio
+from contextlib import asynccontextmanager
 import json
 import logging
 from collections.abc import AsyncIterator
@@ -24,18 +25,28 @@ class ChatRequest(BaseModel):
 
 def create_app(agent: Any | None = None) -> FastAPI:
     """Create the FastAPI application with an optional injected agent."""
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+        """Initialize the research agent when the application starts."""
+        if application.state.agent is None:
+            application.state.agent = CorrectiveRAGAgent()
+        yield
+
     app = FastAPI(
         title="Enterprise Agentic RAG API",
         version="1.0.0",
         description="Research assistant powered by LangGraph and ChromaDB.",
+        lifespan=lifespan,
     )
     app.state.agent = agent
 
     def get_agent() -> Any:
-        """Return the configured agent, creating it lazily when necessary."""
-        if app.state.agent is None:
-            app.state.agent = CorrectiveRAGAgent()
-        return app.state.agent
+        """Return the agent initialized during application startup."""
+        current_agent = app.state.agent
+        if current_agent is None:
+            raise RuntimeError("The research agent has not been initialized.")
+        return current_agent
 
     @app.get("/api/health")
     async def health() -> dict[str, str]:
